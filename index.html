@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>SpatialMind · Predictive Spatial Reasoning</title>
-  <meta name="description" content="How well can vision-language models measure distance, track motion and predict what comes next? Explore SpatialMind-2K, the SpatialMind-30K dataset and our metric-scale model.">
+  <meta name="description" content="Benchmarking and advancing spatial reasoning and future prediction in vision-language models with SpatialMind-2K, SpatialMind-30K and SpatialMind.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SpatialMind — From Sight to Foresight">
   <meta property="og:description" content="A dataset, benchmark and model for predictive spatial reasoning. Explore 61 examples across eight tasks.">
-  <link rel="canonical" href="https://brack-wang.github.io/spatialmind/">
-  <meta property="og:url" content="https://brack-wang.github.io/spatialmind/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image" content="https://brack-wang.github.io/spatialmind/assets/study/cover.jpg">
+  <meta property="og:image" content="assets/study/cover.jpg">
   <meta property="og:image:alt" content="SpatialMind, from sight to foresight, over a real urban driving scene">
   <meta name="citation_title" content="From Sight to Foresight: Predictive Spatial Reasoning in Vision-Language Models">
   <meta name="citation_author" content="Feiran Wang">
@@ -30,25 +27,37 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3" sizes="180x180">
   <script>
     if (new URLSearchParams(location.search).get('cover') === 'motion') document.documentElement.dataset.cover = 'motion';
+    // A direct link should land on the player before the first tap.
+    if (location.hash === '#film') {
+      const root = document.documentElement;
+      root.style.scrollBehavior = 'auto';
+      window.addEventListener('load', () => requestAnimationFrame(() => {
+        root.style.removeProperty('scroll-behavior');
+      }), { once: true });
+    }
   </script>
-  <link rel="stylesheet" href="style.css?v=ea40798">
-  <link rel="stylesheet" href="showcase-explorer.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="showcase-explorer.css?v=3">
   <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="alpha/alpha.css?v=3">
-  <link rel="stylesheet" href="alpha/radar.css">
-  <link rel="stylesheet" href="alpha/lab.css">
+  <link rel="stylesheet" href="alpha/alpha.css?v=5">
+  <link rel="stylesheet" href="alpha/radar.css?v=3">
+  <link rel="stylesheet" href="alpha/lab.css?v=4">
+  <link rel="stylesheet" href="alpha/chain.css">
+  <link rel="stylesheet" href="overview.css?v=11">
+  <script defer src="alpha/viewport.js"></script>
   <script defer src="spatialmind-demo/demo-data.js"></script>
-  <script defer src="alpha/player.js"></script>
+  <script defer src="alpha/player.js?v=2"></script>
   <script defer src="assets/samples-data.js"></script>
   <script defer src="task-stats.js"></script>
-  <script defer src="showcase-explorer.js"></script>
-  <script defer src="results.js"></script>
-  <script defer src="alpha/radar.js"></script>
-  <script defer src="cover.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="showcase-explorer.js?v=4"></script>
+  <script defer src="results.js?v=2"></script>
+  <script defer src="alpha/radar.js?v=2"></script>
+  <script defer src="cover.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
+  <script defer src="overview.js?v=7"></script>
   <script defer src="motion-study.js"></script>
-  <script defer src="showcase.js"></script>
-  <script defer src="alpha/lab.js"></script>
+  <script defer src="showcase.js?v=2"></script>
+  <script defer src="alpha/lab.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#benchmark">Skip to benchmark</a>
@@ -65,21 +74,15 @@
   </svg>
   <header id="masthead">
     <div class="wide navigation">
-      <a class="brand" href="#overview"><img class="mast-logo" src="assets/bosch-logo.svg" width="145" height="33" alt="Bosch"><span class="mast-divider"></span><svg aria-hidden="true" viewBox="0 0 40 36" class="brand-mark">
-        <path d="m1 25 11-20h7L8 25z" fill="#9bddff"/>
-        <path d="M9 28 22 4h7L16 28z" fill="#30acec"/>
-        <path d="M17 31 32 4h7L24 31z" fill="#007bc0"/>
-      </svg>SpatialMind</a>
+      <a class="brand" href="#overview" aria-label="SpatialMind">Spatial<span>Mind</span></a>
       <nav id="nav" aria-label="Main menu">
         <a href="#demos">Overview</a>
         <a href="#authors">Authors</a>
         <a href="#benchmark">Benchmark</a>
         <a href="#dataset">Dataset</a>
-        <a href="#lab">Lab</a>
         <a href="#model">Model</a>
         <a href="#results">Results</a>
       </nav>
-      <a class="paper-link" href="https://arxiv.org/abs/2610.04139" target="_blank" rel="noopener noreferrer">Paper<svg class="ico small" aria-hidden="true"><use href="#up-right"/></svg></a>
       <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><span></span><span></span></button>
     </div>
   </header>
@@ -95,10 +98,10 @@
           </div>
           <div class="cover-wrap">
             <div class="cover-copy">
-              <p class="kicker">Bosch Research <span>×</span> UIC</p>
               <p class="project">SpatialMind</p>
               <h1 id="film-headline">From sight<br>to foresight.</h1>
-              <p class="cover-summary">Can a vision&#8209;language model track motion and predict what happens after the video ends?</p>
+              <p class="cover-summary">Benchmarking and advancing spatial&nbsp;reasoning and future&nbsp;prediction in vision&#8209;language&nbsp;models.</p>
+              <p class="kicker">Bosch Research <span>×</span> UIC</p>
               <p class="acceptance">Accepted by <strong>ICLR 2027</strong> 🎉</p>
             </div>
             <div class="cover-bottom">
@@ -109,12 +112,6 @@
                 <button aria-controls="court" aria-pressed="false" data-reel="court">
                   <span>Through our eyes</span><strong>Egocentric</strong>
                 </button>
-              </div>
-              <div class="cover-player" role="group" aria-label="Featured video controls">
-                <button id="cover-play" aria-label="Play featured video"><svg class="ico" aria-hidden="true"><use href="#play"/></svg></button>
-                <input type="range" min="0" max="8" step=".01" value="0" id="cover-seek" aria-label="Seek featured video">
-                <output id="cover-time" aria-live="off">0:00 / 0:08</output>
-                <button id="cover-expand" aria-label="Enter fullscreen"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
               </div>
             </div>
           </div>
@@ -153,7 +150,7 @@
         </div>
         <div id="demos" class="wide demo-intro">
           <div>
-            <p class="kicker">SpatialMind-2K · Qwen3.5-9B</p>
+            <p class="kicker">SpatialMind-2K</p>
             <h2>What happens next?</h2>
           </div>
           <p>SpatialMind measures the scene, tracks motion and predicts what comes next. The third video resumes after the prediction so you can see what actually happened.</p>
@@ -277,10 +274,6 @@
               </button>
             </div>
           </div>
-          <div class="wide demo-detail">
-            <p id="demo-insight"></p>
-            <a class="text-link" id="demo-inspect" href="#lab">Inspect this prediction <svg class="ico small down" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
         </div>
       </div>
       <div id="authors" class="wide byline">
@@ -322,38 +315,67 @@
         <a href="#benchmark"><b>8</b>Tasks across 3 levels</a>
       </div>
     </section>
-    <section id="film" class="wrap film" aria-labelledby="film-title">
-      <div>
-        <p class="kicker">Research video</p>
-        <h2 id="film-title">SpatialMind in one minute</h2>
-        <p>We built a training dataset, a benchmark and a model for predictive spatial reasoning. Follow a single example from the first depth estimate to the moment the hidden frames reveal the answer.</p>
-      </div>
-      <div class="film-player">
-        <video id="research-film" controls playsinline preload="none" poster="assets/overview/film-cover.jpg" src="assets/overview/spatialmind.mp4" aria-label="From Sight to Foresight, a one-minute introduction to SpatialMind">
-          <track kind="captions" label="English" srclang="en">
-          <a href="assets/overview/spatialmind.mp4">Watch video</a>
-        </video>
-        <button hidden data-film aria-controls="research-film"><span><svg class="ico" aria-hidden="true"><use href="#play"/></svg>Watch video</span></button>
-      </div>
+    <section id="film" class="wrap" aria-labelledby="film-title">
+      <figure id="teaser" class="overview-figure" data-level="3">
+        <div class="overview-heading">
+          <h2 id="film-title"><span>One scene, three questions</span><span aria-hidden="true">SpatialMind explained</span></h2>
+          <div class="overview-actions">
+            <button type="button" data-play-film aria-controls="research-film" aria-label="Watch video, 2 minutes 5 seconds">
+              <svg class="ico" aria-hidden="true"><use href="#play"/></svg>
+              <span class="watch-label">Watch video</span><span class="duration">2:05</span>
+            </button>
+            <button type="button" data-back-to-figure aria-controls="research-film" aria-label="Back to figure" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg>
+              <span>Back<span class="watch-label"> to figure</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="overview-screen">
+          <button type="button" class="overview-poster" aria-label="Play the SpatialMind research video" aria-controls="research-film">
+            <img src="assets/teaser.png" loading="lazy" width="2400" height="1398" alt="Figure 1. Five observed frames, the withheld future frame, a 3D view of the cars’ paths and results across eight tasks.">
+            <span class="question-focus" aria-hidden="true"></span>
+          </button>
+          <video id="research-film" hidden controls playsinline preload="none" poster="film/story-cover.jpg" src="film/SpatialMind-Story.mp4" aria-label="From Sight to Foresight, an introduction to SpatialMind">
+            <track kind="captions" label="English" srclang="en">
+            <a href="film/SpatialMind-Story.mp4">Watch video</a>
+          </video>
+        </div>
+        <figcaption class="overview-caption">
+          <div class="overview-guide">
+            <div class="guide-levels" role="group" aria-label="Explore the three questions in Figure 1">
+              <button type="button" data-question="1" aria-label="L1 Current state" aria-pressed="false">L1</button>
+              <button type="button" data-question="2" aria-label="L2 Observed dynamics" aria-pressed="false">L2</button>
+              <button type="button" data-question="3" aria-label="L3 Future prediction" aria-pressed="true">L3</button>
+            </div>
+            <div class="guide-lines">
+              <p>At frame 34, the white car is <strong>21.8 m</strong> away. SpatialMind estimates <strong>21.2 m</strong>.</p>
+              <p>From frame 1 to 34, the camera car travels <strong>35.8 m</strong>. SpatialMind estimates <strong>34.2 m</strong>.</p>
+              <p>SpatialMind predicts <strong>17.0 m</strong> four seconds ahead. The actual distance is <strong>17.8 m</strong>.</p>
+            </div>
+          </div>
+          <div class="overview-chapters" role="group" aria-label="Jump to a video chapter" hidden>
+            <button type="button" data-second="0"><span class="stamp">0:00</span>Intro</button>
+            <button type="button" data-second="21.67"><span class="stamp">0:22</span>Overview</button>
+            <button type="button" data-second="32.07"><span class="stamp">0:32</span><span class="long-name">Data </span>engine</button>
+            <button type="button" data-second="44.64"><span class="stamp">0:45</span>30K &amp; 2K</button>
+            <button type="button" data-second="56.14"><span class="stamp">0:56</span>L1–L3<span class="long-name"> Q&amp;A</span></button>
+            <button type="button" data-second="70.4"><span class="stamp">1:10</span>Model</button>
+            <button type="button" data-second="79.57"><span class="stamp">1:20</span>PSC</button>
+            <button type="button" data-second="91.35"><span class="stamp">1:31</span><span class="long-name">PSC </span>demo</button>
+            <button type="button" data-second="106.64"><span class="stamp">1:47</span>Results</button>
+            <button type="button" data-second="119"><span class="stamp">1:59</span>Summary</button>
+          </div>
+        </figcaption>
+      </figure>
+      <noscript><a class="text-link" href="film/SpatialMind-Story.mp4">Watch the SpatialMind research video</a></noscript>
     </section>
-    <figure class="wrap paper-figure" id="teaser">
-      <button data-figure="teaser" aria-label="Enlarge Figure 1, the SpatialMind overview" aria-haspopup="dialog">
-        <img src="assets/teaser.png" loading="lazy" width="2400" height="1398" alt="Five frames from the observation and the withheld frame 54, a 3D view of the vehicles’ paths and a radar chart comparing six models across eight tasks.">
-      </button>
-      <figcaption>
-        <div>
-          <p class="kicker">Figure 1</p>
-          <h3>One scene, three questions</h3>
-        </div>
-        <div>
-          <p>At frame 34, the white sedan is 21.8 m away. The camera car has traveled 35.8 m. How far apart will they be four seconds later? Using only the first 34 frames, SpatialMind predicts <strong>17.0 m</strong>. The measured distance at frame 54 is <strong>17.8 m</strong>.</p>
-        </div>
-      </figcaption>
-    </figure>
     <section id="benchmark" class="section wrap" aria-labelledby="benchmark-title">
       <div class="section-head">
-        <div><p class="kicker">01 / SpatialMind-2K</p><h2 id="benchmark-title">Benchmark explorer</h2></div>
-        <p>Explore 61 examples across eight tasks. Choose a task, then select a scene to see the original observation and its reference answer.</p>
+        <h2 id="benchmark-title" class="contribution">
+          <span class="contribution-label"><span>01</span> Benchmark</span>
+          SpatialMind-2K
+        </h2>
+        <p>The benchmark covers eight tasks with 2,000 questions drawn from 357 clips across 172 recording groups. Explore 61 examples and their reference answers below.</p>
       </div>
       <div class="explorer" id="explorer" tabindex="-1">
         <div class="ex-levels" id="task-list" tabindex="-1" role="group" aria-label="Reasoning level">
@@ -376,7 +398,7 @@
         <div class="ex-stage" id="observation" tabindex="-1">
           <div class="ex-media">
             <div class="ex-screen">
-              <video id="sample-video" muted playsinline preload="none" tabindex="0" aria-label="Benchmark observation" aria-keyshortcuts="Space ArrowLeft ArrowRight"></video>
+              <video id="sample-video" loop muted playsinline preload="none" tabindex="0" aria-label="Benchmark observation" aria-keyshortcuts="Space ArrowLeft ArrowRight"></video>
               <img id="sample-image" alt="" hidden>
               <button type="button" class="ex-play-overlay" aria-label="Play observation" tabindex="-1">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></svg>
@@ -398,21 +420,10 @@
               <button type="button" id="ex-forward" aria-label="Next frame" title="Next frame">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 4v16M5 4v16l11-8Z"/></svg>
               </button>
-              <select id="sample-speed" aria-label="Playback speed" title="Playback speed">
-                <option value="0.5">0.5×</option>
-                <option value="1" selected>1×</option>
-                <option value="2">2×</option>
-              </select>
             </div>
             <div class="ex-caption">
               <span id="sample-source"></span>
               <span id="ex-frame"></span>
-              <a id="sample-download" aria-label="Download original observation" title="Download original observation" download>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-              </a>
-              <button type="button" id="sample-fullscreen" aria-label="Enter fullscreen" title="Fullscreen">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
-              </button>
             </div>
           </div>
           <div class="ex-question">
@@ -438,8 +449,11 @@
     <section class="section tinted" id="dataset" aria-labelledby="dataset-title">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="kicker">02 / Training dataset</p><h2 id="dataset-title">SpatialMind-30K</h2></div>
-          <p>We built 30,677 question–answer pairs from first-person activities and driving footage. The separate SpatialMind-2K benchmark covers 2,000 questions from 357 clips across 172 recording groups.</p>
+          <h2 id="dataset-title" class="contribution">
+            <span class="contribution-label"><span>02</span> Dataset</span>
+            SpatialMind-30K
+          </h2>
+          <p>We created 30,677 question–answer pairs for training from first-person and driving videos. They cover the current scene, motion in the clip and what happens next.</p>
         </div>
         <div class="domains">
           <article>
@@ -449,7 +463,7 @@
               <a href="#observation" data-sample="kitchen-grater-distance" aria-label="Predict the distance to a grater in a kitchen"><img loading="lazy" src="assets/posters/kitchen-grater-distance.jpg" alt="Preparing vegetables"><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
               <a href="#observation" data-sample="bicycle-relation" aria-label="Predict the bicycle wheel's future position"><img loading="lazy" src="assets/posters/bicycle-relation.jpg" alt="A bicycle in a workshop"><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
             </div>
-            <div class="counts"><span><b>11,456</b>Training pairs</span><span><b>858</b>Test questions</span></div>
+            <div class="counts"><span><b>11,456</b>Training pairs</span><span><b>858</b>Benchmark questions</span></div>
           </article>
           <article>
             <div class="domain-title"><h3>Driving</h3><span>Waymo Open Dataset</span></div>
@@ -458,11 +472,11 @@
               <a href="#observation" data-sample="motion-hillside-junction" aria-label="Estimate the car’s average speed"><img loading="lazy" src="assets/posters/motion-hillside-junction.jpg" alt="Driving toward a hillside junction"><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
               <a href="#observation" data-sample="white-van-distance-at-dusk" aria-label="Estimate how far the van traveled"><img loading="lazy" src="assets/posters/white-van-distance-at-dusk.jpg" alt="White van at dusk"><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
             </div>
-            <div class="counts"><span><b>19,221</b>Training pairs</span><span><b>1,142</b>Test questions</span></div>
+            <div class="counts"><span><b>19,221</b>Training pairs</span><span><b>1,142</b>Benchmark questions</span></div>
           </article>
         </div>
         <p class="archive-note">The paper reports 30,677 training pairs. The training split retained in the project archive contains 18,304 records.</p>
-        <div class="explain">
+        <div class="explain" id="questions">
           <div><h3>How we build the questions</h3>
             <p>We track a target and the camera in a shared 3D coordinate system. Their positions give us distances, speeds and directions. For prediction tasks, we measure the answer in frames the model never sees.</p>
           </div>
@@ -476,68 +490,87 @@
         </figure>
       </div>
     </section>
-    <section id="chain" class="section wrap" aria-labelledby="chain-title">
+    <section id="model" class="section wrap" aria-labelledby="model-title">
       <div class="section-head">
-        <div><p class="kicker">Progressive State Chain · Training example</p><h2 id="chain-title">Four seconds later</h2></div>
-        <p>The model sees frames 1–20. How far away will the person with the dark backpack be at frame 40?</p>
+        <h2 id="model-title" class="contribution">
+          <span class="contribution-label"><span>03</span> Model</span>
+          SpatialMind
+        </h2>
+        <p>How far away will a moving truck be in two seconds? SpatialMind combines video, depth and camera motion to predict distances in meters.</p>
       </div>
-      <div class="worked">
-        <figure id="chain-view" data-frame="20">
-          <div class="wipe">
-            <img class="source-frame" loading="lazy" src="assets/study/target-20.png" width="465" height="310" alt="A pedestrian with a dark backpack on the right at frame 20">
-            <div class="layer">
-              <img id="depth-map" loading="lazy" src="assets/study/target-depth.png" width="1016" height="677" alt="Color-coded depth at frame 20">
-              <img id="class-map" hidden loading="lazy" src="assets/study/target-semantics.png" width="1016" height="677" alt="The person with the dark backpack highlighted in orange on the semantic map">
-              <span class="handle" aria-hidden="true"></span>
-              <input type="range" id="split" min="0" max="100" value="48" aria-label="Compare the observed image with the selected map">
-            </div>
-            <span class="person" aria-hidden="true"></span>
-            <span id="stamp">Frame 20 · Input ends</span>
+      <figure class="architecture">
+        <button data-figure="model" aria-label="Enlarge the SpatialMind architecture" aria-haspopup="dialog">
+          <img src="assets/model.png" width="2800" height="1083" alt="SpatialMind aligns depth and motion features with video frames, fuses them in a vision-language model and predicts the truck’s future distance." loading="lazy">
+          <span class="text-link">Enlarge diagram<svg class="ico small" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <figcaption>
+          <div><h3>Metric depth</h3><p>Multiple views help correct the scale of each frame. A second, local correction refines depth at individual pixels.</p></div>
+          <div><h3>Geometry and motion</h3><p>We match depth and camera motion to the corresponding video frames. Cross-attention combines these signals with visual features.</p></div>
+          <div>
+            <h3>Progressive State Chain (PSC)</h3>
+            <p>For future prediction, we train the model to locate a target, estimate its current state and track its motion step by step.</p>
+            <p class="method-links"><a class="text-link" href="#chain">Training example ↓</a><a class="text-link" href="#lab">Interactive lab ↓</a></p>
           </div>
-          <div class="map-actions">
-            <div role="group" aria-label="Frame 20 map">
-              <button data-map="depth" aria-pressed="true">Depth</button>
-              <button data-map="class" aria-pressed="false">Semantics</button>
-            </div>
-            <div class="key">
-              <img loading="lazy" src="assets/study/depth-scale.png" alt="Depth scale" width="995" height="21">
-              <div><span>6.7 m</span><span>34.5</span><span>62.2</span><span>90 m</span></div>
-            </div>
-            <span class="key-text" hidden>Target in orange</span>
-          </div>
-          <figcaption id="chain-note" aria-live="polite">Drag across the image to compare RGB and metric depth at the last observed frame.</figcaption>
-        </figure>
-        <div class="progression" role="group" aria-label="Steps in the training example">
-          <button aria-pressed="false" data-frame="10" aria-controls="step-ground">
-            <span>Ground</span><b>Frame 10</b>
-          </button>
-          <small id="step-ground">Locate the person carrying a dark backpack. The box is a visual guide for readers. The model receives the RGB clip and question.</small>
-          <button aria-pressed="true" data-frame="20" aria-controls="step-current">
-            <span>Current</span><b>11.4815 m</b>
-          </button>
-          <small id="step-current">At frame 20, measure the distance from the camera’s optical center to the person’s 3D center.</small>
-          <button aria-pressed="false" data-frame="20" aria-controls="step-dynamics">
-            <span>Dynamics</span><b>+3.79 m</b>
-          </button>
-          <small id="step-dynamics">The person moves 6.9162 m and the camera moves 2.7321 m. Their separation grows from 7.6915 m to 11.4815 m.</small>
-          <button aria-pressed="false" data-frame="40" aria-controls="step-future">
-            <span>Future</span><b>Frame 40</b>
-          </button>
-          <small id="step-future">Four seconds after the input ends, the person’s center is at (3.5420, 1.3448, 16.3155) m in the camera’s coordinate system.</small>
-          <button aria-pressed="false" data-frame="40" aria-controls="step-answer">
-            <span>Answer</span><b>16.750 m</b>
-          </button>
-          <small id="step-answer">√(3.5420² + 1.3448² + 16.3155²) ≈ 16.749621 m. The dataset reports 16.750 m. The training answer is rounded to 16.8 m.</small>
-        </div>
-      </div>
-      <div class="chain-source"><p>Frame 40 supplies the training target. At inference time, the model sees only the observation and the question. <a class="text-link" href="#lab" data-open-study="L3FD-c78065b331bfa5">Follow the full clip ↓</a></p>
-        <a class="text-link" href="https://arxiv.org/html/2610.04139v1#A8" target="_blank" rel="noopener noreferrer">Figure 11, Appendix H<svg class="ico small" aria-hidden="true"><use href="#up-right"/></svg></a>
-      </div>
-    </section>
-    <section id="lab" class="section tinted" aria-labelledby="lab-title">
-      <div class="wrap">
+        </figcaption>
+      </figure>
+      <section id="chain" class="section" aria-labelledby="chain-title">
         <div class="section-head">
-          <div><p class="kicker">Progressive State Chain · PSC</p><h2 id="lab-title">From video to answer</h2></div>
+          <div><p class="kicker">Progressive State Chain · Training example</p><h3 id="chain-title">Four seconds later</h3></div>
+          <p>The model sees frames 1–20. How far away will the person with the dark backpack be at frame 40?</p>
+        </div>
+        <div class="worked">
+          <figure id="chain-view" data-frame="20">
+            <div class="wipe">
+              <img class="source-frame" loading="lazy" src="assets/study/target-20.png" width="465" height="310" alt="A pedestrian with a dark backpack on the right at frame 20">
+              <div class="layer">
+                <img id="depth-map" loading="lazy" src="assets/study/target-depth.png" width="1016" height="677" alt="Color-coded depth at frame 20">
+                <img id="class-map" hidden loading="lazy" src="assets/study/target-semantics.png" width="1016" height="677" alt="The person with the dark backpack highlighted in orange on the semantic map">
+                <span class="handle" aria-hidden="true"></span>
+                <input type="range" id="split" min="0" max="100" value="48" aria-label="Compare the observed image with the selected map">
+              </div>
+              <span class="person" aria-hidden="true"></span>
+              <span id="stamp">Frame 20 · Input ends</span>
+            </div>
+            <div class="map-actions">
+              <div role="group" aria-label="Frame 20 map">
+                <button data-map="depth" aria-pressed="true">Depth</button>
+                <button data-map="class" aria-pressed="false">Semantics</button>
+              </div>
+              <div class="key">
+                <img loading="lazy" src="assets/study/depth-scale.png" alt="Depth scale" width="995" height="21">
+                <div><span>6.7 m</span><span>34.5</span><span>62.2</span><span>90 m</span></div>
+              </div>
+              <span class="key-text" hidden>Target in orange</span>
+            </div>
+            <figcaption id="chain-note" aria-live="polite">Drag across the image to compare RGB and metric depth at the last observed frame.</figcaption>
+          </figure>
+          <div class="progression" role="group" aria-label="Steps in the training example">
+            <button aria-pressed="false" data-frame="10" aria-controls="step-ground">
+              <span>Ground</span><b>Frame 10</b>
+            </button>
+            <small id="step-ground">Locate the person carrying a dark backpack. The box is a visual guide for readers. The model receives the RGB clip and question.</small>
+            <button aria-pressed="true" data-frame="20" aria-controls="step-current">
+              <span>Current</span><b>11.4815 m</b>
+            </button>
+            <small id="step-current">At frame 20, measure the distance from the camera’s optical center to the person’s 3D center.</small>
+            <button aria-pressed="false" data-frame="20" aria-controls="step-dynamics">
+              <span>Dynamics</span><b>+3.79 m</b>
+            </button>
+            <small id="step-dynamics">The person moves 6.9162 m and the camera moves 2.7321 m. Their separation grows from 7.6915 m to 11.4815 m.</small>
+            <button aria-pressed="false" data-frame="40" aria-controls="step-future">
+              <span>Future</span><b>Frame 40</b>
+            </button>
+            <small id="step-future">Four seconds after the input ends, the person’s center is at (3.5420, 1.3448, 16.3155) m in the camera’s coordinate system.</small>
+            <button aria-pressed="false" data-frame="40" aria-controls="step-answer">
+              <span>Answer</span><b>16.750 m</b>
+            </button>
+            <small id="step-answer">√(3.5420² + 1.3448² + 16.3155²) ≈ 16.749621 m. The dataset reports 16.750 m. The training answer is rounded to 16.8 m.</small>
+          </div>
+        </div>
+      </section>
+      <section id="lab" class="section" aria-labelledby="lab-title">
+        <div class="section-head">
+          <div><p class="kicker">Progressive State Chain · Interactive lab</p><h3 id="lab-title">From video to answer</h3></div>
           <p>Explore eight benchmark predictions and two training examples from the paper. Follow each calculation from the original observation to the reference answer.</p>
         </div>
         <div class="lab-tools">
@@ -551,7 +584,7 @@
         <div class="lab-study">
           <div class="lab-player">
             <div class="lab-screen">
-              <video id="lab-video" playsinline muted preload="none" aria-label="Study video"></video>
+              <video id="lab-video" loop playsinline muted preload="none" aria-label="Study video"></video>
               <canvas aria-hidden="true"></canvas>
               <span id="lab-phase"></span>
             </div>
@@ -566,7 +599,7 @@
             </div>
           </div>
           <div class="lab-inspect">
-            <h3 id="lab-question"></h3>
+            <h4 id="lab-question"></h4>
             <div class="lab-values">
               <div><span id="lab-kind"></span><strong id="lab-pred"></strong></div>
               <div><span>Ground truth</span><strong id="lab-actual"></strong></div>
@@ -586,35 +619,13 @@
             </div>
           </div>
         </div>
-        <div class="paper-studies">
-          <span>Examples from the paper</span>
-          <a href="#lab" data-open-study="L2RM-2bfe6449d7c7e1">Silver pickup · Figures 6–7</a>
-          <a href="#lab" data-open-study="L3FD-c78065b331bfa5">Pedestrian · Figure 11</a>
-        </div>
         <details id="lab-notes">
           <summary>Original question and source data</summary>
           <p id="lab-original"></p>
           <p id="lab-source"></p>
           <div id="lab-files"></div>
         </details>
-      </div>
-    </section>
-    <section id="model" class="section wrap" aria-labelledby="model-title">
-      <div class="section-head">
-        <div><p class="kicker">03 / SpatialMind model</p><h2 id="model-title">Model architecture</h2></div>
-        <p>How far away will a moving truck be in two seconds? SpatialMind combines visual features with depth and camera motion to make predictions in meters.</p>
-      </div>
-      <figure class="architecture">
-        <button data-figure="model" aria-label="Enlarge the SpatialMind architecture" aria-haspopup="dialog">
-          <img src="assets/model.png" width="2800" height="1083" alt="SpatialMind aligns depth and motion features with video frames, fuses them in a vision-language model and predicts the truck’s future distance." loading="lazy">
-          <span class="text-link">Enlarge diagram<svg class="ico small" aria-hidden="true"><use href="#expand"/></svg></span>
-        </button>
-        <figcaption>
-          <div><h3>Metric depth</h3><p>Multiple views help correct the scale of each frame. A second, local correction refines depth at individual pixels.</p></div>
-          <div><h3>Geometry and motion</h3><p>We match depth and camera motion to the corresponding video frames. Cross-attention combines these signals with visual features.</p></div>
-          <div><h3>Progressive state chain</h3><p>The model locates the target, estimates its current state and tracks its motion to predict future positions and distances. <a class="text-link" href="#chain">See the training example ↑</a></p></div>
-        </figcaption>
-      </figure>
+      </section>
     </section>
     <section class="section tinted" id="results" aria-labelledby="results-title">
       <div class="wrap">
@@ -646,12 +657,7 @@
               </div>
               <span class="radar-sr" role="status"></span>
             </div>
-            <figcaption>
-              <button class="text-link" data-figure="benchmark" aria-haspopup="dialog">
-                <img src="assets/benchmark.png" width="1896" height="1506" loading="lazy" alt="Six models across eight SpatialMind-2K tasks.">
-                <span>View the original Figure 1b</span><svg class="ico small" aria-hidden="true"><use href="#expand"/></svg>
-              </button>
-            </figcaption>
+            <noscript><img src="assets/benchmark.png" width="1896" height="1506" loading="lazy" alt="Six models across eight SpatialMind-2K tasks."></noscript>
           </figure>
         </div>
         <div class="forecast-chart" id="future-performance">
@@ -700,7 +706,7 @@
       </div>
     </section>
     <section class="section wrap paper" id="citation" aria-labelledby="paper-title">
-      <p class="kicker">05 / Paper &amp; citation</p>
+      <p class="kicker">Paper &amp; citation</p>
       <h2 id="paper-title">From Sight to Foresight: Predictive Spatial Reasoning in Vision-Language Models</h2>
       <div class="actions">
         <a class="btn fill" href="https://arxiv.org/abs/2610.04139" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#doc"/></svg>Read paper<svg class="ico small" aria-hidden="true"><use href="#up-right"/></svg></a>
@@ -728,7 +734,6 @@
         <p>Original SpatialMind-2K annotations, metadata, and documentation are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>. Original evaluation and packaging software is licensed under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0.txt" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a>.</p>
         <p>Source videos and other upstream-covered materials remain subject to the applicable <a href="https://waymo.com/open/terms/" target="_blank" rel="noopener noreferrer">Waymo</a> and <a href="https://docs.ego-exo4d-data.org/getting-started/" target="_blank" rel="noopener noreferrer">Ego-Exo4D</a> terms. Please refer to their official license statements.</p>
         <p>Inter and Source Serif 4 are distributed under the SIL Open Font License. <a href="assets/fonts/SOURCE-SERIF-OFL.md">Source Serif license</a> · <a href="assets/fonts/INTER-OFL.txt">Inter license</a>.</p>
-        <p>Explore the <a href="spatialmind-demo/manifest.json">sample records</a>, <a href="spatialmind-demo/training-psc.json">training examples</a> and <a href="spatialmind-demo/validation.json">source checks</a>. The lab uses archived SpatialMind predictions from Qwen3.5-9B at step 4,400. The results section reports the paper’s Qwen3-VL-8B experiments.</p>
       </details>
     </section>
   </main>
@@ -739,116 +744,206 @@
         <path d="M9 28 22 4h7L16 28z" fill="#30acec"/>
         <path d="M17 31 32 4h7L24 31z" fill="#007bc0"/>
       </svg>SpatialMind</a>
-      <a class="text-link" href="#overview">Back to top<svg class="ico small up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
   <script type="text/vtt" id="film-captions">
 WEBVTT
 
 1
-00:00:00.310 --> 00:00:01.330
-See that white car?
+00:00:00.340 --> 00:00:02.850
+We humans have an instinct for
+where things will be
 
 2
-00:00:01.400 --> 00:00:03.850
-Twenty frames from now,
-how far away will it be?
+00:00:02.850 --> 00:00:04.394
+a few seconds from now.
 
 3
-00:00:04.240 --> 00:00:05.430
-Here’s the tricky part.
+00:00:04.840 --> 00:00:07.605
+It helps us cross a busy street
+or catch a ball.
 
 4
-00:00:05.660 --> 00:00:06.920
-Both cars are moving,
+00:00:08.050 --> 00:00:10.270
+Can an AI that answers questions
 
 5
-00:00:07.020 --> 00:00:09.870
-and our model only sees
-the first thirty-four frames.
+00:00:10.270 --> 00:00:12.102
+about videos learn to do the same?
 
 6
-00:00:10.230 --> 00:00:11.660
-We built SpatialMind,
+00:00:12.540 --> 00:00:14.680
+Most tests for vision-language models
 
 7
-00:00:11.780 --> 00:00:15.330
-a vision-language model that predicts
-future distances in meters.
+00:00:14.680 --> 00:00:16.870
+focus on what’s already visible.
 
 8
-00:00:15.730 --> 00:00:18.350
-First, we need a reliable sense of scale.
+00:00:17.260 --> 00:00:19.060
+How well can they use motion
 
 9
-00:00:18.730 --> 00:00:21.020
-Our depth adapter uses multiple views
+00:00:19.060 --> 00:00:21.391
+to predict future distances in meters?
 
 10
-00:00:21.060 --> 00:00:22.860
-to correct the scale of each frame,
+00:00:21.950 --> 00:00:24.271
+To find out, we built SpatialMind.
 
 11
-00:00:23.070 --> 00:00:25.820
-and fine-tune the depth
-at individual pixels.
+00:00:24.650 --> 00:00:26.630
+A dataset teaches these skills,
 
 12
-00:00:26.160 --> 00:00:29.550
-We line up geometry and camera motion
-with the video frames,
+00:00:26.630 --> 00:00:28.250
+a benchmark measures them,
 
 13
-00:00:29.840 --> 00:00:32.250
-then use cross-attention
-to bring them together.
+00:00:28.250 --> 00:00:31.858
+and a new model learns to predict
+how a scene will change.
 
 14
-00:00:32.730 --> 00:00:34.850
-We train the model to reason in stages.
+00:00:32.340 --> 00:00:34.210
+Our data engine starts with videos
 
 15
-00:00:35.020 --> 00:00:36.850
-Which car? How far away is it?
+00:00:34.210 --> 00:00:36.895
+of driving and everyday activities.
 
 16
-00:00:37.120 --> 00:00:38.960
-And how has that distance changed?
+00:00:37.160 --> 00:00:40.172
+It tracks objects and the camera
+in three dimensions.
 
 17
-00:00:39.570 --> 00:00:42.970
-At frame fifty-four, SpatialMind
-predicts seventeen meters.
+00:00:40.520 --> 00:00:42.520
+From those paths, it creates questions
 
 18
-00:00:43.260 --> 00:00:44.470
-The measured distance?
+00:00:42.520 --> 00:00:44.398
+and calculates the answers.
 
 19
-00:00:44.680 --> 00:00:46.060
-Seventeen point eight.
+00:00:44.980 --> 00:00:47.460
+Over 30,000 training examples
 
 20
-00:00:46.700 --> 00:00:47.830
-That’s one example.
+00:00:47.460 --> 00:00:49.756
+show the model how to reach each answer.
 
 21
-00:00:48.080 --> 00:00:49.850
-Across two thousand questions,
+00:00:50.230 --> 00:00:52.640
+A separate benchmark tests it on 2,000
 
 22
-00:00:49.990 --> 00:00:52.010
-from driving to everyday activities,
+00:00:52.640 --> 00:00:55.836
+human-reviewed questions
+across eight tasks.
 
 23
-00:00:52.180 --> 00:00:55.030
-SpatialMind improves on
-the fine-tuned baseline
+00:00:56.420 --> 00:00:58.950
+On this road, we can measure
+the car’s speed
 
 24
-00:00:55.060 --> 00:00:56.930
-by nearly seven points overall.
+00:00:58.950 --> 00:01:00.457
+and how far it travels.
 
+25
+00:01:00.810 --> 00:01:02.638
+Then we ask which way it will turn.
+
+26
+00:01:03.000 --> 00:01:05.046
+The model sees only the approach.
+
+27
+00:01:07.650 --> 00:01:09.766
+The later frames reveal a right turn.
+
+28
+00:01:10.650 --> 00:01:12.840
+How does our model judge distance?
+
+29
+00:01:12.840 --> 00:01:16.349
+It combines several views
+to estimate depth in meters.
+
+30
+00:01:16.750 --> 00:01:19.276
+It also accounts for
+the camera’s own motion.
+
+31
+00:01:19.830 --> 00:01:22.610
+We train the model on
+each step of a prediction.
+
+32
+00:01:22.610 --> 00:01:25.080
+We call this a Progressive State Chain.
+
+33
+00:01:25.480 --> 00:01:28.180
+It locates the target,
+estimates its position,
+
+34
+00:01:28.180 --> 00:01:31.185
+then uses motion
+to predict where it will be.
+
+35
+00:01:31.670 --> 00:01:33.916
+Watch the person with the dark backpack.
+
+36
+00:01:34.200 --> 00:01:36.566
+The gap has grown by almost four meters.
+
+37
+00:01:36.930 --> 00:01:39.407
+How far away will they be
+in four seconds?
+
+38
+00:01:39.920 --> 00:01:43.660
+The recording shows a gap
+of 16.75 meters.
+
+39
+00:01:43.660 --> 00:01:46.516
+That’s the answer the model
+learns to predict.
+
+40
+00:01:46.970 --> 00:01:49.790
+SpatialMind ranks first
+among twenty-one models,
+
+41
+00:01:49.790 --> 00:01:52.977
+with a score of 52.65.
+
+42
+00:01:53.680 --> 00:01:55.610
+That’s nearly seven points above
+
+43
+00:01:55.610 --> 00:01:57.854
+standard fine-tuning on the same data.
+
+44
+00:01:59.230 --> 00:02:01.640
+With SpatialMind, we can teach and test
+
+45
+00:02:01.640 --> 00:02:04.348
+how well models predict
+where things will be.
 </script>
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">

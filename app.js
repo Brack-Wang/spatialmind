@@ -18,7 +18,7 @@
   menu.addEventListener('click', event => {
     const opening = !nav.classList.contains('open');
     setMenu(opening);
-    if (opening && event.detail === 0) nav.querySelector('a').focus();
+    if (opening && event.detail === 0) nav.querySelector('a').focus({preventScroll:true});
   });
   document.addEventListener('focusin', event => {
     if (nav.classList.contains('open') && event.target !== menu && !nav.contains(event.target)) setMenu(false);
@@ -29,7 +29,7 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('open')) {
       setMenu(false);
-      menu.focus();
+      menu.focus({preventScroll:true});
     }
   });
 
@@ -268,9 +268,7 @@
     'paper-future-distance': 'Figure 11 · Predicting the pedestrian’s distance',
     'data-engine': 'SpatialMind data engine · Figure 2',
     'task-distribution': 'Task distribution · SpatialMind-2K',
-    benchmark: 'SpatialMind-2K benchmark · Figure 1b',
-    model: 'Metric depth adaptation and progressive state chain',
-    teaser: 'From sight to foresight · Figure 1'
+    model: 'Metric depth adaptation and progressive state chain'
   };
   function openViewer(title, element) {
     find('#research-film').pause();
@@ -304,51 +302,55 @@
       openViewer(figures[key], image);
     });
   }
-  // Load the one-minute research film only when the reader chooses to play it.
-  const film = find('#research-film');
-  const playFilm = find('[data-film]');
-  film.querySelector('track').src = 'data:text/vtt;charset=utf-8,' +
-    encodeURIComponent(find('#film-captions').textContent.trim() + '\n');
-  film.controls = false;
-  playFilm.hidden = false;
-  playFilm.addEventListener('click', () => {
-    film.controls = true;
-    playFilm.hidden = true;
-    film.focus({preventScroll: true});
-    film.play().catch(() => { playFilm.hidden = false; });
-  });
-  film.addEventListener('play', () => find('#sample-video').pause());
-  find('#sample-video').addEventListener('play', () => film.pause());
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && !document.fullscreenElement && !film.webkitDisplayingFullscreen) film.pause();
-  }).observe(film);
-
-  // Keep the exact text available to assistive technology during the count-up.
-  const scale = find('.scale');
-  const totals = [...scale.querySelectorAll('b')].map(node => ({
-    node, label: node.textContent, value: Number(node.textContent.replaceAll(',', ''))
-  }));
+  // Animate only the visible digits. Keep the exact totals accessible and
+  // reserve their final width so labels stay still as commas appear.
   const numberFormat = new Intl.NumberFormat('en-US');
-  const countObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < .24) return;
-    countObserver.disconnect();
-    if (reduced.matches) return;
-    const start = performance.now();
-    for (const {node} of totals) {
-      node.parentElement.setAttribute('aria-label', node.textContent + ' ' + node.parentElement.lastChild.textContent);
-      node.setAttribute('aria-hidden', 'true');
-    }
-    function count(now) {
-      const progress = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 1450));
-      const ratio = 1 - (1 - progress) ** 2.5;
-      for (const {node, label, value} of totals) {
-        node.textContent = progress === 1 ? label : numberFormat.format(Math.round(value * ratio));
+  function watchTotals(group) {
+    const totals = [...group.querySelectorAll('b')].map(node => {
+      const label = node.textContent;
+      const value = Number(label.replaceAll(',', ''));
+      if (node.parentElement.matches('a')) {
+        node.parentElement.setAttribute('aria-label', label + ' ' + node.parentElement.lastChild.textContent);
+      } else {
+        const accessible = document.createElement('span');
+        accessible.className = 'sr-only';
+        accessible.textContent = label + ' ';
+        node.before(accessible);
       }
-      if (progress < 1) requestAnimationFrame(count);
+      node.setAttribute('aria-hidden','true');
+      if (window.observeSection) node.style.minWidth = label.length + 'ch';
+      return {node, label, value};
+    });
+    let frame;
+    function animate(active) {
+      cancelAnimationFrame(frame);
+      if (!active || reduced.matches) {
+        for (const {node,label} of totals) node.textContent = label;
+        return;
+      }
+      const start = performance.now();
+      function count(now) {
+        const progress = Math.min(1, Math.max(0, (now - start) / 1600));
+        const ratio = 1 - (1 - progress) ** 2;
+        for (const {node, label, value} of totals) {
+          node.textContent = progress === 1 ? label : numberFormat.format(Math.floor(value * ratio));
+        }
+        if (progress < 1) frame = requestAnimationFrame(count);
+      }
+      count(start);
     }
-    requestAnimationFrame(count);
-  }, {threshold: .24});
-  countObserver.observe(scale);
+    if (window.observeSection) window.observeSection(group, animate);
+    else {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < .24) return;
+        observer.disconnect();
+        animate(true);
+      }, {threshold:.24});
+      observer.observe(group);
+    }
+  }
+  watchTotals(find('.scale'));
+  if (window.observeSection) document.querySelectorAll('.counts').forEach(watchTotals);
 
   find('.viewer-bar button').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
@@ -357,8 +359,7 @@
     syncPlayback();
   });
 
-  // Browsers isolate local files. Use in-memory copies for text downloads
-  // and let the native player open the original MP4 without leaving the page.
+  // Browsers isolate local files. Use in-memory copies for text downloads.
   if (location.protocol === 'file:') {
     const localText = (path, text, type) => {
       const link = find('a[href="' + path + '"]');
@@ -367,11 +368,6 @@
     };
     localText('citation.bib', find('#bibtex').textContent.trim() + '\n', 'application/x-bibtex');
     localText('assets/samples.json', JSON.stringify(window.SPATIALMIND_SAMPLES, null, 2) + '\n', 'application/json');
-    const link = find('#sample-download');
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.title = 'Open original observation';
-    link.setAttribute('aria-label', link.title);
   }
 
   let copyTimer;
@@ -395,6 +391,6 @@
   });
 
   // Preserve incoming section links from the previous site.
-  const legacy = { '#top': 'overview', '#main': 'overview', '#abstract': 'teaser', '#data': 'dataset', '#cite': 'citation', '#research': 'overview', '#data-engine': 'dataset', '#method': 'model', '#resources': 'citation' };
+  const legacy = { '#top': 'overview', '#research': 'overview', '#data-engine': 'dataset', '#method': 'model', '#resources': 'citation' };
   if (legacy[location.hash]) location.replace('#' + legacy[location.hash]);
 })();

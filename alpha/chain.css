@@ -1,0 +1,54 @@
+/* Stack the descriptions in one grid cell sized by the longest step. */
+.chain-demo .progression small {
+  display:block;
+  visibility:hidden;
+}
+.chain-demo .progression [aria-pressed=true] + small {
+  visibility:visible;
+  animation:none;
+}
+@media (min-width:761px) and (min-height:612px) {
+  .chain-demo .progression { display:grid; grid-template-columns:minmax(0,1fr); }
+  .chain-demo .progression button {
+    padding-block:clamp(10px,1.8svh,16px);
+    border-color:var(--line);
+    transition:color .16s ease;
+  }
+  .chain-demo .progression button[aria-pressed=true] { border-color:var(--accent); }
+  .chain-demo .progression small { grid-area:6 / 1; margin-top:15px; border:0; padding:0; }
+}
+/* Wide, short screens still use the horizontal tab strip. */
+@media (orientation:landscape) and (min-width:981px) and (max-height:611px) {
+  .chain-demo { grid-template-columns:2fr 2fr 1fr 1fr 2fr 2fr; gap:10px 0; }
+  .chain-demo .progression button { padding:0; }
+}
+
+/* Reserve the depth controls' space when showing the earlier and later frames. */
+.chain-demo #chain-view { display:grid; grid-template-columns:minmax(0,1fr); }
+.chain-demo .map-actions[hidden] { display:flex !important; visibility:hidden; }
+.chain-demo #chain-note { grid-row:2; min-height:2lh; }
+#chain-playback {
+  position:absolute;
+  z-index:3;
+  top:6%;
+  right:4%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:4px 10px;
+  min-width:79px;
+  border-radius:4px;
+  background:#041c30c9;
+  color:white;
+  font-size:13px;
+  font-weight:510;
+}
+#chain-playback:hover { background:var(--ink); }
+#chain-playback:focus-visible { outline:2px solid white; outline-offset:2px; }
+@media (max-width:760px), (orientation:landscape) and (max-height:611px) {
+  #chain-playback { font-size:11px; min-width:70px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #chain-playback { display:none; }
+}

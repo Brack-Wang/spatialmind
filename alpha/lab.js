@@ -189,7 +189,7 @@
     follow();
   }
   function jump(f) {
-    video.pause();
+    playback.hold();
     video.preload='auto';
     video.currentTime = (f-1)/sample.fps + .001;
     paint(f);
@@ -220,9 +220,67 @@
   seek.oninput = () => jump(+seek.value);
   root.querySelectorAll('[data-study]').forEach(b=>b.onclick=()=>{mode=b.dataset.study;renderPane();});
 
-  let playOnArrival = false;
-  function choose(s, initial = false, arriving = false) {
-    playOnArrival = false;
+  const playback = window.observeVideo(video, play);
+
+  // Read the original text to preserve the precision and notation of measurements.
+  // The page also bundles the records for local files and offline viewing.
+  function sourceRow(label, value, path) {
+    const row = document.createElement('details');
+    const summary = document.createElement('summary');
+    const preview = document.createElement('pre');
+    const download = document.createElement('a');
+    summary.textContent = label;
+    preview.tabIndex = 0;
+    preview.setAttribute('aria-label', label + ' JSON');
+    download.href = path;
+    download.download = '';
+    download.textContent = 'Download JSON';
+    download.setAttribute('aria-label', 'Download ' + label + ' JSON');
+    row.append(summary, preview, download);
+    row.addEventListener('toggle', async () => {
+      if (!row.open) return;
+      if (!preview.hasChildNodes()) {
+        if (location.protocol !== 'file:') {
+          preview.setAttribute('aria-busy', 'true');
+          preview.textContent = 'Loading…';
+          try {
+            const response = await fetch(path);
+            if (!response.ok) throw new Error('Source unavailable');
+            const text = await response.text();
+            JSON.parse(text);
+            preview.textContent = text;
+          } catch {
+            preview.textContent = JSON.stringify(value, null, 2);
+          } finally {
+            preview.removeAttribute('aria-busy');
+          }
+        } else {
+          preview.textContent = JSON.stringify(value, null, 2);
+        }
+      }
+      if (!row.open || !row.isConnected) return;
+      if (preview.getBoundingClientRect().top > innerHeight - 120) {
+        row.scrollIntoView({block:'nearest', behavior:reduced.matches ? 'instant' : 'smooth'});
+      }
+    });
+    return row;
+  }
+
+  function renderSources(s, folder) {
+    const {id, question, options, family, domain} = s;
+    $('#lab-files').replaceChildren(
+      sourceRow('Reference calculation', s.computation, folder + 'computation.json'),
+      sourceRow('Question record', {id, question, options, family, domain}, folder + 'question.json'),
+      s.training_target
+        ? sourceRow('Training PSC', s.training_target, folder + 'psc_target.json')
+        : sourceRow('Archived prediction', s.prediction, folder + 'psc_prediction.json'),
+      sourceRow('Six training chains', {
+        kind:'training_supervision', not_benchmark_predictions:true, examples:data.training
+      }, base + 'training-psc.json')
+    );
+  }
+
+  function choose(s) {
     sample = s;
     picker.value = s.id;
     picker.title = s.title;
@@ -239,15 +297,11 @@
     $('#paper-pedestrian').hidden = s.id !== 'L3FD-c78065b331bfa5';
     $('#lab-source').textContent = (s.domain==='waymo'?'Waymo Open Dataset':'Ego-Exo4D')+' · '+s.id+' · '+(s.observed_frames===1?'Single image':s.observed_frames+' observed frames · '+s.fps+' fps');
     $('#lab-notes').open = false;
-    const files = {'Reference calculation':'computation.json','Question record':'question.json'};
-    if (s.training_target) files['Training PSC']='psc_target.json';
-    else files['Archived prediction']='psc_prediction.json';
-    $('#lab-files').innerHTML = Object.entries(files).map(([label,file])=>'<a href="'+folder+file+'" download>'+label+'</a>').join('')+
-      '<a href="'+base+'training-psc.json" download>Six training chains</a>';
+    renderSources(s, folder);
     video.pause();
     cancelAnimationFrame(tick);
     video.preload='none';
-    video.poster = folder+'frames/'+(initial && s.media.full?'cutoff':'first')+'.jpg';
+    video.poster = folder+'frames/first.jpg';
     video.src = base+media.path;
     video.setAttribute('aria-label',s.title);
     canvas.width=media.width; canvas.height=media.height;
@@ -257,15 +311,9 @@
     seek.max=s.target_frame;
     box.parentElement.hidden=!Object.keys(s.overlay?.entities||{}).length;
     box.nextElementSibling.textContent = s.domain==='waymo'?'Waymo projected boxes':'SAM3 pseudo-label boxes';
-    paint(initial && s.media.full?s.observed_frames:1);
+    paint(1);
     renderPane();
-    video.currentTime=(frame-1)/s.fps;
-    if (!initial && s.target_frame>1 && !reduced.matches && !navigator.connection?.saveData) {
-      if (arriving && video.getBoundingClientRect().top >= innerHeight) {
-        playOnArrival = true;
-        video.preload = 'auto';
-      } else play();
-    }
+    playback.select(s.target_frame > 1);
   }
   // Short labels fit the phone picker. Keep the original titles on the videos.
   const sceneNames = {
@@ -297,17 +345,8 @@
     const s = samples.find(s=>s.id===id);
     if (!s) return false;
     root.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
-    choose(s, false, true);
+    choose(s);
     return true;
   };
-  document.addEventListener('visibilitychange',()=>{ if (document.hidden) video.pause(); });
-  new IntersectionObserver(entries => {
-    const e = entries.at(-1);
-    if (!e.isIntersecting) video.pause();
-    if (playOnArrival && e.intersectionRatio >= .5) {
-      playOnArrival = false;
-      if (!document.hidden) play();
-    }
-  }, {threshold:[0,.5]}).observe(video);
-  choose(samples.find(s=>s.id.includes('indiana_cooking')) || samples[0],true);
+  choose(samples.find(s=>s.id.includes('indiana_cooking')) || samples[0]);
 })();

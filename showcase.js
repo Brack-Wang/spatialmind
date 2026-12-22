@@ -76,7 +76,52 @@
   });
   split.addEventListener('input',updateSplit);
   updateSplit();
-  step(1);
+  if (!window.observeSection) {
+    step(1);
+    return;
+  }
+
+  // Keep the selected step and the reader's pause state across viewport changes.
+  worked.classList.add('chain-demo');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.id = 'chain-playback';
+  toggle.innerHTML = '<svg class="ico small" aria-hidden="true"><use/></svg><span></span>';
+  view.querySelector('.wipe').prepend(toggle);
+  const caption = view.querySelector('#chain-note');
+  let active = false, paused = false, timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || !active) return;
+    timer = setTimeout(() => {
+      const index = steps.findIndex(item => item.getAttribute('aria-pressed') === 'true');
+      step((index + 1) % steps.length);
+      schedule();
+    }, 1100);
+  }
+  function setPaused(value) {
+    paused = value;
+    const label = paused ? 'Play' : 'Pause';
+    toggle.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
+    toggle.querySelector('span').textContent = label;
+    toggle.setAttribute('aria-label', label + ' training steps');
+    caption.setAttribute('aria-live', paused || reduced.matches ? 'polite' : 'off');
+    schedule();
+  }
+  toggle.addEventListener('click', () => setPaused(!paused));
+  // Pause before a pointer or keyboard interaction can lose its target.
+  function interrupt(event) {
+    if (!paused && event.target.closest('.progression button, [data-map], #split')) setPaused(true);
+  }
+  for (const type of ['pointerdown', 'focusin', 'input', 'click']) {
+    worked.addEventListener(type, interrupt, true);
+  }
+  setPaused(false);
+  step(reduced.matches ? 1 : 0);
+  window.observeSection(worked, visible => {
+    active = visible;
+    schedule();
+  });
 })();
 
 // Figure 1 uses five sampled input frames and one actual future frame.

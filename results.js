@@ -72,11 +72,11 @@
 
   // Start the bars when the chart enters the viewport, also after a tab
   // change. Ranking changes insert new bars and restart their animation.
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting);
-  });
-  observer.observe(futureBars);
-  observer.observe(chart);
+  for (const bars of [futureBars, chart]) {
+    const reveal = active => bars.classList.toggle('in-view', active);
+    if (window.observeSection) window.observeSection(bars, reveal, {threshold:.15});
+    else new IntersectionObserver(([entry]) => reveal(entry.isIntersecting)).observe(bars);
+  }
 
   function rank() {
     const column = score.selectedIndex + 1;

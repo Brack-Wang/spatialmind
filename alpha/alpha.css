@@ -1,12 +1,19 @@
-/* Alpha keeps the editorial column shared with Beta. */
+/* Keep the cover full bleed. All editorial sections share one reading width. */
+.wrap, .wide { width:min(90%,clamp(920px,75vw,1064px)); }
+#masthead .brand { font-size:clamp(20px,1.8vw,25px); font-weight:650; }
+.scale b, .counts b { font-variant-numeric:tabular-nums; }
+@media (max-width:370px) {
+  #masthead .paper-link { padding-inline:7px; }
+}
+
 @media (min-width:981px) {
-  #nav { gap:clamp(12px,1.55vw,26px); }
-  .navigation { gap:clamp(16px,1.7vw,26px); }
+  #nav { gap:clamp(17px,2vw,30px); }
+  .navigation { gap:clamp(14px,1.6vw,23px); }
 }
 
 /* Let the cover grow on short screens so the controls clear the credit. */
 .cinema:not(:fullscreen, .expanded) { height:auto; }
-.cover-wrap { min-height:min(calc(100svh - var(--header)),990px); }
+.cover-wrap { max-width:1112px; min-height:min(calc(100svh - var(--header)),990px); }
 /* Fade only the upper layer. Reversing direction keeps the current blend. */
 [data-dissolve] #road { z-index:0; opacity:1; transition:none; }
 [data-dissolve] #court {
@@ -32,7 +39,7 @@
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
 /* Keep the two institution marks together as the column narrows. */
-#authors { padding-block:clamp(56px,5vw,84px); }
+#authors { padding-block:clamp(44px,6.8svh,70px); }
 #authors .partners {
   gap:clamp(18px,3.75vw,56px);
   margin-bottom:clamp(26px,2.2vw,34px);
@@ -87,7 +94,7 @@
 }
 .demo .case h2 { margin:0; min-height:0; max-width:none; }
 @media (min-width:611px) and (min-height:612px) {
-  .demo .case { height:clamp(222px,23vw,312px); }
+  .demo .case { height:clamp(215px,min(21vw,36svh),286px); }
   .demo .case h2 { font-size:clamp(16px,1.65vw,23px); line-height:1.19; }
   .demo .case .level-name { font-size:clamp(11px,1.04vw,14px); }
   .demo .case .case-text { padding-bottom:clamp(15px,1.6vw,23px); }
@@ -182,6 +189,9 @@
 .demo .crossing-case :is(video,.target-corners) { height:91%; }
 .demo .crossing-case video { mask-image:linear-gradient(#000 75%,transparent); }
 .demo .crossing-case .recording-time { right:6%; left:auto; }
+/* The final crossing frame has a bright sky behind the L3 label. */
+.demo .crossing-case .screen::before { z-index:1; background:linear-gradient(#02172bba,transparent); }
+.demo .crossing-case .level-name { z-index:2; }
 @media (max-width:860px), (max-height:611px) {
   .demo .still-case :is(.scene-still,.target-corners) { transform:translateY(-27%); }
   .demo .crossing-case :is(video,.target-corners) { height:76%; }
@@ -190,4 +200,88 @@
   .demo .still-case :is(.scene-still,.target-corners) { transform:translateY(-26%); }
   .demo .still-case h2 { max-width:71%; }
   .demo .crossing-case :is(video,.target-corners) { height:min(83%,41vw); }
+}
+
+/* Leave room for the caption and pinned masthead on shorter displays.
+   The original images in the zoom dialog keep their full resolution. */
+@media (min-width:761px) {
+  #teaser {
+    max-width:clamp(600px,110svh,920px);
+    margin-top:clamp(32px,5svh,56px);
+    scroll-margin-top:clamp(20px,12svh - 50px,70px);
+  }
+  .paper-figure > button { padding:clamp(8px,1.4svh,14px); }
+  #teaser figcaption { margin-top:clamp(14px,2.4svh,24px); font-size:15px; line-height:1.55; }
+  #teaser h3 { font-size:clamp(20px,1.6vw,23px); }
+  #teaser figcaption p, #pipeline figcaption { text-wrap:balance; }
+  .explain { padding-top:clamp(20px,3.4svh,34px); gap:clamp(20px,3vw,44px); }
+  #pipeline { max-width:clamp(620px,119svh,960px); margin:clamp(16px,2.6svh,26px) auto 0; }
+  #pipeline figcaption { margin-top:14px; font-size:15px; }
+  .architecture button { max-width:clamp(610px,155svh - 340px,960px); margin-inline:auto; }
+  .architecture figcaption { margin-top:clamp(14px,2.2svh,22px); gap:3.5%; }
+  .architecture p { margin-top:6px; line-height:1.5; }
+}
+@media (min-width:981px) {
+  :root { --section-space:clamp(48px,7svh,84px); --head-space:clamp(24px,3.8svh,36px); }
+  .section, .film { padding-block:var(--section-space); }
+  .section-head { margin-bottom:var(--head-space); }
+  .demo-intro { padding-block:var(--section-space) var(--head-space); }
+  :is(.section-head,.film,.result-intro,.paper,.demo-intro) h2 { font-size:clamp(35px,3.25vw,47px); }
+  .scale { padding-block:clamp(28px,4.5svh,46px); }
+  .scale b { font-size:clamp(36px,3.4vw,50px); }
+  .scale a { font-size:clamp(14px,1.1vw,16px); }
+  .film p:not(.kicker), .demo-intro > p, .result-intro p:not(.kicker) { font-size:clamp(16px,1.25vw,18px); }
+  .section-head > p { font-size:clamp(16px,1.16vw,17px); }
+
+  /* Preserve video aspect ratios, and let long answers wrap in the adjacent column. */
+  .ex-question { padding:clamp(22px,2.35vw,34px); }
+  #sample-question { padding-block:clamp(20px,3.1svh,32px); font-size:clamp(21px,1.75vw,26px); }
+  #sample-reference strong.ex-numeric { font-size:clamp(40px,4.2vw,58px); }
+  #sample-reference strong.ex-sentence { font-size:clamp(22px,1.95vw,28px); }
+  .worked { grid-template-columns:1.08fr 1fr; gap:5%; }
+  .progression button { padding-block:clamp(12px,2svh,18px); }
+  .map-actions, #chain-note { margin-top:10px; }
+  .chain-source { margin-top:16px; padding-top:14px; flex-wrap:nowrap; }
+  .chain-source > a { flex-shrink:0; }
+  .result-intro { margin-bottom:var(--head-space); }
+  .forecast-chart { padding:clamp(22px,3.4svh,34px); gap:22px; }
+  .result-view { padding-block:22px; }
+  #chart { margin-block:18px; gap:clamp(4px,4svh - 25px,13px); }
+  .bar { line-height:1.35; gap:18px; font-size:14px; }
+  .bar b { font-size:15px; }
+  .bar-track { height:14px; }
+  .bib { margin-block:26px 20px; padding:20px 26px; }
+  .bib pre { line-height:1.52; padding-block:14px; }
+  .licensing { padding-top:18px; }
+}
+@media (min-width:981px) and (max-height:760px) {
+  #model, #chain, #results { padding-top:clamp(28px,5svh,38px); }
+  .architecture figcaption { margin-top:12px; }
+  .architecture img { margin-bottom:4px; }
+}
+@media (max-width:980px) {
+  .section { padding-block:clamp(36px,5svh,54px); }
+  .section-head, #lab .section-head { margin-bottom:24px; }
+  #chart { gap:clamp(7px,1.25svh,12px); margin-block:20px; }
+  .bar { line-height:1.35; }
+  .bar-track { height:13px; }
+  .bar b { font-size:15px; }
+}
+@media (max-width:820px) {
+  .architecture figcaption { margin-top:16px; gap:16px; }
+  .architecture p { line-height:1.5; }
+  .architecture h3 { font-size:18px; }
+  .architecture img { margin-bottom:5px; }
+  .explain { gap:14px; }
+  #pipeline { margin-top:20px; }
+}
+@media (max-width:620px) {
+  /* Align every model with its bar and score, including narrow phones. */
+  #ranking { padding-block:22px; }
+  .bar { grid-template-columns:min(41vw,174px) minmax(0,1fr) 3.35em; gap:7px; font-size:13px; }
+  .bar .bar-track { grid-column:2; grid-row:1; height:10px; }
+  .bar b { grid-column:3; font-size:14px; }
+  #model .section-head { margin-bottom:18px; }
+  #model .section-head p { line-height:1.5; }
+  .result-intro { gap:20px; }
 }

@@ -63,3 +63,24 @@
   #radar select { font-size:13px; padding:5px 3px; }
   #radar .radar-line strong { font-size:16px; }
 }
+
+/* Keep the legend and the two raw scores in view alongside the plot. */
+@media (min-width:981px) {
+  #radar .radar-panel { padding:12px clamp(12px,1.35vw,20px); }
+  #radar-plot { max-width:clamp(382px,58svh,480px); margin-bottom:6px; }
+  #radar .radar-scale { margin-bottom:10px; }
+  #radar .radar-line { min-height:36px; }
+  #radar .radar-line.radar-control { padding-top:8px; }
+}
+
+/* Grow the six traces together. Keep axis labels and the numeric scale fixed. */
+@media (prefers-reduced-motion:no-preference) {
+  #radar-plot.in-view .radar-traces {
+    transform-origin:228px 180px;
+    animation:reveal-traces .85s cubic-bezier(.2,.72,.22,1) both;
+  }
+  #radar-plot.in-view .radar-values { animation:reveal-scores .35s ease-out .55s both; }
+  #radar-plot .axis text { transition:fill .25s; }
+}
+@keyframes reveal-traces { from { transform:scale(0); } to { transform:scale(1); } }
+@keyframes reveal-scores { from { opacity:0; } to { opacity:1; } }

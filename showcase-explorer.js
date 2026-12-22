@@ -10,14 +10,11 @@
   const count = document.createElement('span');
   count.className = 'ex-count';
   count.setAttribute('role', 'status');
-  const totals = document.createElement('span');
-  totals.className = 'ex-totals';
-  totals.setAttribute('role', 'status');
   const filters = find('.ex-filters');
   const taskList = find('#task-list');
   const backToTasks = find('.ex-all-tasks');
   const header = document.getElementById('masthead');
-  filters.prepend(count, totals);
+  filters.prepend(count);
 
   // Show the shortcut only after the choices have scrolled out of view.
   function updateShortcut() {
@@ -34,8 +31,6 @@
   const image = find('#sample-image');
   const playButton = find('#sample-play');
   const seek = find('#sample-seek');
-  const speed = find('#sample-speed');
-  const expand = find('#sample-fullscreen');
   const reference = find('#sample-reference');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pad = n => String(n).padStart(2, '0');
@@ -44,6 +39,7 @@
   let pendingFrame, seekableURL, download;
   let mediaVisible = !('IntersectionObserver' in window);
   let playOnArrival = false;
+  const playback = window.observeVideo?.(video, playVideo);
 
   // The question may name a specific frame, so the slider steps in frames.
   function currentFrame() {
@@ -65,6 +61,7 @@
   }
 
   function setFrame(frame) {
+    playback?.hold();
     playOnArrival = false;
     video.pause();
     overlay.hidden = true;
@@ -120,31 +117,10 @@
     else video.pause();
   }
 
-  function syncFullscreen() {
-    const open = document.fullscreenElement === media || media.classList.contains('ex-fullscreen');
-    expand.setAttribute('aria-label', open ? 'Exit fullscreen' : 'Enter fullscreen');
-    expand.title = open ? 'Exit fullscreen' : 'Fullscreen';
-  }
-
-  expand.addEventListener('click', async () => {
-    if (document.fullscreenElement === media) return document.exitFullscreen();
-    if (media.requestFullscreen && !media.classList.contains('ex-fullscreen')) {
-      try { await media.requestFullscreen(); return; } catch { /* Embedded browser fallback. */ }
-    }
-    media.classList.toggle('ex-fullscreen');
-    syncFullscreen();
-  });
-  document.addEventListener('fullscreenchange', syncFullscreen);
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && media.classList.contains('ex-fullscreen')) expand.click();
-  });
   playButton.addEventListener('click', toggleVideo);
   overlay.addEventListener('click', toggleVideo);
   video.addEventListener('play', () => { overlay.hidden = true; });
-  video.addEventListener('loadedmetadata', () => {
-    video.playbackRate = Number(speed.value);
-    seekToFrame();
-  });
+  video.addEventListener('loadedmetadata', seekToFrame);
   video.addEventListener('click', toggleVideo);
   video.addEventListener('keydown', event => {
     if (event.code === 'Space') toggleVideo();
@@ -156,7 +132,6 @@
   find('#ex-back').addEventListener('click', () => setFrame(currentFrame() - 1));
   find('#ex-forward').addEventListener('click', () => setFrame(currentFrame() + 1));
   seek.addEventListener('input', () => setFrame(Number(seek.value)));
-  speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
   for (const event of ['play', 'pause', 'timeupdate', 'loadedmetadata', 'seeked', 'ended']) {
     video.addEventListener(event, updatePlayer);
   }
@@ -165,13 +140,13 @@
     find('.ex-error').hidden = false;
     overlay.hidden = true;
   });
-  document.addEventListener('visibilitychange', () => {
+  if (!playback) document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       playOnArrival = false;
       video.pause();
     }
   });
-  if ('IntersectionObserver' in window) {
+  if (!playback && 'IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
       mediaVisible = entries[entries.length - 1].isIntersecting;
       if (!mediaVisible) video.pause();
@@ -195,9 +170,9 @@
     find('.ex-error a').href = current.video;
     find('.ex-transport').hidden = still;
     overlay.hidden = still;
-    find('#sample-download').href = current.video;
     find('#sample-source').textContent = current.source;
     if (still) {
+      playback?.hold();
       media.classList.remove('ex-playing');
       video.removeAttribute('src');
       video.load();
@@ -212,7 +187,8 @@
       video.setAttribute('aria-label', current.title + '. Space to play, arrow keys to step through frames.');
       updatePlayer();
       // A link from a different section can take time to scroll to the player.
-      if (autoplay && !document.hidden) {
+      if (playback) playback.select(true, autoplay);
+      else if (autoplay && !document.hidden) {
         if (mediaVisible) playVideo();
         else playOnArrival = true;
       }
@@ -419,12 +395,7 @@
       button.setAttribute('aria-pressed', button.dataset.task === family);
     }
     matches = pool.filter(s => !scenePicker.value || s.domain === scenePicker.value);
-    const selected = tasks.filter(t => family ? t.id === family : t.level === level);
-    const taskLabel = family ? selected[0].label : '';
-    const domain = scenePicker.value || 'total';
-    const train = selected.reduce((sum, task) => sum + task[domain][0], 0);
-    const test = selected.reduce((sum, task) => sum + task[domain][1], 0);
-    totals.textContent = train.toLocaleString('en-US') + ' training pairs · ' + test + ' test questions';
+    const taskLabel = family ? tasks.find(task => task.id === family).label : '';
     const heading = document.createElement('strong');
     heading.textContent = taskLabel || 'All ' + level + ' tasks';
     const type = matches.every(item => item.is_still) ? 'still image'
@@ -455,11 +426,7 @@
     group.className = 'ex-group';
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', id + ' tasks');
-    const all = document.createElement('span');
-    all.className = 'ex-view-all';
-    all.textContent = 'View all';
-    heading.setAttribute('aria-label', 'View all ' + id + ' tasks in ' + heading.lastChild.textContent);
-    heading.append(all);
+    heading.setAttribute('aria-description', 'Show all tasks in this group');
     heading.replaceWith(group);
     group.append(heading);
     heading.addEventListener('click', event => chooseTask(id, '', event));

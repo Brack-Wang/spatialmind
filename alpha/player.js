@@ -74,12 +74,6 @@ window.createRecordedPlayer = function(viewer) {
   const duration = () => row().durations[phase];
   const active = () => phase === 0 ? row().observed : phase === 2 ? [row().recording] : [];
   const running = () => visible && !paused && !document.hidden && !viewer.open;
-  const hints = [
-    ['Watch the red grater on the left of the kitchen counter.', 'The model predicts 0.772 m. The next six seconds were hidden from it.',
-      'Kitchen · Frames 37–66 at 1.5× speed.', 'The grater was 3.1 cm closer than SpatialMind predicted.'],
-    ['Follow the person in a green jacket crossing in front of the yellow car.', 'SpatialMind predicts the pedestrian will be ahead and to the left.',
-      'Crosswalk · Frames 42–61 at 1.5× speed.', 'The pedestrian reappears on the left after the pickup passes.']
-  ];
 
   function draw() {
     const part = elapsed / duration();
@@ -98,8 +92,6 @@ window.createRecordedPlayer = function(viewer) {
     const {el, observed, input, recording, clock, study} = row();
     root.dataset.phase = el.dataset.phase = steps[phase].dataset.step;
     steps.forEach((b,i) => b.setAttribute('aria-pressed',i === phase));
-    find('#demo-insight').textContent = hints[current][phase];
-    find('#demo-inspect').dataset.openStudy = study.id;
     const reveal = phase >= 2;
     input.hidden = reveal;
     recording.hidden = clock.hidden = !reveal;
@@ -252,8 +244,6 @@ window.createRecordedPlayer = function(viewer) {
     }
   });
   // Do not preload either recording while the cover is playing.
-  find('#demo-insight').textContent=hints[current][0];
-  find('#demo-inspect').dataset.openStudy=row().study.id;
   sync();
   return sync;
 };

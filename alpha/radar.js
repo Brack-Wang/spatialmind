@@ -40,7 +40,7 @@
     svg(plot,'circle',{class:'radar-grid',cx:228,cy:180,r:radius*n/5});
   }
   const axesGroup = svg(plot,'g',{class:'radar-axes'});
-  const series = svg(plot,'g',{'pointer-events':'none'});
+  const series = svg(plot,'g',{'pointer-events':'none',class:'radar-traces'});
   const values = svg(plot,'g',{'pointer-events':'none',class:'radar-values'});
   const labels = axes.map(([x,y,first,second],i) => {
     task.add(new Option(tasks[i].label, tasks[i].id));
@@ -72,13 +72,13 @@
       else svg(group,'rect',{x:x-2.5,y:y-2.5,width:5,height:5});
     });
   }
-  function inspect() {
+  function inspect(announce = true) {
     const i = task.selectedIndex, item = tasks[i], other = byName.get(model.value);
     labels.forEach((label,j) => label.classList.toggle('active', j === i));
     $('metric').textContent = item.metric + ' (%)';
     $('value').textContent = ours[i+2].toFixed(2);
     $('base').textContent = other[i+2].toFixed(2);
-    figure.querySelector('.radar-sr').textContent =
+    if (announce) figure.querySelector('.radar-sr').textContent =
       item.label + ', ' + item.metric + '. SpatialMind ' + $('value').textContent + '%, ' +
       other[0] + ' ' + $('base').textContent + '%.';
   }
@@ -134,7 +134,31 @@
     inspect();
   });
   model.addEventListener('change', compare);
-  task.addEventListener('change', inspect);
+  task.addEventListener('change', () => inspect());
   compare();
   figure.querySelector('.radar-panel').hidden = false;
+
+  // Tour each axis once, starting with the three prediction tasks. Keep
+  // the comparison model fixed and yield as soon as the reader interacts.
+  const start = task.selectedIndex;
+  let timer, manual = false;
+  function takeControl() {
+    manual = true;
+    clearInterval(timer);
+  }
+  for (const event of ['focusin', 'pointerdown', 'change', 'keydown', 'click']) {
+    figure.addEventListener(event, takeControl, true);
+  }
+  window.observeSection(plot, active => {
+    clearInterval(timer);
+    plot.classList.toggle('in-view', active);
+    if (!active || manual) return;
+    task.selectedIndex = start;
+    inspect(false);
+    timer = setInterval(() => {
+      task.selectedIndex = (task.selectedIndex + 1) % tasks.length;
+      inspect(false);
+      if (task.selectedIndex === start) clearInterval(timer);
+    }, 2400);
+  });
 })();
