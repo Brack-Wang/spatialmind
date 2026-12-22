@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.340 --> 00:00:02.850
+We humans have an instinct for
+where things will be
+
+2
+00:00:02.850 --> 00:00:04.394
+a few seconds from now.
+
+3
+00:00:04.840 --> 00:00:07.605
+It helps us cross a busy street
+or catch a ball.
+
+4
+00:00:08.050 --> 00:00:10.270
+Can an AI that answers questions
+
+5
+00:00:10.270 --> 00:00:12.102
+about videos learn to do the same?
+
+6
+00:00:12.540 --> 00:00:14.680
+Most tests for vision-language models
+
+7
+00:00:14.680 --> 00:00:16.870
+focus on what’s already visible.
+
+8
+00:00:17.260 --> 00:00:19.060
+How well can they use motion
+
+9
+00:00:19.060 --> 00:00:21.391
+to predict future distances in meters?
+
+10
+00:00:21.950 --> 00:00:24.271
+To find out, we built SpatialMind.
+
+11
+00:00:24.650 --> 00:00:26.630
+A dataset teaches these skills,
+
+12
+00:00:26.630 --> 00:00:28.250
+a benchmark measures them,
+
+13
+00:00:28.250 --> 00:00:31.858
+and a new model learns to predict
+how a scene will change.
+
+14
+00:00:32.340 --> 00:00:34.210
+Our data engine starts with videos
+
+15
+00:00:34.210 --> 00:00:36.895
+of driving and everyday activities.
+
+16
+00:00:37.160 --> 00:00:40.172
+It tracks objects and the camera
+in three dimensions.
+
+17
+00:00:40.520 --> 00:00:42.520
+From those paths, it creates questions
+
+18
+00:00:42.520 --> 00:00:44.398
+and calculates the answers.
+
+19
+00:00:44.980 --> 00:00:47.460
+Over 30,000 training examples
+
+20
+00:00:47.460 --> 00:00:49.756
+show the model how to reach each answer.
+
+21
+00:00:50.230 --> 00:00:52.640
+A separate benchmark tests it on 2,000
+
+22
+00:00:52.640 --> 00:00:55.836
+human-reviewed questions
+across eight tasks.
+
+23
+00:00:56.420 --> 00:00:58.950
+On this road, we can measure
+the car’s speed
+
+24
+00:00:58.950 --> 00:01:00.457
+and how far it travels.
+
+25
+00:01:00.810 --> 00:01:02.638
+Then we ask which way it will turn.
+
+26
+00:01:03.000 --> 00:01:05.046
+The model sees only the approach.
+
+27
+00:01:07.650 --> 00:01:09.766
+The later frames reveal a right turn.
+
+28
+00:01:10.650 --> 00:01:12.840
+How does our model judge distance?
+
+29
+00:01:12.840 --> 00:01:16.349
+It combines several views
+to estimate depth in meters.
+
+30
+00:01:16.750 --> 00:01:19.276
+It also accounts for
+the camera’s own motion.
+
+31
+00:01:19.830 --> 00:01:22.610
+We train the model on
+each step of a prediction.
+
+32
+00:01:22.610 --> 00:01:25.080
+We call this a Progressive State Chain.
+
+33
+00:01:25.480 --> 00:01:28.180
+It locates the target,
+estimates its position,
+
+34
+00:01:28.180 --> 00:01:31.185
+then uses motion
+to predict where it will be.
+
+35
+00:01:31.670 --> 00:01:33.916
+Watch the person with the dark backpack.
+
+36
+00:01:34.200 --> 00:01:36.566
+The gap has grown by almost four meters.
+
+37
+00:01:36.930 --> 00:01:39.407
+How far away will they be
+in four seconds?
+
+38
+00:01:39.920 --> 00:01:43.660
+The recording shows a gap
+of 16.75 meters.
+
+39
+00:01:43.660 --> 00:01:46.516
+That’s the answer the model
+learns to predict.
+
+40
+00:01:46.970 --> 00:01:49.790
+SpatialMind ranks first
+among twenty-one models,
+
+41
+00:01:49.790 --> 00:01:52.977
+with a score of 52.65.
+
+42
+00:01:53.680 --> 00:01:55.610
+That’s nearly seven points above
+
+43
+00:01:55.610 --> 00:01:57.854
+standard fine-tuning on the same data.
+
+44
+00:01:59.230 --> 00:02:01.640
+With SpatialMind, we can teach and test
+
+45
+00:02:01.640 --> 00:02:04.348
+how well models predict
+where things will be.

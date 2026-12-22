@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040b12">
+  <title>SpatialMind · From Sight to Foresight</title>
+  <meta name="description" content="Watch SpatialMind explore spatial reasoning and future prediction in vision-language models in 2 minutes and 5 seconds.">
+  <link rel="canonical" href="https://brack-wang.github.io/spatialmind/film/">
+  <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="SpatialMind · From Sight to Foresight">
+  <meta property="og:description" content="Spatial reasoning and future prediction in vision-language models · 2:05">
+  <meta property="og:url" content="https://brack-wang.github.io/spatialmind/film/">
+  <meta property="og:image" content="https://brack-wang.github.io/spatialmind/film/story-cover.jpg">
+  <meta property="og:image:alt" content="A city intersection and a basketball hoop seen from a player's perspective">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: #040b12;
+      color: white;
+    }
+    main {
+      position: relative;
+      width: min(100vw, 177.7778vh);
+      width: min(100vw, 177.7778dvh);
+      aspect-ratio: 16 / 9;
+    }
+    video { display: block; width: 100%; height: 100%; object-fit: contain; }
+    button {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid #9bddff; outline-offset: -4px; }
+    svg {
+      display: block;
+      margin: auto;
+      width: clamp(52px, 6vw, 88px);
+      border-radius: 50%;
+      background: rgba(255,255,255,.95);
+      color: #053d5c;
+      box-shadow: 0 4px 28px #00152766;
+    }
+    button:hover svg, button:focus-visible svg { background: #bdeaff; }
+  </style>
+</head>
+<body>
+  <main>
+    <video controls controlslist="nodownload" playsinline preload="metadata"
+      src="SpatialMind-Story.mp4" poster="story-cover.jpg"
+      aria-label="SpatialMind, From Sight to Foresight">
+      <track kind="captions" label="English" srclang="en" src="SpatialMind-Story.en.vtt">
+    </video>
+    <button hidden type="button" aria-label="Play SpatialMind, 2 minutes 5 seconds">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="currentColor" d="M25 20a2 2 0 0 1 3-1.7l19 12a2 2 0 0 1 0 3.4l-19 12a2 2 0 0 1-3-1.7z"/>
+      </svg>
+    </button>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const play = document.querySelector('button');
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      play.hidden = true;
+      video.controls = true;
+      video.focus({preventScroll: true});
+      video.play().catch(() => { /* Native controls remain available for retry. */ });
+    });
+  </script>
+</body>
+</html>
