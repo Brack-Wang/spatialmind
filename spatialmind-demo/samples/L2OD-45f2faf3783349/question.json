@@ -1,0 +1,7 @@
+{
+  "id": "L2OD-45f2faf3783349",
+  "question": "Between 1.0 s and 3.4 s, how far did the cyclist wearing a backpack and a helmet move? Measure the total distance it travelled along its route, not the straight line between its start and end positions. Answer in meters.",
+  "options": null,
+  "family": "L2_object_distance",
+  "domain": "waymo"
+}

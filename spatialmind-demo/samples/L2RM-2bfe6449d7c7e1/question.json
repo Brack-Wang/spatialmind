@@ -1,0 +1,13 @@
+{
+  "id": "L2RM-2bfe6449d7c7e1",
+  "question": "Which of these best describes how the silver pickup truck with a black roof rack moves relative to you over this clip? Judge how its distance and direction from you change; the question is about its motion relative to you, not about whether the object itself is moving through the world.",
+  "options": {
+    "A": "it comes closer to you",
+    "B": "it moves across your view to the right",
+    "C": "it keeps roughly the same distance and direction from you",
+    "D": "it moves across your view to the left",
+    "E": "it moves further away from you"
+  },
+  "family": "L2_relative_motion",
+  "domain": "waymo"
+}

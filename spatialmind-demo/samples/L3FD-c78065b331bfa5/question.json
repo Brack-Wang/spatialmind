@@ -1,0 +1,7 @@
+{
+  "id": "L3FD-c78065b331bfa5",
+  "question": "You are shown only the first 20 of 40 frames of this clip. Consider the person wearing a dark backpack in frame 10. At frame 40, how far will it be from the camera, in metres?",
+  "options": null,
+  "family": "L3_future_distance",
+  "domain": "waymo"
+}

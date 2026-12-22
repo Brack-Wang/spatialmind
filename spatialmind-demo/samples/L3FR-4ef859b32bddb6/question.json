@@ -1,0 +1,13 @@
+{
+  "id": "L3FR-4ef859b32bddb6",
+  "question": "You are shown only the first 41 of 61 frames of this clip.\nConsider a person wearing a dark green jacket and black pants at frame 41.\nWhere will it be at frame 61, relative to the direction you will be facing at that moment?\n\nA. out of view, to your left\nB. straight ahead\nC. front left\nD. out of view, to your right\nE. front right",
+  "options": {
+    "A": "out of view, to your left",
+    "B": "straight ahead",
+    "C": "front left",
+    "D": "out of view, to your right",
+    "E": "front right"
+  },
+  "family": "L3_future_relation",
+  "domain": "waymo"
+}

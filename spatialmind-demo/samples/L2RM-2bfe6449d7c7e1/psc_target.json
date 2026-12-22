@@ -1,0 +1,195 @@
+{
+  "ID": "L2RM-2bfe6449d7c7e1",
+  "Question": "Which of these best describes how the silver pickup truck with a black roof rack moves relative to you over this clip? Judge how its distance and direction from you change; the question is about its motion relative to you, not about whether the object itself is moving through the world.",
+  "Task": "waymo/L2_relative_motion",
+  "Answer": "E",
+  "Candidates": {
+    "A": "it comes closer to you",
+    "B": "it moves across your view to the right",
+    "C": "it keeps roughly the same distance and direction from you",
+    "D": "it moves across your view to the left",
+    "E": "it moves further away from you"
+  },
+  "chain_text": "<GROUND>\nentity.e0 = silver pickup truck with a black roof rack\nobserved_scope = clip_frames 1:16\nreference_frame = camera_polar\nquantity = relative_motion.class5\nmeasurement_convention = relative_motion.camera_polar5@1\n</GROUND>\n<CURRENT>\nrelative_motion.range_start_end_m = [12.603,18.165]\nrelative_motion.bearing_start_end_deg = [0.034,0.652]\n</CURRENT>\n<DYNAMICS>\nrelative_motion.range_delta_m = 5.562\nrelative_motion.bearing_delta_deg = 0.618\nrelative_motion.range_trend = range_trend.increasing\nrelative_motion.bearing_trend = bearing_trend.moving_right\nrelative_motion.motion = relative_motion.receding\n</DYNAMICS>\n<ANSWER>\nE\n</ANSWER>",
+  "chain_structured": {
+    "answer": {
+      "format": "mcq",
+      "output": "E"
+    },
+    "current": [
+      {
+        "answer_bearing": false,
+        "field": "relative_motion.range_start_end_m",
+        "provenance": {
+          "binding_id": "relative_endpoints@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            69,
+            84
+          ],
+          "source_paths": [
+            "$.derivation.blocks[0].recompute.data"
+          ]
+        },
+        "reference_frame": "camera_polar",
+        "rendered": "[12.603,18.165]",
+        "role": "observed_derived",
+        "unit": "m",
+        "valid": true,
+        "value": [
+          12.603,
+          18.165
+        ]
+      },
+      {
+        "answer_bearing": false,
+        "field": "relative_motion.bearing_start_end_deg",
+        "provenance": {
+          "binding_id": "relative_endpoints@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            69,
+            84
+          ],
+          "source_paths": [
+            "$.derivation.blocks[0].recompute.data"
+          ]
+        },
+        "reference_frame": "camera_polar",
+        "rendered": "[0.034,0.652]",
+        "role": "observed_derived",
+        "unit": "deg",
+        "valid": true,
+        "value": [
+          0.034,
+          0.652
+        ]
+      }
+    ],
+    "dynamics": [
+      {
+        "answer_bearing": false,
+        "field": "relative_motion.range_delta_m",
+        "provenance": {
+          "binding_id": "endpoint_delta@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            69,
+            84
+          ],
+          "source_paths": [
+            "$.derivation.blocks[0].recompute.data"
+          ]
+        },
+        "reference_frame": "camera_polar",
+        "rendered": "5.562",
+        "role": "observed_derived",
+        "unit": "m",
+        "valid": true,
+        "value": 5.562
+      },
+      {
+        "answer_bearing": false,
+        "field": "relative_motion.bearing_delta_deg",
+        "provenance": {
+          "binding_id": "endpoint_delta@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            69,
+            84
+          ],
+          "source_paths": [
+            "$.derivation.blocks[0].recompute.data"
+          ]
+        },
+        "reference_frame": "camera_polar",
+        "rendered": "0.618",
+        "role": "observed_derived",
+        "unit": "deg",
+        "valid": true,
+        "value": 0.618
+      },
+      {
+        "answer_bearing": false,
+        "field": "relative_motion.range_trend",
+        "provenance": {
+          "binding_id": "typed_trend@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            69,
+            84
+          ],
+          "source_paths": [
+            "$.derivation.blocks[0].recompute.data"
+          ]
+        },
+        "reference_frame": null,
+        "rendered": "range_trend.increasing",
+        "role": "observed_derived",
+        "unit": "enum",
+        "valid": true,
+        "value": "range_trend.increasing"
+      },
+      {
+        "answer_bearing": false,
+        "field": "relative_motion.bearing_trend",
+        "provenance": {
+          "binding_id": "typed_trend@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            69,
+            84
+          ],
+          "source_paths": [
+            "$.derivation.blocks[0].recompute.data"
+          ]
+        },
+        "reference_frame": null,
+        "rendered": "bearing_trend.moving_right",
+        "role": "observed_derived",
+        "unit": "enum",
+        "valid": true,
+        "value": "bearing_trend.moving_right"
+      },
+      {
+        "answer_bearing": true,
+        "field": "relative_motion.motion",
+        "provenance": {
+          "binding_id": "proof_result.canonical_relative_motion@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            69,
+            84
+          ],
+          "source_paths": [
+            "$.derivation.blocks[0].recompute.data"
+          ]
+        },
+        "reference_frame": null,
+        "rendered": "relative_motion.receding",
+        "role": "observed_derived",
+        "unit": "enum",
+        "valid": true,
+        "value": "relative_motion.receding"
+      }
+    ],
+    "future": null,
+    "ground": {
+      "entities": {
+        "e0": "silver pickup truck with a black roof rack"
+      },
+      "future_target": null,
+      "measurement_convention": "relative_motion.camera_polar5@1",
+      "observed_scope": {
+        "end": 16,
+        "kind": "clip_frames",
+        "rendered": "clip_frames 1:16",
+        "start": 1
+      },
+      "quantity": "relative_motion.class5",
+      "reference_frame": "camera_polar"
+    }
+  },
+  "chain_schema": "bostr.progressive_state_chain.v2.1R",
+  "chain_sha256": "ff6619da045c7db3df0a6e31f6c32aea78f18e4b22c9bcafd28d4ead8c8e7fae"
+}

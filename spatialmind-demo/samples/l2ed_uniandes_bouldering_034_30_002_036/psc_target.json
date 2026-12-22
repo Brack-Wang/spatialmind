@@ -1,0 +1,5 @@
+{
+  "id": "l2ed_uniandes_bouldering_034_30_002_036",
+  "status": "not_a_training_record",
+  "reason": "This held-out benchmark item is not in the training split. Genuine training targets are supplied separately in training-psc.json."
+}

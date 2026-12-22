@@ -1,0 +1,17 @@
+{
+  "id": "l2ed_iiith_soccer_060_4_008_030",
+  "status": "available",
+  "provenance": {
+    "model": "SpatialMind / Qwen3.5-9B / retained step 4400",
+    "record_file_sha256": "1c07b29ca56c6f97266490b8db212da8533313237e3e76c246bc6e9f4770f58f",
+    "source_record": "step_004400/raw_generations.jsonl",
+    "run_kind": "archived_inference",
+    "fresh_blind_test": false,
+    "input_policy": "Observed RGB and question; no future frames",
+    "frame_count": 8,
+    "input_frame_indices": null,
+    "input_frame_indices_note": "The archived generation JSONL stores ID and generation only; exact selected indices and decoding flags were not persisted in that record."
+  },
+  "raw_output": "<STATE_CHAIN>\n<GROUND>\nentity.ego = camera wearer\nobserved_scope = clip_time 1.6s:6.0s\nreference_frame = anchor_clip_world_ground\nquantity = ego.net_displacement_ground\nmeasurement_convention = displacement.smoothed_endpoint_chord_7f@1\n</GROUND>\n<CURRENT>\nego.start_position_anchor_xy_m = [0.0,0.0]\nego.end_position_anchor_xy_m = [-0.1111,-0.701]\n</CURRENT>\n<DYNAMICS>\nego_motion.net_displacement_m = 0.7096\n</DYNAMICS>\n</STATE_CHAIN>\n<ANSWER>\n0.71\n</ANSWER>",
+  "answer": "0.71"
+}

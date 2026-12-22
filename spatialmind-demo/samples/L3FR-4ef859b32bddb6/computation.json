@@ -1,0 +1,2601 @@
+{
+  "id": "L3FR-4ef859b32bddb6",
+  "kind": "reference_annotation_computation",
+  "recipe": {
+    "expression": "[ LETTERS[[j for j, t in enumerate(OPTION_ORDER) if t == label][0]] + \". \" + label  for R_CAM_TO_WORLD in      [[[sum(POSE_QUERY[r][k] * EXTRINSIC_CAM_TO_VEHICLE[k][c] for k in range(3))          for c in range(3)] for r in range(3)]]  for CAM_WORLD in      [[sum(POSE_QUERY[r][k] * EXTRINSIC_CAM_TO_VEHICLE[k][3] for k in range(3))        + POSE_QUERY[r][3] for r in range(3)]]  for v in      [[sum(R_CAM_TO_WORLD[r][i] * (CENTER_WORLD_QUERY[r] - CAM_WORLD[r])            for r in range(3)) for i in range(3)]]  for x in [(FU * (-v[1]) / v[0] + CU) / W]  for label in [BAND_LABEL[\"L_OUT\" if x < EDGES[0] else \"L\" if x < EDGES[1] else \"C\" if x < EDGES[2] else \"R\" if x <= EDGES[3] else \"R_OUT\"]]][0]",
+    "data": {
+      "POSE_QUERY": [
+        [
+          1.0,
+          4.468577e-06,
+          9.5767944e-05,
+          -3.8491384e-05
+        ],
+        [
+          -4.466274e-06,
+          1.0,
+          -2.03e-10,
+          -0.000240953304
+        ],
+        [
+          -9.5764008e-05,
+          1.592e-09,
+          1.0,
+          8.035235e-06
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "EXTRINSIC_CAM_TO_VEHICLE": [
+        [
+          0.999994315929,
+          -0.00276256352,
+          0.001932964598,
+          1.538634708619
+        ],
+        [
+          0.002745476846,
+          0.999957623453,
+          0.008787130092,
+          -0.024394341232
+        ],
+        [
+          -0.001957157691,
+          -0.008781773236,
+          0.999959524177,
+          2.115094077184
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "CENTER_WORLD_QUERY": [
+        28.78787154188924,
+        10.281872464371355,
+        1.9582899882635345
+      ],
+      "FU": 2044.5083584358413,
+      "CU": 949.5746451352071,
+      "W": 1920,
+      "EDGES": [
+        0.0,
+        0.4,
+        0.6,
+        1.0
+      ],
+      "BAND_LABEL": {
+        "L_OUT": "out of view, to your left",
+        "L": "front left",
+        "C": "straight ahead",
+        "R": "front right",
+        "R_OUT": "out of view, to your right"
+      },
+      "LETTERS": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "OPTION_ORDER": [
+        "out of view, to your left",
+        "straight ahead",
+        "front left",
+        "out of view, to your right",
+        "front right"
+      ]
+    },
+    "expect": "C. front left",
+    "ndigits": 3,
+    "namespace": "math.* plus dist/sum/abs/min/max/len/range/sorted/round/atan2/degrees/radians",
+    "note": "Reads ONLY the raw operands: the 4x4 pose at the query frame, the 4x4 cam->vehicle extrinsic, the object's world centre at the query frame, two intrinsics, the image width, the four band edges, the label table and this item's option order. It composes the camera pose, maps the point into the camera, pinhole-projects it, picks the band with the SAME comparison chain band_of() uses (note `<` at three edges and `<=` at the last one), looks up the label and then the letter that label was permuted onto. It returns the shipped answer string, so the categorical judgement itself is what is verified -- not an intermediate number a human would still have to classify.",
+    "verified": true,
+    "recomputed_value": "C. front left"
+  },
+  "answer": {
+    "value": "C",
+    "unit": null,
+    "letter": null,
+    "options": {
+      "A": "out of view, to your left",
+      "B": "straight ahead",
+      "C": "front left",
+      "D": "out of view, to your right",
+      "E": "front right"
+    },
+    "type": "categorical",
+    "grading": {
+      "rule": "exact match on the label",
+      "match": "exact_option",
+      "band_edges": [
+        0.0,
+        0.4,
+        0.6,
+        1.0
+      ],
+      "dead_zone_inner": 0.03,
+      "dead_zone_outer": 0.09,
+      "margin_to_nearest_edge": 0.0951
+    }
+  },
+  "steps": [
+    {
+      "step": "locate",
+      "inputs": {
+        "which_object": {
+          "track_id": "U24YufHcDUoM9eKK81cS3Q",
+          "class": "pedestrian",
+          "source_file": "source/track/waymo/segment-5144634012371033641_920_000_940_000_with_camera_labels.json",
+          "how_to_find_the_row": "track[frame][j] with ['id'] == 'U24YufHcDUoM9eKK81cS3Q'"
+        },
+        "how_the_sentence_was_made": {
+          "model": "qwen3vl-32b (self-hosted vLLM pool; common/vlmclient.py, temperature 0.0)",
+          "stage": "common/refer.py describe_unit()",
+          "prompt_verbatim": "Describe only appearance: colour, what kind of thing it is, and at most one distinctive\nfeature (a roof rack, a logo, a decal, a ladder).\n\nDo not mention where it is in the image. Do not say left, right, ahead, behind, front,\nback, middle, nearest or farthest. A viewer will be shown a different frame, so any\nstatement about position is very likely to be false there.\n\nDo not mention motion or its absence. Do not say parked, stopped, standing, stationary,\nwaiting, moving, driving, turning, approaching, crossing, walking or riding. From one\nframe you cannot tell: a car at the kerb may be pulling out, and a person on the\npavement may be mid-stride.\n\nDo not identify a person by a single colour. Name a garment instead: \"a person in a\nblack coat\", never \"a black person\".\n\nThe object is inside the red box in the first image; the second image is a close crop.\nAnswer as JSON only: {\"colour\": \"...\", \"kind\": \"...\", \"feature\": \"...\" or null}\n\"kind\" is a concrete noun (\"sedan\", \"SUV\", \"pickup truck\", \"person\", \"cyclist\").\n\"feature\" is one distinctive visible detail, or null if nothing stands out.\nFor a person, \"feature\" is REQUIRED and must be what they wear or carry, starting with\n\"wearing\", \"carrying\" or \"in\" (e.g. \"wearing a red jacket\"). Never describe a person by\nskin or body colour.\n",
+          "prompt_pair_sha256_first16": "97b6df77d8556ad7",
+          "describe_frame": 64,
+          "describe_frame_is_inside_the_served_prefix": false,
+          "describe_frame_vs_served_prefix": "[0,40]; described at 64",
+          "images_fed": [
+            "image 1: the FULL frame 64 with a red rectangle drawn on the object's box2d [45, 568, 162, 720] (cv2.rectangle, colour BGR (0,0,255), thickness 4)",
+            "image 2: a close crop of the same frame, box2d expanded by a 30 px margin on every side and clipped to the image"
+          ],
+          "model_returned_json_slots": {
+            "colour": "dark green",
+            "kind": "person",
+            "feature": "wearing a dark green jacket and black pants"
+          },
+          "composer": "common/refer.py compose(): 'A'/'An' by the first vowel + colour + kind + refer._join(feature); a person is NEVER composed as colour + noun",
+          "phrase_as_stored": "A person wearing a dark green jacket and black pants",
+          "recomposed_offline": false,
+          "store_row": "data/exam/QA/general/refer_v4_check/waymo/segment-5144634012371033641_920_000_940_000_with_camera_labels/describe.json -> ['U24YufHcDUoM9eKK81cS3Q']"
+        },
+        "how_it_was_cleaned": {
+          "clean_gates_run_on_the_stored_string": "refer.clean(): motion verbs, lamp-state nouns, position clause, person-named-by-colour",
+          "unclean_reasons_recorded": [],
+          "ship_transform": "ship_phrase(): the leading article is lowercased so 'Consider a black sedan at frame k' reads as English; nothing else is touched",
+          "gates_re_run_on_the_SHIPPED_string": {
+            "leak_dims": [
+              "lateral"
+            ],
+            "validity_bans": [
+              "position_clause"
+            ],
+            "family_local": "scene_relation(): a clause that locates the object by something ELSE in the scene is banned, because it is an instantaneous claim and this family serves a multi-second prefix",
+            "hits_re_measured_on_the_shipped_string": {}
+          },
+          "why_lateral_is_banned": "the ANSWER is a horizontal screen band, so a wording containing left/right would hand it over"
+        },
+        "reverse_localisation": {
+          "stage": "common/refer.py verify_unit()",
+          "prompt_verbatim": "This is one frame from a camera mounted on the front of a car.\n\nDescription: \"%s\"\n\nDecide how many objects in this frame match that description, then answer.\n\nReturn ONLY this JSON:\n{\"n_matching\": <0, 1, or 2 for \"two or more\">, \"bbox_2d\": [x0, y0, x1, y1]}\n- n_matching = 1  -> give the box of that object.\n- n_matching = 2  -> the description is ambiguous; give the box of the best match anyway.\n- n_matching = 0  -> nothing matches; use an empty list for bbox_2d.\nBounding boxes are normalised to 0-1000, origin at the top-left corner.",
+          "input": "ONE clean frame + the sentence only; the judge never sees the gold box",
+          "box_convention": "the judge answers in 0-1000 normalised coordinates and they are scaled by (W, H) = (1920, 1280) before grading",
+          "grading_ladder": "refer.grade(): pass if IoU >= 0.50 AND the target beats every competitor; located_imprecise >= 0.30 (or >= 0.15 with the predicted centre inside); ambiguous if the judge itself reported n_matching >= 2; wrong_object if some competitor fits the predicted box better",
+          "this_family_accepts": [
+            "pass"
+          ],
+          "store_row": "data/exam/QA/general/refer_v4_check/waymo/segment-5144634012371033641_920_000_940_000_with_camera_labels/verify.json -> ['U24YufHcDUoM9eKK81cS3Q|40']",
+          "gold_box_and_competitor_list_come_from": "data/exam/QA/general/refer_v4_check/waymo/segment-5144634012371033641_920_000_940_000_with_camera_labels/facts.json -> the object with track_id 'U24YufHcDUoM9eKK81cS3Q', its frames['40'] entry (box2d, competitors, occluded_frac, nearest_gap_frac, containment)"
+        }
+      },
+      "numbers": {
+        "shipped_phrase": "a person wearing a dark green jacket and black pants",
+        "graded_at_frame": 40,
+        "verdict": "pass",
+        "iou_pred_vs_gold": 0.638,
+        "judge_n_matching": 1,
+        "predicted_box": [
+          512.64,
+          544.0,
+          579.84,
+          684.8000000000001
+        ],
+        "gold_box": [
+          496,
+          534,
+          594,
+          684
+        ],
+        "predicted_centre_inside_gold_box": true,
+        "best_iou_of_the_judges_box_with_ANY_competitor": 0.0,
+        "target_beats_every_competitor": true,
+        "same_class_competitors_at_frame_40": [
+          {
+            "id": "Jgmr575v-auEmt33Iaxqnw",
+            "box2d": [
+              1728,
+              512,
+              1810,
+              645
+            ],
+            "dist_m": 29.011,
+            "iou_with_gold_box": 0.0,
+            "iou_with_the_judges_box": 0.0
+          },
+          {
+            "id": "SM638HpOPJpiPnQ66-dVGQ",
+            "box2d": [
+              1168,
+              560,
+              1201,
+              612
+            ],
+            "dist_m": 74.131,
+            "iou_with_gold_box": 0.0,
+            "iou_with_the_judges_box": 0.0
+          },
+          {
+            "id": "j6d_Uu43WTVxD4lIo6v5vw",
+            "box2d": [
+              1785,
+              522,
+              1878,
+              650
+            ],
+            "dist_m": 28.775,
+            "iou_with_gold_box": 0.0,
+            "iou_with_the_judges_box": 0.0
+          }
+        ],
+        "n_competitors": 3,
+        "nearest_same_class_centre_gap_image_widths": 0.3333,
+        "gate_on_that_gap": 0.08,
+        "containment_in_another_box": 0.0,
+        "occluded_frac": 0.0,
+        "verdicts_on_every_graded_grid_frame": {
+          "7": "pass",
+          "15": "located_imprecise",
+          "23": "pass",
+          "31": "pass",
+          "40": "pass",
+          "48": "located_imprecise",
+          "56": "pass",
+          "64": "pass"
+        },
+        "accepted_grid_frames": 4,
+        "graded_grid_frames": 8,
+        "non_accepted_verdicts_inside_the_served_prefix": {
+          "15": "located_imprecise"
+        },
+        "described_twins_inside_the_served_prefix": "none",
+        "undescribed_same_class_objects_the_twin_gate_cannot_compare": {
+          "at_the_anchor_frame": 2,
+          "max_over_the_served_prefix": 4
+        },
+        "residual": "every uniqueness primitive is scoped to the ANNOTATION, and Waymo labelling stops at ~75 m; a same-class object beyond that is invisible to the competitor list and perfectly visible to a reader",
+        "watch_streak_ending_at_the_anchor_frames": 41
+      },
+      "out": {
+        "referent": "U24YufHcDUoM9eKK81cS3Q",
+        "the_reader_gets": "a person wearing a dark green jacket and black pants",
+        "evidence_it_points_here": "pass at frame 40, IoU 0.638 vs best competitor 0.000"
+      }
+    },
+    {
+      "step": "window",
+      "inputs": {
+        "clip_source_range": [
+          0,
+          60
+        ],
+        "n_frames_in_source_clip": 61,
+        "served_source_range": [
+          0,
+          40
+        ],
+        "held_out_source_range": [
+          41,
+          60
+        ],
+        "fps_meta_field": "meta.fps = 5",
+        "sensor_clock_field": "meta.per_frame_timestamp_s (rebased to frame 0 by common/paths.timestamps)",
+        "horizon_policy": [
+          8,
+          12,
+          16,
+          20
+        ]
+      },
+      "numbers": {
+        "printed_in_the_question": {
+          "k": 41,
+          "N": 61,
+          "clock": "video frame counter, 1-based; NO seconds appear in the question text"
+        },
+        "anchor": {
+          "source_index": 40,
+          "printed_as_frame": 41,
+          "t_video_s": 8.0,
+          "t_sensor_s": 8.0
+        },
+        "query": {
+          "source_index": 60,
+          "printed_as_frame": 61,
+          "t_video_s": 12.0,
+          "t_sensor_s": 12.0,
+          "served": false
+        },
+        "horizon_frames": 20,
+        "horizon_s_video_clock": 4.0,
+        "horizon_s_sensor_clock": 4.0,
+        "clock_skew_at_the_two_ends_s": [
+          0.0,
+          0.0
+        ],
+        "why_it_matters_here": "the question is a frame COUNT, so the two clocks cannot shift the window; they differ only in what the horizon is worth in seconds, which is recorded and never printed on the item",
+        "n_served": 41,
+        "n_held_out": 20
+      },
+      "out": "serve source frames [0,40]; predict source frame 60"
+    },
+    {
+      "step": "read",
+      "inputs": {
+        "object_position": {
+          "file": "source/track/waymo/segment-5144634012371033641_920_000_940_000_with_camera_labels.json",
+          "row": "track[60], the element whose ['id'] == 'U24YufHcDUoM9eKK81cS3Q'",
+          "field": "center_world",
+          "frame_of_reference": "meta.world_frame = 'clip_local_ego_frame0_origin' (x forward, y left, z up, origin at the ego pose of frame 0); metres",
+          "trap_1": "meta.object_center_frame reads 'camera_optical_z_forward (+ center_world in clip frame)': the SAME row also carries center_cam_optical, which is x right / y down / z forward and is NOT a world coordinate. The gold reads center_world.",
+          "trap_2": "the row's `heading` is in the EGO frame while `center_world` is in the world frame -- world yaw = heading + ego_yaw(pose[i]). It does not enter this answer at all: the gold projects the box CENTRE, and a centre carries no yaw."
+        },
+        "camera_pose": {
+          "file": "source/pose/waymo/segment-5144634012371033641_920_000_940_000_with_camera_labels.npy",
+          "array": "float (n_frames, 4, 4); row 60 is used",
+          "convention": "meta.pose_convention = 'frame0-normalized vehicle_to_clipworld_4x4 (pose[0]=I)'",
+          "field": "pose[60][:3,:3] = R_vehicle_to_world, pose[60][:3,3] = t_vehicle_in_world"
+        },
+        "calibration": {
+          "file": "source/calib/waymo/segment-5144634012371033641_920_000_940_000_with_camera_labels.json",
+          "intrinsic_9": "[fu, fv, cu, cv, k1, k2, p1, p2, k3]; only the first four are used -- the projection is PINHOLE on purpose",
+          "extrinsic_cam_to_vehicle_4x4": "flat 16, row-major, reshaped to 4x4",
+          "width_height": [
+            1920,
+            1280
+          ]
+        }
+      },
+      "numbers": {
+        "raw_operands": {
+          "center_world_at_query_frame_60": [
+            28.78787154188924,
+            10.281872464371355,
+            1.9582899882635345
+          ],
+          "center_world_at_anchor_frame_40": [
+            29.169458636720467,
+            5.49733219155525,
+            2.3344406836911564
+          ],
+          "pose_at_query_frame_60_4x4": [
+            [
+              1.0,
+              4.468577e-06,
+              9.5767944e-05,
+              -3.8491384e-05
+            ],
+            [
+              -4.466274e-06,
+              1.0,
+              -2.03e-10,
+              -0.000240953304
+            ],
+            [
+              -9.5764008e-05,
+              1.592e-09,
+              1.0,
+              8.035235e-06
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "pose_at_anchor_frame_40_4x4": [
+            [
+              1.0,
+              0.000100002035,
+              9.1320697e-05,
+              -3.8491384e-05
+            ],
+            [
+              -9.9988276e-05,
+              1.0,
+              -7.892007e-06,
+              -0.000240953304
+            ],
+            [
+              -9.1323098e-05,
+              7.887405e-06,
+              1.0,
+              8.035235e-06
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "extrinsic_cam_to_vehicle_4x4": [
+            [
+              0.999994315929,
+              -0.00276256352,
+              0.001932964598,
+              1.538634708619
+            ],
+            [
+              0.002745476846,
+              0.999957623453,
+              0.008787130092,
+              -0.024394341232
+            ],
+            [
+              -0.001957157691,
+              -0.008781773236,
+              0.999959524177,
+              2.115094077184
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "intrinsics": {
+            "fu": 2044.5083584358413,
+            "fv": 2044.5083584358413,
+            "cu": 949.5746451352071,
+            "cv": 633.2422462156501,
+            "W": 1920,
+            "H": 1280
+          }
+        },
+        "transform_1_compose_the_camera_pose": {
+          "formula": "R_cam_to_world = pose[N][:3,:3] @ E[:3,:3];  cam_world = pose[N][:3,:3] @ E[:3,3] + pose[N][:3,3]",
+          "why": "the extrinsic maps CAMERA axes into VEHICLE axes and the pose maps VEHICLE into WORLD, so the camera's own world pose is the product. Skipping it and using the vehicle origin instead moves the observation point by 2.616 m -- see step 5, where that reading is computed.",
+          "R_cam_to_world_3x3": [
+            [
+              0.999994141,
+              -0.002758936,
+              0.002028768
+            ],
+            [
+              0.002741011,
+              0.999957636,
+              0.008787121
+            ],
+            [
+              -0.002052921,
+              -0.008781507,
+              0.999959339
+            ]
+          ],
+          "cam_optical_centre_world": [
+            1.538799,
+            -0.024642,
+            2.114955
+          ],
+          "vehicle_origin_world_for_contrast": [
+            -3.8491384e-05,
+            -0.000240953304,
+            8.035235e-06
+          ]
+        },
+        "transform_2_world_point_into_the_camera": {
+          "formula": "v = R_cam_to_world^T (center_world - cam_world);  then X_right = -v[1], Y_down = -v[2], Z_forward = v[0]",
+          "why_the_sign_flip": "v is still in the VEHICLE axis convention (x forward, y left, z up) because that is what the extrinsic's columns are; the optical convention wanted by the pinhole formula is x right, y down, z forward",
+          "before_delta_world": [
+            27.249073,
+            10.306515,
+            -0.156665
+          ],
+          "after_v_cam_vehicle_axes": [
+            27.277485,
+            10.232275,
+            -0.010812
+          ],
+          "after_optical_XYZ_m": [
+            -10.232275,
+            0.010812,
+            27.277485
+          ],
+          "independent_check": {
+            "the_track_carries_the_same_vector": "track[60][j]['center_cam_optical']",
+            "stored_value": [
+              -10.232275,
+              0.010812,
+              27.277485
+            ],
+            "our_value": [
+              -10.232275,
+              0.010812,
+              27.277485
+            ],
+            "max_abs_difference_m": 2.73e-07,
+            "meaning": "the two were produced by different code from the same raw fields, so agreement is evidence the transform above is the one the source data was built with"
+          }
+        },
+        "what_the_solver_can_watch_inside_the_served_prefix": [
+          {
+            "frame_index": 0,
+            "frame_number_printed": 1,
+            "t_video_s": 0.0,
+            "t_sensor_s": 0.0,
+            "served": true,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.024,
+              2.115
+            ],
+            "center_world": [
+              30.637,
+              -4.32,
+              2.668
+            ],
+            "box2d": [
+              1208,
+              521,
+              1308,
+              664
+            ],
+            "dist_m": 29.419,
+            "Z_forward_m": 29.085,
+            "x_screen": 0.65495,
+            "band": "R"
+          },
+          {
+            "frame_index": 6,
+            "frame_number_printed": 7,
+            "t_video_s": 1.2,
+            "t_sensor_s": 1.2,
+            "served": true,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              30.506,
+              -2.585,
+              2.542
+            ],
+            "box2d": [
+              1088,
+              529,
+              1186,
+              672
+            ],
+            "dist_m": 29.083,
+            "Z_forward_m": 28.959,
+            "x_screen": 0.59181,
+            "band": "C"
+          },
+          {
+            "frame_index": 11,
+            "frame_number_printed": 12,
+            "t_video_s": 2.2,
+            "t_sensor_s": 2.2,
+            "served": true,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              30.363,
+              -1.404,
+              2.534
+            ],
+            "box2d": [
+              1005,
+              528,
+              1103,
+              672
+            ],
+            "dist_m": 28.86,
+            "Z_forward_m": 28.819,
+            "x_screen": 0.54851,
+            "band": "C"
+          },
+          {
+            "frame_index": 17,
+            "frame_number_printed": 18,
+            "t_video_s": 3.4,
+            "t_sensor_s": 3.4,
+            "served": true,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.116
+            ],
+            "center_world": [
+              30.254,
+              0.022,
+              2.612
+            ],
+            "box2d": [
+              906,
+              522,
+              999,
+              666
+            ],
+            "dist_m": 28.72,
+            "Z_forward_m": 28.714,
+            "x_screen": 0.49587,
+            "band": "C"
+          },
+          {
+            "frame_index": 23,
+            "frame_number_printed": 24,
+            "t_video_s": 4.6,
+            "t_sensor_s": 4.6,
+            "served": true,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              30.07,
+              1.468,
+              2.581
+            ],
+            "box2d": [
+              801,
+              522,
+              898,
+              667
+            ],
+            "dist_m": 28.574,
+            "Z_forward_m": 28.534,
+            "x_screen": 0.44198,
+            "band": "C"
+          },
+          {
+            "frame_index": 29,
+            "frame_number_printed": 30,
+            "t_video_s": 5.8,
+            "t_sensor_s": 5.8,
+            "served": true,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              29.725,
+              2.85,
+              2.503
+            ],
+            "box2d": [
+              697,
+              525,
+              797,
+              672
+            ],
+            "dist_m": 28.334,
+            "Z_forward_m": 28.192,
+            "x_screen": 0.38898,
+            "band": "L"
+          },
+          {
+            "frame_index": 34,
+            "frame_number_printed": 35,
+            "t_video_s": 6.8,
+            "t_sensor_s": 6.8,
+            "served": true,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              29.383,
+              4.101,
+              2.417
+            ],
+            "box2d": [
+              604,
+              529,
+              701,
+              678
+            ],
+            "dist_m": 28.15,
+            "Z_forward_m": 27.854,
+            "x_screen": 0.33981,
+            "band": "L"
+          },
+          {
+            "frame_index": 40,
+            "frame_number_printed": 41,
+            "t_video_s": 8.0,
+            "t_sensor_s": 8.0,
+            "served": true,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              29.169,
+              5.497,
+              2.334
+            ],
+            "box2d": [
+              496,
+              534,
+              594,
+              684
+            ],
+            "dist_m": 28.178,
+            "Z_forward_m": 27.645,
+            "x_screen": 0.28478,
+            "band": "L"
+          }
+        ],
+        "the_held_out_truth_frames_41_to_60_sampled": [
+          {
+            "frame_index": 41,
+            "frame_number_printed": 42,
+            "t_video_s": 8.2,
+            "t_sensor_s": 8.2,
+            "served": false,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              29.137,
+              5.743,
+              2.32
+            ],
+            "box2d": [
+              477,
+              535,
+              576,
+              685
+            ],
+            "dist_m": 28.195,
+            "Z_forward_m": 27.613,
+            "x_screen": 0.27518,
+            "band": "L"
+          },
+          {
+            "frame_index": 44,
+            "frame_number_printed": 45,
+            "t_video_s": 8.8,
+            "t_sensor_s": 8.8,
+            "served": false,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              29.041,
+              6.493,
+              2.277
+            ],
+            "box2d": [
+              417,
+              537,
+              521,
+              688
+            ],
+            "dist_m": 28.264,
+            "Z_forward_m": 27.519,
+            "x_screen": 0.24528,
+            "band": "L"
+          },
+          {
+            "frame_index": 46,
+            "frame_number_printed": 47,
+            "t_video_s": 9.2,
+            "t_sensor_s": 9.2,
+            "served": false,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              28.984,
+              6.976,
+              2.247
+            ],
+            "box2d": [
+              378,
+              539,
+              486,
+              690
+            ],
+            "dist_m": 28.324,
+            "Z_forward_m": 27.463,
+            "x_screen": 0.22602,
+            "band": "L"
+          },
+          {
+            "frame_index": 49,
+            "frame_number_printed": 50,
+            "t_video_s": 9.8,
+            "t_sensor_s": 9.8,
+            "served": false,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.024,
+              2.116
+            ],
+            "center_world": [
+              28.951,
+              7.594,
+              2.188
+            ],
+            "box2d": [
+              330,
+              543,
+              441,
+              694
+            ],
+            "dist_m": 28.451,
+            "Z_forward_m": 27.433,
+            "x_screen": 0.2018,
+            "band": "L"
+          },
+          {
+            "frame_index": 52,
+            "frame_number_printed": 53,
+            "t_video_s": 10.4,
+            "t_sensor_s": 10.4,
+            "served": false,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.116
+            ],
+            "center_world": [
+              28.912,
+              8.268,
+              2.143
+            ],
+            "box2d": [
+              278,
+              546,
+              390,
+              697
+            ],
+            "dist_m": 28.601,
+            "Z_forward_m": 27.394,
+            "x_screen": 0.17506,
+            "band": "L"
+          },
+          {
+            "frame_index": 55,
+            "frame_number_printed": 56,
+            "t_video_s": 11.0,
+            "t_sensor_s": 11.0,
+            "served": false,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              28.87,
+              8.976,
+              2.106
+            ],
+            "box2d": [
+              224,
+              548,
+              336,
+              700
+            ],
+            "dist_m": 28.775,
+            "Z_forward_m": 27.355,
+            "x_screen": 0.14704,
+            "band": "L"
+          },
+          {
+            "frame_index": 57,
+            "frame_number_printed": 58,
+            "t_video_s": 11.4,
+            "t_sensor_s": 11.4,
+            "served": false,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              28.819,
+              9.497,
+              2.034
+            ],
+            "box2d": [
+              183,
+              553,
+              297,
+              705
+            ],
+            "dist_m": 28.894,
+            "Z_forward_m": 27.305,
+            "x_screen": 0.12609,
+            "band": "L"
+          },
+          {
+            "frame_index": 60,
+            "frame_number_printed": 61,
+            "t_video_s": 12.0,
+            "t_sensor_s": 12.0,
+            "served": false,
+            "cam_optical_centre_world": [
+              1.539,
+              -0.025,
+              2.115
+            ],
+            "center_world": [
+              28.788,
+              10.282,
+              1.958
+            ],
+            "box2d": [
+              124,
+              559,
+              238,
+              710
+            ],
+            "dist_m": 29.133,
+            "Z_forward_m": 27.277,
+            "x_screen": 0.09513,
+            "band": "L"
+          }
+        ],
+        "table_note": "x_screen is the same quantity as the gold, computed at that frame with that frame's pose; `band` is what the answer WOULD be if the question named that frame. The held-out rows are the record of what actually happened and are never served; they are sampled to at most 8 rows because the answer depends on frame 60 alone."
+      },
+      "out": {
+        "X_right_m": -10.232275,
+        "Z_forward_m": 27.277485,
+        "at_frame": 60
+      }
+    },
+    {
+      "step": "compute",
+      "inputs": {
+        "X_right_m": -10.232275,
+        "Z_forward_m": 27.277485,
+        "fu": 2044.5083584358413,
+        "cu": 949.5746451352071,
+        "W": 1920,
+        "band_edges": [
+          0.0,
+          0.4,
+          0.6,
+          1.0
+        ],
+        "canonical_labels": [
+          "out of view, to your left",
+          "front left",
+          "straight ahead",
+          "front right",
+          "out of view, to your right"
+        ],
+        "option_order_for_this_item": [
+          "out of view, to your left",
+          "straight ahead",
+          "front left",
+          "out of view, to your right",
+          "front right"
+        ]
+      },
+      "numbers": {
+        "step_1_pinhole": {
+          "formula": "u = fu * X / Z + cu",
+          "arithmetic": "2044.508358436 * -10.232275 / 27.277485 + 949.574645135 = 182.6428 px",
+          "u_px": 182.6428
+        },
+        "step_2_normalise": {
+          "formula": "x = u / W",
+          "arithmetic": "182.6428 / 1920 = 0.095126",
+          "x": 0.095126
+        },
+        "step_3_band": {
+          "rule": "x < 0.0 -> L_OUT;  x < 0.40 -> L;  x < 0.60 -> C;  x <= 1.0 -> R;  else R_OUT",
+          "comparisons_in_order": [
+            "x < 0.00 ? False",
+            "x < 0.40 ? True",
+            "x < 0.60 ? True",
+            "x <= 1.00 ? True"
+          ],
+          "band_code": "L",
+          "band_label": "front left",
+          "distance_to_the_nearest_edge_image_widths": 0.0951,
+          "dead_zone_that_would_have_dropped_this_item": "inner +-0.03 around 0.40/0.60, outer +-0.09 around 0/1; this item is 0.0951 from its nearest edge, i.e. clear of both"
+        },
+        "step_4_letter": {
+          "rule": "the five labels are permuted per item by common/options.py order_for(id): perms = list(itertools.permutations(range(5))); p = perms[int(sha256('optperm|' + id).hexdigest(), 16) % 120]",
+          "item_id_hashed": "L3FR-4ef859b32bddb6",
+          "option_order": [
+            "out of view, to your left",
+            "straight ahead",
+            "front left",
+            "out of view, to your right",
+            "front right"
+          ],
+          "index_of_the_gold_label": 2,
+          "answer_letter": "C",
+          "options_map": {
+            "A": "out of view, to your left",
+            "B": "straight ahead",
+            "C": "front left",
+            "D": "out of view, to your right",
+            "E": "front right"
+          }
+        },
+        "no_rounding": "the answer is a category; nothing is rounded on the way out"
+      },
+      "out": {
+        "x": 0.095126,
+        "band": "L",
+        "label": "front left",
+        "shipped_answer": "C. front left"
+      }
+    },
+    {
+      "step": "rivals",
+      "inputs": {
+        "same_query_frame": 60,
+        "same_referent": "U24YufHcDUoM9eKK81cS3Q"
+      },
+      "numbers": {
+        "gold": {
+          "x": 0.095126,
+          "band": "L",
+          "label": "front left"
+        },
+        "readings": {
+          "answer_where_it_is_NOW_at_frame_41": {
+            "reading": "ignore the prediction entirely and report the band the object occupies at the anchor frame",
+            "x": 0.28478,
+            "band": "L",
+            "dx_from_gold": 0.18965
+          },
+          "object_moves_but_you_do_not_turn": {
+            "reading": "use the object's TRUE position at frame N but the camera pose at frame k, i.e. drop the clause 'relative to the direction you will be facing at that moment'",
+            "x": 0.095,
+            "band": "L",
+            "dx_from_gold": -0.00012
+          },
+          "observe_from_the_vehicle_origin_instead_of_the_camera": {
+            "reading": "skip the extrinsic: treat pose[N] itself as the camera",
+            "offset_between_the_two_origins_m": 2.616,
+            "x": 0.11423,
+            "band": "L",
+            "dx_from_gold": 0.01911
+          },
+          "use_the_2d_box_centre_instead_of_the_3d_centroid": {
+            "reading": "read the middle of the stored 2-D box rather than projecting the 3-D centre",
+            "box2d": [
+              124,
+              559,
+              238,
+              710
+            ],
+            "x": 0.09427,
+            "band": "L",
+            "dx_from_gold": -0.00086,
+            "caveat": "box2d is CLIPPED to the image, so this reading can never produce either out-of-view band -- it is not merely noisier, it cannot express two of the five answers"
+          },
+          "split_the_frame_into_equal_thirds": {
+            "reading": "assume the in-frame bands are 0 / 1/3 / 2/3 / 1 instead of the shipped 0 / 0.40 / 0.60 / 1",
+            "band": "L",
+            "same_as_gold": true,
+            "note": "the shipped centre band is NARROWER than a third (0.20 wide), which is why this convention and the gold can disagree without any perception error"
+          }
+        },
+        "extrapolators_measured_separately": {
+          "where": "item['blind']['answers'], grouped by what each needs",
+          "screen": "current_band, const_screen_rate -- readable from the served pixels alone",
+          "3d_honest": "dead_reckoning, frozen_object_ctrv_ego -- metric 3-D plus the solver's OWN ego extrapolation (CTRV fitted on the served window only)",
+          "3d_oracle": "cv_object_oracle_ego, frozen_object_oracle_ego -- these are handed the REAL future ego pose and no predictor can reach them",
+          "what_each_answered_on_this_item": {
+            "current_band": "L",
+            "const_screen_rate": "L",
+            "dead_reckoning": "L",
+            "frozen_object_ctrv_ego": "L",
+            "cv_object_oracle_ego": "L",
+            "frozen_object_oracle_ego": "L",
+            "majority_band": "L",
+            "by_phrase_head_noun": "R",
+            "by_phrase_length": "L",
+            "by_printed_N": "R",
+            "by_printed_horizon": "C",
+            "by_printed_k": "R",
+            "by_referent_class": "R",
+            "longest_option_text": "R_OUT",
+            "shortest_option_text": "L",
+            "constant_letter_best": "C"
+          },
+          "ego_state_the_CTRV_extrapolators_were_given": {
+            "v_mps": 0.0,
+            "omega_rps": 0.0,
+            "estimated_over_frames": 6
+          }
+        },
+        "object_world_displacement_over_the_held_out_window_m": 4.8
+      },
+      "out": "how far each alternative reading lands from the shipped band"
+    },
+    {
+      "step": "scoring",
+      "inputs": {
+        "match": "exact_option",
+        "n_options": 5,
+        "random_baseline_pct": 20.0
+      },
+      "numbers": {
+        "correct_answer": "C. front left",
+        "graded_on": "the LETTER; the band code is a separate field and is never a letter, so the two floors below cannot be confused",
+        "askability_margin_image_widths": 0.0951,
+        "dead_zone_applied_before_selection": {
+          "inner": 0.03,
+          "outer": 0.09,
+          "meaning": "an x within the guard of an edge was DROPPED, so no shipped item sits closer than 0.03 to a decision boundary"
+        },
+        "equivalent_x_interval_that_still_scores_correct": [
+          0.0,
+          0.4
+        ],
+        "no_video_shortcuts": {
+          "geometric_ones_on_this_item": {
+            "current_band": "L",
+            "const_screen_rate": "L",
+            "dead_reckoning": "L",
+            "frozen_object_ctrv_ego": "L",
+            "cv_object_oracle_ego": "L",
+            "frozen_object_oracle_ego": "L"
+          },
+          "which_of_them_land_on_the_gold_band": [
+            "const_screen_rate",
+            "current_band",
+            "cv_object_oracle_ego",
+            "dead_reckoning",
+            "frozen_object_ctrv_ego",
+            "frozen_object_oracle_ego"
+          ],
+          "text_only_ones": "fitted across the corpus leave-one-out and written into item['blind'] after every item exists; item['blind']['hit'] is the final list",
+          "note": "measured per item and published; NEVER used to filter -- deleting the items a shortcut happens to get right hands the attacker the rule that the shortcut is always wrong"
+        }
+      },
+      "out": "pass/fail per item, exact letter match"
+    }
+  ],
+  "camera": {
+    "width": 1920,
+    "height": 1280,
+    "camera": "FRONT",
+    "intrinsic_9": [
+      2044.5083584358413,
+      2044.5083584358413,
+      949.5746451352071,
+      633.2422462156501,
+      0.040358363932006036,
+      -0.33001662226602974,
+      0.0010402702690110032,
+      -0.0015669020781401406,
+      0.0
+    ],
+    "intrinsic_note": "[f_u,f_v,c_u,c_v,k1,k2,p1,p2,k3]",
+    "K": [
+      [
+        2044.5083584358413,
+        0.0,
+        949.5746451352071
+      ],
+      [
+        0.0,
+        2044.5083584358413,
+        633.2422462156501
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion": [
+      0.040358363932006036,
+      -0.33001662226602974,
+      0.0010402702690110032,
+      -0.0015669020781401406,
+      0.0
+    ],
+    "extrinsic_cam_to_vehicle_4x4": [
+      0.9999943159291765,
+      -0.0027625635198727494,
+      0.001932964597970193,
+      1.5386347086190375,
+      0.0027454768460688306,
+      0.9999576234529306,
+      0.008787130092066883,
+      -0.024394341231793928,
+      -0.0019571576906416434,
+      -0.008781773235849106,
+      0.9999595241771579,
+      2.1150940771840068,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "pose_world_from_vehicle_4x4": {
+      "source_frames": [
+        0,
+        40
+      ],
+      "rows": [
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000923
+          ],
+          [
+            4e-06,
+            1.0,
+            0.0,
+            -0.000392
+          ],
+          [
+            9.6e-05,
+            -0.0,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.1e-05,
+            -0.0001,
+            0.000961
+          ],
+          [
+            -9.1e-05,
+            1.0,
+            -8e-06,
+            -0.000151
+          ],
+          [
+            0.0001,
+            8e-06,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000961
+          ],
+          [
+            4e-06,
+            1.0,
+            -9.6e-05,
+            -0.000151
+          ],
+          [
+            9.6e-05,
+            9.6e-05,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000961
+          ],
+          [
+            4e-06,
+            1.0,
+            0.0,
+            -0.000151
+          ],
+          [
+            9.6e-05,
+            -0.0,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000961
+          ],
+          [
+            4e-06,
+            1.0,
+            0.0,
+            -0.000151
+          ],
+          [
+            9.6e-05,
+            -0.0,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000961
+          ],
+          [
+            4e-06,
+            1.0,
+            0.0,
+            -0.000151
+          ],
+          [
+            9.6e-05,
+            -0.0,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000961
+          ],
+          [
+            4e-06,
+            1.0,
+            0.0,
+            -0.000151
+          ],
+          [
+            9.6e-05,
+            -0.0,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000961
+          ],
+          [
+            4e-06,
+            1.0,
+            0.0,
+            -0.000151
+          ],
+          [
+            9.6e-05,
+            -0.0,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000961
+          ],
+          [
+            4e-06,
+            1.0,
+            0.0,
+            -0.000151
+          ],
+          [
+            9.6e-05,
+            -0.0,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000961
+          ],
+          [
+            4e-06,
+            1.0,
+            -9.6e-05,
+            -0.000151
+          ],
+          [
+            9.6e-05,
+            9.6e-05,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.1e-05,
+            -0.0001,
+            0.000961
+          ],
+          [
+            -9.1e-05,
+            1.0,
+            -8e-06,
+            -0.000151
+          ],
+          [
+            0.0001,
+            8e-06,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.6e-05,
+            -4e-06,
+            0.000923
+          ],
+          [
+            -9.6e-05,
+            1.0,
+            -8e-06,
+            -0.000392
+          ],
+          [
+            4e-06,
+            8e-06,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -3.8e-05
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.000241
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            8e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.6e-05,
+            -4e-06,
+            -3.8e-05
+          ],
+          [
+            -9.6e-05,
+            1.0,
+            -8e-06,
+            -0.000241
+          ],
+          [
+            4e-06,
+            8e-06,
+            1.0,
+            8e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000923
+          ],
+          [
+            4e-06,
+            1.0,
+            0.0,
+            -0.000392
+          ],
+          [
+            9.6e-05,
+            -0.0,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            8.2e-05,
+            -0.000292,
+            0.000923
+          ],
+          [
+            -8.2e-05,
+            1.0,
+            8.8e-05,
+            -0.000392
+          ],
+          [
+            0.000292,
+            -8.8e-05,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            8.2e-05,
+            -0.000292,
+            0.000961
+          ],
+          [
+            -8.2e-05,
+            1.0,
+            -8e-06,
+            -0.000151
+          ],
+          [
+            0.000292,
+            8e-06,
+            1.0,
+            8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            8.2e-05,
+            -0.000292,
+            0.000923
+          ],
+          [
+            -8.2e-05,
+            1.0,
+            8.8e-05,
+            -0.000392
+          ],
+          [
+            0.000292,
+            -8.8e-05,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            8.2e-05,
+            -0.000292,
+            0.000923
+          ],
+          [
+            -8.2e-05,
+            1.0,
+            0.000184,
+            -0.000392
+          ],
+          [
+            0.000292,
+            -0.000184,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -9e-06,
+            -0.000192,
+            0.000923
+          ],
+          [
+            9e-06,
+            1.0,
+            0.0,
+            -0.000392
+          ],
+          [
+            0.000192,
+            -0.0,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            8.7e-05,
+            -0.000196,
+            0.000923
+          ],
+          [
+            -8.7e-05,
+            1.0,
+            8.8e-05,
+            -0.000392
+          ],
+          [
+            0.000196,
+            -8.8e-05,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000923
+          ],
+          [
+            4e-06,
+            1.0,
+            9.6e-05,
+            -0.000392
+          ],
+          [
+            9.6e-05,
+            -9.6e-05,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -4e-06,
+            -9.6e-05,
+            0.000923
+          ],
+          [
+            4e-06,
+            1.0,
+            9.6e-05,
+            -0.000392
+          ],
+          [
+            9.6e-05,
+            -9.6e-05,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.1e-05,
+            -0.0001,
+            0.000923
+          ],
+          [
+            -9.1e-05,
+            1.0,
+            8.8e-05,
+            -0.000392
+          ],
+          [
+            0.0001,
+            -8.8e-05,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.6e-05,
+            -4e-06,
+            0.000923
+          ],
+          [
+            -9.6e-05,
+            1.0,
+            8.8e-05,
+            -0.000392
+          ],
+          [
+            4e-06,
+            -8.8e-05,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.1e-05,
+            -0.0001,
+            0.000923
+          ],
+          [
+            -9.1e-05,
+            1.0,
+            8.8e-05,
+            -0.000392
+          ],
+          [
+            0.0001,
+            -8.8e-05,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            8.7e-05,
+            -0.000196,
+            0.000923
+          ],
+          [
+            -8.7e-05,
+            1.0,
+            0.000184,
+            -0.000392
+          ],
+          [
+            0.000196,
+            -0.000184,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.1e-05,
+            -0.0001,
+            0.000923
+          ],
+          [
+            -9.1e-05,
+            1.0,
+            0.000184,
+            -0.000392
+          ],
+          [
+            0.0001,
+            -0.000184,
+            1.0,
+            9.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.1e-05,
+            -0.0001,
+            0.000884
+          ],
+          [
+            -9.1e-05,
+            1.0,
+            0.00028,
+            -0.000633
+          ],
+          [
+            0.0001,
+            -0.00028,
+            1.0,
+            0.000102
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.1e-05,
+            -0.0001,
+            0.000884
+          ],
+          [
+            -9.1e-05,
+            1.0,
+            0.00028,
+            -0.000633
+          ],
+          [
+            0.0001,
+            -0.00028,
+            1.0,
+            0.000102
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.1e-05,
+            -0.0001,
+            0.000884
+          ],
+          [
+            -9.1e-05,
+            1.0,
+            0.00028,
+            -0.000633
+          ],
+          [
+            0.0001,
+            -0.00028,
+            1.0,
+            0.000102
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.6e-05,
+            -4e-06,
+            0.000884
+          ],
+          [
+            -9.6e-05,
+            1.0,
+            0.000184,
+            -0.000633
+          ],
+          [
+            4e-06,
+            -0.000184,
+            1.0,
+            0.000102
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.6e-05,
+            -4e-06,
+            0.000884
+          ],
+          [
+            -9.6e-05,
+            1.0,
+            0.000184,
+            -0.000633
+          ],
+          [
+            4e-06,
+            -0.000184,
+            1.0,
+            0.000102
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            9.6e-05,
+            -4e-06,
+            -7.7e-05
+          ],
+          [
+            -9.6e-05,
+            1.0,
+            0.000184,
+            -0.000482
+          ],
+          [
+            4e-06,
+            -0.000184,
+            1.0,
+            1.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0001,
+            9.1e-05,
+            -7.7e-05
+          ],
+          [
+            -0.0001,
+            1.0,
+            0.000184,
+            -0.000482
+          ],
+          [
+            -9.1e-05,
+            -0.000184,
+            1.0,
+            1.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0001,
+            9.1e-05,
+            -7.7e-05
+          ],
+          [
+            -0.0001,
+            1.0,
+            0.000184,
+            -0.000482
+          ],
+          [
+            -9.1e-05,
+            -0.000184,
+            1.0,
+            1.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0001,
+            9.1e-05,
+            -7.7e-05
+          ],
+          [
+            -0.0001,
+            1.0,
+            0.000184,
+            -0.000482
+          ],
+          [
+            -9.1e-05,
+            -0.000184,
+            1.0,
+            1.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0001,
+            9.1e-05,
+            -3.8e-05
+          ],
+          [
+            -0.0001,
+            1.0,
+            -8e-06,
+            -0.000241
+          ],
+          [
+            -9.1e-05,
+            8e-06,
+            1.0,
+            8e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0001,
+            9.1e-05,
+            -3.8e-05
+          ],
+          [
+            -0.0001,
+            1.0,
+            -8e-06,
+            -0.000241
+          ],
+          [
+            -9.1e-05,
+            8e-06,
+            1.0,
+            8e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0001,
+            9.1e-05,
+            -3.8e-05
+          ],
+          [
+            -0.0001,
+            1.0,
+            -8e-06,
+            -0.000241
+          ],
+          [
+            -9.1e-05,
+            8e-06,
+            1.0,
+            8e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "note": "world <- vehicle, one 4x4 per SERVED frame; row k is source frame lo+k"
+    },
+    "projection_recipe": "x_cam = extrinsic^-1 @ vehicle_point ; u = fx * x/z + cx, v = fy * y/z + cy, with the optical convention x right / y down / z forward"
+  },
+  "perception": {
+    "frames": {
+      "0": [
+        {
+          "track_id": "U24YufHcDUoM9eKK81cS3Q",
+          "cls": "pedestrian",
+          "center_world": [
+            30.636903108291367,
+            -4.320051681748952,
+            2.668230606548434
+          ],
+          "center_cam_optical": [
+            4.380718639733651,
+            -0.5716135635051076,
+            29.085226799876263
+          ],
+          "heading_ego_rad": 1.62391,
+          "size_wlh": [
+            0.888,
+            1.231,
+            1.98
+          ],
+          "dist_m": 29.419,
+          "speed_mps": 0.39,
+          "velocity_world_mps": [
+            -0.021,
+            0.388,
+            -0.037
+          ],
+          "static": false,
+          "box2d_amodal": [
+            1208,
+            521,
+            1308,
+            664
+          ],
+          "box2d_pinhole": [
+            1208,
+            521,
+            1308,
+            664
+          ],
+          "corners2d": [
+            [
+              1221,
+              521
+            ],
+            [
+              1220,
+              663
+            ],
+            [
+              1210,
+              525
+            ],
+            [
+              1208,
+              662
+            ],
+            [
+              1308,
+              522
+            ],
+            [
+              1307,
+              664
+            ],
+            [
+              1294,
+              526
+            ],
+            [
+              1293,
+              663
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ],
+      "40": [
+        {
+          "track_id": "U24YufHcDUoM9eKK81cS3Q",
+          "cls": "pedestrian",
+          "center_world": [
+            29.169458636720467,
+            5.49733219155525,
+            2.3344406836911564
+          ],
+          "center_cam_optical": [
+            -5.446389238554304,
+            -0.32390602144292746,
+            27.644675967817708
+          ],
+          "heading_ego_rad": 1.71301,
+          "size_wlh": [
+            0.888,
+            1.231,
+            1.98
+          ],
+          "dist_m": 28.178,
+          "speed_mps": 1.215,
+          "velocity_world_mps": [
+            -0.168,
+            1.201,
+            -0.069
+          ],
+          "static": false,
+          "box2d_amodal": [
+            496,
+            534,
+            594,
+            684
+          ],
+          "box2d_pinhole": [
+            497,
+            534,
+            595,
+            684
+          ],
+          "corners2d": [
+            [
+              497,
+              534
+            ],
+            [
+              496,
+              683
+            ],
+            [
+              503,
+              537
+            ],
+            [
+              501,
+              682
+            ],
+            [
+              592,
+              535
+            ],
+            [
+              591,
+              684
+            ],
+            [
+              594,
+              538
+            ],
+            [
+              593,
+              682
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ],
+      "41": [
+        {
+          "track_id": "U24YufHcDUoM9eKK81cS3Q",
+          "cls": "pedestrian",
+          "center_world": [
+            29.136844294918024,
+            5.7426810469271645,
+            2.320173303921742
+          ],
+          "center_cam_optical": [
+            -5.689135449904542,
+            -0.31187826925032036,
+            27.613270653925348
+          ],
+          "heading_ego_rad": 1.69931,
+          "size_wlh": [
+            0.888,
+            1.231,
+            1.98
+          ],
+          "dist_m": 28.195,
+          "speed_mps": 1.243,
+          "velocity_world_mps": [
+            -0.163,
+            1.23,
+            -0.071
+          ],
+          "static": false,
+          "box2d_amodal": [
+            477,
+            535,
+            576,
+            685
+          ],
+          "box2d_pinhole": [
+            478,
+            535,
+            577,
+            685
+          ],
+          "corners2d": [
+            [
+              478,
+              535
+            ],
+            [
+              477,
+              684
+            ],
+            [
+              485,
+              538
+            ],
+            [
+              483,
+              683
+            ],
+            [
+              573,
+              536
+            ],
+            [
+              571,
+              685
+            ],
+            [
+              576,
+              539
+            ],
+            [
+              575,
+              683
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ]
+    },
+    "field_notes": {
+      "center_world": "clip-local world frame (meta.world_frame)",
+      "center_cam_optical": "camera optical frame: x right, y down, z forward. NOT the vehicle frame.",
+      "heading_ego_rad": "EGO frame. World yaw = heading + ego_yaw, where ego_yaw = atan2(pose[1,0], pose[0,0]). Mixing the two is a gold-level bug this project has already made once.",
+      "box2d_amodal": "the projected 3-D hull: a fully hidden object still has a large box. Use corners_visible / occluded_frac for visibility.",
+      "corners2d": "the 8 projected corners of the 3-D box, image pixels",
+      "corners_visible": "per-corner visibility, 8 booleans"
+    }
+  },
+  "validation": {
+    "recomputed": "C. front left",
+    "expected": "C. front left",
+    "passed": true
+  }
+}

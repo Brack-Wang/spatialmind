@@ -1,0 +1,17 @@
+{
+  "id": "L2RM-6f5b3ac41030c9",
+  "status": "available",
+  "provenance": {
+    "model": "SpatialMind / Qwen3.5-9B / retained step 4400",
+    "record_file_sha256": "1c07b29ca56c6f97266490b8db212da8533313237e3e76c246bc6e9f4770f58f",
+    "source_record": "step_004400/raw_generations.jsonl",
+    "run_kind": "archived_inference",
+    "fresh_blind_test": false,
+    "input_policy": "Observed RGB and question; no future frames",
+    "frame_count": 8,
+    "input_frame_indices": null,
+    "input_frame_indices_note": "The archived generation JSONL stores ID and generation only; exact selected indices and decoding flags were not persisted in that record."
+  },
+  "raw_output": "<STATE_CHAIN>\n<GROUND>\nentity.e0 = dark green car\nobserved_scope = clip_frames 1:16\nreference_frame = camera_polar\nquantity = relative_motion.class5\nmeasurement_convention = relative_motion.camera_polar5@1\n</GROUND>\n<CURRENT>\nrelative_motion.range_start_end_m = [33.72,50.522]\nrelative_motion.bearing_start_end_deg = [-0.3015,0.4035]\n</CURRENT>\n<DYNAMICS>\nrelative_motion.range_delta_m = 16.802\nrelative_motion.bearing_delta_deg = 0.705\nrelative_motion.range_trend = range_trend.increasing\nrelative_motion.bearing_trend = bearing_trend.moving_right\nrelative_motion.motion = relative_motion.receding\n</DYNAMICS>\n</STATE_CHAIN>\n<ANSWER>\nC\n</ANSWER>",
+  "answer": "C"
+}

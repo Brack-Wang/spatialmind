@@ -1,0 +1,7 @@
+{
+  "id": "L1MS-E-3551a0b62da65d",
+  "question": "What is the average speed of the camera vehicle between 2.6 s and 14.6 s? Answer with a single number in m/s.",
+  "options": null,
+  "family": "L1_motion_state",
+  "domain": "waymo"
+}

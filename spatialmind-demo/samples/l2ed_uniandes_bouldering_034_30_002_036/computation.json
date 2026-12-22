@@ -1,0 +1,2142 @@
+{
+  "id": "l2ed_uniandes_bouldering_034_30_002_036",
+  "kind": "reference_annotation_computation",
+  "recipe": {
+    "expression": "round(dist([sum(r[0] for r in A) / len(A), sum(r[1] for r in A) / len(A)], [sum(r[0] for r in B) / len(B), sum(r[1] for r in B) / len(B)]), 4)",
+    "data": {
+      "A": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.048442073,
+          -0.074418826
+        ],
+        [
+          0.07670549,
+          -0.175238302
+        ],
+        [
+          0.085872033,
+          -0.261550113
+        ],
+        [
+          0.07352359,
+          -0.334602735
+        ],
+        [
+          0.061503395,
+          -0.381120173
+        ]
+      ],
+      "B": [
+        [
+          0.919726921,
+          -0.039705084
+        ],
+        [
+          0.873905143,
+          0.005672887
+        ],
+        [
+          0.812990091,
+          0.097206082
+        ],
+        [
+          0.7610517,
+          0.181176208
+        ],
+        [
+          0.730180244,
+          0.217960891
+        ],
+        [
+          0.694066004,
+          0.200773861
+        ],
+        [
+          0.75376629,
+          0.155042319
+        ]
+      ]
+    },
+    "expect": 0.7982,
+    "ndigits": 4,
+    "namespace": "math.* plus dist/sum/abs/min/max/len/range/sorted/round/atan2/degrees/radians/enumerate/zip/float/int/list/tuple/any/all/str",
+    "note": "A and B are the two seven-row kernels printed in step 3, at 9 dp. Averaging each gives the smoothed ground position at the first and the last named frame; the euclidean distance between them, rounded to 4 dp, is the shipped answer. Nothing else is needed -- no pipeline, no numpy, no file. The whole low-pass is in the two means, because the kernel is uniform and the out-of-range indices are already clamped in the printed tables.",
+    "verified": true,
+    "recomputed_value": 0.7982
+  },
+  "answer": {
+    "value": 0.7982,
+    "unit": "m",
+    "letter": null,
+    "options": null,
+    "type": "numeric",
+    "grading": {
+      "rule": "abs(pred - value) <= tol_abs",
+      "tol_abs": 0.2068,
+      "shipped_as": "bare float, normalised here"
+    }
+  },
+  "steps": [
+    {
+      "step": "locate",
+      "inputs": {
+        "subject": "the camera wearer (ego)",
+        "how_a_reader_finds_it": "the stem says 'the camera wearer'. In a first-person clip that is the one participant who is never on screen and whose motion IS the motion of the frame, so the phrase resolves without any visual disambiguation",
+        "phrase_generated_by": "nobody -- the stem is a constant template, see gen.STEM",
+        "referring_store_read": false,
+        "vlm_calls": 0,
+        "gpu_used": false,
+        "masks_or_boxes_opened": 0
+      },
+      "numbers": {
+        "n_referents": 0,
+        "n_competitors": 0,
+        "reverse_localisation_evidence": "not applicable: there is no predicted box, no gold box and no IoU, because there is no object. An empty step and a missing step must not look the same, so this says so"
+      },
+      "out": "the wearer's own trajectory on take uniandes_bouldering_034_30"
+    },
+    {
+      "step": "window",
+      "inputs": {
+        "source_frames": [
+          2,
+          36
+        ],
+        "printed_seconds": [
+          0.4,
+          7.2
+        ],
+        "served_frames": [
+          0,
+          39
+        ],
+        "held_out_frames": [
+          40,
+          99
+        ],
+        "take_n_frames": 100,
+        "fps": 5.0,
+        "clock": "video clock == sensor clock (synthetic 0.200000 s grid)",
+        "duration_source": "(i1 - i0) / 5, nominal"
+      },
+      "numbers": {
+        "n_frames_named": 35,
+        "elapsed_s": 6.8,
+        "duration_band": "4-7s",
+        "duty_bin": "duty<1/3",
+        "duty_frac": 0.2571,
+        "smoothing_footprint_frames": [
+          -1,
+          39
+        ],
+        "frames_read_beyond_the_named_window": 3,
+        "why": "the low-pass is a CENTRED 7-frame average, so the smoothed position at frame 2 is built from frames 0..5 and the one at frame 36 from 33..39. Every one of them is inside the served clip; the arithmetic is in step 3 rather than being described",
+        "answer_if_the_smoothing_could_only_see_the_named_window_m": 0.8123,
+        "that_difference_m": 0.0266,
+        "that_difference_over_the_grading_band": 0.1287,
+        "gated_at": 0.5
+      },
+      "out": "frames 2..36, with the kernel reaching -1..39"
+    },
+    {
+      "step": "read",
+      "inputs": {
+        "file": "source/pose/ego4D/uniandes_bouldering_034_30/uniandes_bouldering_034_30.json",
+        "key": "poses_clip_cam_4x4",
+        "array_shape": "(100, 4, 4) float64",
+        "rows_used_for_the_answer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "element": "pose[k][0,3] and pose[k][1,3]  (the x and y of the translation column); pose[k][2,3] is the gravity axis and is DROPPED",
+        "units": "metres",
+        "frame_of_reference": {
+          "name": "clip world frame (gravity-aligned)",
+          "origin": "the camera centre at take frame 0",
+          "axes": "z is up (gravity_clip = [0, 0, -9.81]); x/y span the floor plane",
+          "not_the_optical_frame": "the pose ROTATION is optical (x right, y down, z forward). Only the translation column is read here, so the two conventions never meet",
+          "transform_applied": "none (identity) -- see `not_the_optical_frame`"
+        },
+        "projection": "drop the gravity axis: (x, y, z) -> (x, y)",
+        "low_pass": {
+          "kernel": "uniform, 7 taps (1.4 s at 5 fps)",
+          "centred": true,
+          "edge_handling": "repeat the take's end position",
+          "scope": "the WHOLE take, computed once, so two overlapping windows cannot disagree about where the wearer was"
+        }
+      },
+      "numbers": {
+        "kernel_at_the_first_named_frame": {
+          "centre_frame": 2,
+          "frames_averaged": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "raw_xy_m": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.048442073,
+              -0.074418826
+            ],
+            [
+              0.07670549,
+              -0.175238302
+            ],
+            [
+              0.085872033,
+              -0.261550113
+            ],
+            [
+              0.07352359,
+              -0.334602735
+            ],
+            [
+              0.061503395,
+              -0.381120173
+            ]
+          ],
+          "note": "these seven raw ground positions, averaged, ARE the point the answer starts from. Indices below 0 are clamped to frame 0 by the edge padding, which is why a repeated index can appear"
+        },
+        "kernel_at_the_last_named_frame": {
+          "centre_frame": 36,
+          "frames_averaged": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "raw_xy_m": [
+            [
+              0.919726921,
+              -0.039705084
+            ],
+            [
+              0.873905143,
+              0.005672887
+            ],
+            [
+              0.812990091,
+              0.097206082
+            ],
+            [
+              0.7610517,
+              0.181176208
+            ],
+            [
+              0.730180244,
+              0.217960891
+            ],
+            [
+              0.694066004,
+              0.200773861
+            ],
+            [
+              0.75376629,
+              0.155042319
+            ]
+          ]
+        },
+        "smoothed_start_xy_m": [
+          0.0494,
+          -0.1753
+        ],
+        "smoothed_end_xy_m": [
+          0.7922,
+          0.1169
+        ],
+        "raw_ground_track_over_the_named_window_xy_m": [
+          [
+            0.0767,
+            -0.1752
+          ],
+          [
+            0.0859,
+            -0.2616
+          ],
+          [
+            0.0735,
+            -0.3346
+          ],
+          [
+            0.0615,
+            -0.3811
+          ],
+          [
+            0.0752,
+            -0.4057
+          ],
+          [
+            0.0869,
+            -0.4117
+          ],
+          [
+            0.092,
+            -0.4133
+          ],
+          [
+            0.0969,
+            -0.4172
+          ],
+          [
+            0.1121,
+            -0.4165
+          ],
+          [
+            0.1455,
+            -0.4042
+          ],
+          [
+            0.2188,
+            -0.3545
+          ],
+          [
+            0.3603,
+            -0.2499
+          ],
+          [
+            0.5023,
+            -0.0985
+          ],
+          [
+            0.603,
+            -0.0129
+          ],
+          [
+            0.7082,
+            0.0185
+          ],
+          [
+            0.7936,
+            0.0154
+          ],
+          [
+            0.8712,
+            -0.0018
+          ],
+          [
+            0.9312,
+            -0.0167
+          ],
+          [
+            0.9968,
+            0.0066
+          ],
+          [
+            1.0501,
+            0.0486
+          ],
+          [
+            1.0328,
+            0.1023
+          ],
+          [
+            1.001,
+            0.148
+          ],
+          [
+            0.9939,
+            0.1799
+          ],
+          [
+            1.0069,
+            0.1954
+          ],
+          [
+            1.0275,
+            0.2029
+          ],
+          [
+            1.0342,
+            0.1969
+          ],
+          [
+            1.0349,
+            0.18
+          ],
+          [
+            1.0237,
+            0.1573
+          ],
+          [
+            1.0188,
+            0.1249
+          ],
+          [
+            1.0456,
+            0.0326
+          ],
+          [
+            1.01,
+            -0.0257
+          ],
+          [
+            0.9197,
+            -0.0397
+          ],
+          [
+            0.8739,
+            0.0057
+          ],
+          [
+            0.813,
+            0.0972
+          ],
+          [
+            0.7611,
+            0.1812
+          ]
+        ],
+        "smoothed_ground_track_over_the_named_window_xy_m": [
+          [
+            0.0494,
+            -0.1753
+          ],
+          [
+            0.0602,
+            -0.2332
+          ],
+          [
+            0.0726,
+            -0.292
+          ],
+          [
+            0.0788,
+            -0.3405
+          ],
+          [
+            0.0817,
+            -0.375
+          ],
+          [
+            0.0854,
+            -0.3972
+          ],
+          [
+            0.0957,
+            -0.4071
+          ],
+          [
+            0.1182,
+            -0.4033
+          ],
+          [
+            0.1589,
+            -0.3811
+          ],
+          [
+            0.2183,
+            -0.3363
+          ],
+          [
+            0.2913,
+            -0.2791
+          ],
+          [
+            0.3786,
+            -0.2169
+          ],
+          [
+            0.476,
+            -0.1552
+          ],
+          [
+            0.5796,
+            -0.0977
+          ],
+          [
+            0.6814,
+            -0.0494
+          ],
+          [
+            0.7723,
+            -0.0128
+          ],
+          [
+            0.8506,
+            0.0082
+          ],
+          [
+            0.912,
+            0.0247
+          ],
+          [
+            0.9538,
+            0.0432
+          ],
+          [
+            0.9824,
+            0.0667
+          ],
+          [
+            1.0018,
+            0.0949
+          ],
+          [
+            1.0156,
+            0.1263
+          ],
+          [
+            1.0209,
+            0.1534
+          ],
+          [
+            1.0187,
+            0.1722
+          ],
+          [
+            1.0174,
+            0.1801
+          ],
+          [
+            1.02,
+            0.1768
+          ],
+          [
+            1.0274,
+            0.1557
+          ],
+          [
+            1.0278,
+            0.1241
+          ],
+          [
+            1.0124,
+            0.0895
+          ],
+          [
+            0.9895,
+            0.0622
+          ],
+          [
+            0.9578,
+            0.0503
+          ],
+          [
+            0.9203,
+            0.0537
+          ],
+          [
+            0.8791,
+            0.067
+          ],
+          [
+            0.8288,
+            0.0911
+          ],
+          [
+            0.7922,
+            0.1169
+          ]
+        ],
+        "per_leg_table_1s": [
+          {
+            "from_frame": 2,
+            "to_frame": 7,
+            "t_s": [
+              0.4,
+              1.4
+            ],
+            "leg_m": 0.2248,
+            "cumulative_m": 0.2248
+          },
+          {
+            "from_frame": 7,
+            "to_frame": 12,
+            "t_s": [
+              1.4,
+              2.4
+            ],
+            "leg_m": 0.2373,
+            "cumulative_m": 0.4621
+          },
+          {
+            "from_frame": 12,
+            "to_frame": 17,
+            "t_s": [
+              2.4,
+              3.4
+            ],
+            "leg_m": 0.5499,
+            "cumulative_m": 1.012
+          },
+          {
+            "from_frame": 17,
+            "to_frame": 22,
+            "t_s": [
+              3.4,
+              4.4
+            ],
+            "leg_m": 0.2535,
+            "cumulative_m": 1.2654
+          },
+          {
+            "from_frame": 22,
+            "to_frame": 27,
+            "t_s": [
+              4.4,
+              5.4
+            ],
+            "leg_m": 0.0839,
+            "cumulative_m": 1.3493
+          },
+          {
+            "from_frame": 27,
+            "to_frame": 32,
+            "t_s": [
+              5.4,
+              6.4
+            ],
+            "leg_m": 0.1409,
+            "cumulative_m": 1.4902
+          },
+          {
+            "from_frame": 32,
+            "to_frame": 36,
+            "t_s": [
+              6.4,
+              7.2
+            ],
+            "leg_m": 0.1784,
+            "cumulative_m": 1.6686
+          }
+        ],
+        "per_leg_note": "the 1.0 s legs are NOT the answer since round 5 -- their sum is the ROUTE (alt_route_m). They are printed because they show what the wearer did between the two endpoints and how much of it cancelled out: route / chord = 2.09 on this item"
+      },
+      "out": {
+        "start_xy_m": [
+          0.0494,
+          -0.1753
+        ],
+        "end_xy_m": [
+          0.7922,
+          0.1169
+        ]
+      }
+    },
+    {
+      "step": "compute",
+      "inputs": {
+        "S_from": "step 3, kernel_at_the_first_named_frame.raw_xy_m",
+        "E_from": "step 3, kernel_at_the_last_named_frame.raw_xy_m"
+      },
+      "numbers": {
+        "formula": "S = mean(A);  E = mean(B);  answer_m = round(sqrt((E.x - S.x)^2 + (E.y - S.y)^2), 4)",
+        "S_xy_m": [
+          0.0494,
+          -0.1753
+        ],
+        "E_xy_m": [
+          0.7922,
+          0.1169
+        ],
+        "delta_xy_m": [
+          0.7428,
+          0.2922
+        ],
+        "arithmetic": "sqrt(0.7428^2 + 0.2922^2) = 0.7982 m",
+        "rounding": "round to 4 dp for storage; the served options print 2 dp",
+        "answer_m": 0.7982,
+        "cross_check_from_the_printed_endpoints_m": 0.7982,
+        "cross_check_cap_m": 0.0005
+      },
+      "out": {
+        "answer_m": 0.7982,
+        "answer_unit": "m"
+      }
+    },
+    {
+      "step": "rivals",
+      "inputs": {
+        "same_window": [
+          2,
+          36
+        ],
+        "grading_band_m": 0.2068
+      },
+      "numbers": {
+        "rows": [
+          {
+            "reading": "the route length along the ground path (the gold of rounds 1-4)",
+            "value_m": 1.6686,
+            "minus_the_answer_m": 0.8704,
+            "within_the_grading_band": false,
+            "why": "the sum of the 1.0 s legs in step 3. A wearer who paces accumulates route with no net movement, which is why the gold stopped being this number"
+          },
+          {
+            "reading": "the same route traced at every frame (still smoothed)",
+            "value_m": 1.7246,
+            "minus_the_answer_m": 0.9264,
+            "within_the_grading_band": false,
+            "why": "the same low-passed curve at a 0.2 s leg instead of 1.0 s"
+          },
+          {
+            "reading": "the raw UNSMOOTHED ground route",
+            "value_m": 2.1907,
+            "minus_the_answer_m": 1.3925,
+            "within_the_grading_band": false,
+            "why": "no low-pass at all: every gait wobble is counted as distance travelled"
+          },
+          {
+            "reading": "the raw UNSMOOTHED chord",
+            "value_m": 0.7716,
+            "minus_the_answer_m": -0.0266,
+            "within_the_grading_band": true,
+            "why": "THE MOST IMPORTANT RIVAL ON THIS FAMILY: the same start-to-end distance read straight off the pose, by a solver who was never told about the 1.4 s smoothing. The gap between this and the answer IS the price of the smoothing convention"
+          },
+          {
+            "reading": "the chord with the smoothing confined to the named window",
+            "value_m": 0.8123,
+            "minus_the_answer_m": 0.0141,
+            "within_the_grading_band": true,
+            "why": "a solver that takes 'between 0.4s and 7.2s' literally and refuses to look outside it. Gated at 0.50 x the band -- see step 2"
+          },
+          {
+            "reading": "the 3D camera path (gravity axis kept)",
+            "value_m": 2.2358,
+            "minus_the_answer_m": 1.4376,
+            "within_the_grading_band": false,
+            "why": "includes the head bobbing up and down"
+          },
+          {
+            "reading": "the pose document's own speed_mps, integrated",
+            "value_m": 2.3227,
+            "minus_the_answer_m": 1.5245,
+            "within_the_grading_band": null,
+            "why": "THE SECOND WITNESS: the only reading here that is not derived from the same positions the gold reads. Compared against the 3D path above (both are 3D and unsmoothed) it differs by 3.9%; RECORDED, NOT ENFORCED, because it measures a route and the gold is a chord"
+          }
+        ],
+        "route_over_chord": 2.0905,
+        "invariance_of_the_answer_in_the_leg_length": {
+          "tested_leg_s": [
+            0.6,
+            0.8,
+            1.2,
+            1.6
+          ],
+          "values": [
+            {
+              "leg_s": 0.6,
+              "leg_frames": 3,
+              "value_m": 0.7982,
+              "abs_dev_m": 0.0
+            },
+            {
+              "leg_s": 0.8,
+              "leg_frames": 4,
+              "value_m": 0.7982,
+              "abs_dev_m": 0.0
+            },
+            {
+              "leg_s": 1.2,
+              "leg_frames": 6,
+              "value_m": 0.7982,
+              "abs_dev_m": 0.0
+            },
+            {
+              "leg_s": 1.6,
+              "leg_frames": 8,
+              "value_m": 0.7982,
+              "abs_dev_m": 0.0
+            }
+          ],
+          "max_abs_dev_m": 0.0,
+          "note": "the gold reads exactly two points of the smoothed track, so the leg length cannot change it. Printed as a measured column of zeros rather than claimed"
+        },
+        "invariance_of_the_ROUTE_in_the_leg_length": [
+          {
+            "leg_s": 0.6,
+            "leg_frames": 3,
+            "n_segments": 12,
+            "value_m": 1.7077,
+            "abs_dev_m": 0.0391,
+            "within_tol": true
+          },
+          {
+            "leg_s": 0.8,
+            "leg_frames": 4,
+            "n_segments": 9,
+            "value_m": 1.6647,
+            "abs_dev_m": 0.0039,
+            "within_tol": true
+          },
+          {
+            "leg_s": 1.2,
+            "leg_frames": 6,
+            "n_segments": 6,
+            "value_m": 1.6821,
+            "abs_dev_m": 0.0135,
+            "within_tol": true
+          },
+          {
+            "leg_s": 1.6,
+            "leg_frames": 8,
+            "n_segments": 5,
+            "value_m": 1.5451,
+            "abs_dev_m": 0.1235,
+            "within_tol": true
+          }
+        ]
+      },
+      "out": "how far each rival reading lands from the shipped answer"
+    },
+    {
+      "step": "scoring",
+      "inputs": {
+        "tol_rule": "max(0.15 m, 10% of the answer, 0.0304 m/s x duration)",
+        "tol_mode": "drift",
+        "gradeability_rule": "grade_tol(answer, duration) < 1.0 x answer"
+      },
+      "numbers": {
+        "correct_if_within_m": 0.2068,
+        "accepted_interval_m": [
+          0.5914,
+          1.005
+        ],
+        "band_terms_m": {
+          "abs_m": 0.15,
+          "rel_m": 0.0798,
+          "drift_m": 0.2067,
+          "binding": "drift_m",
+          "grade_tol_m": 0.2068,
+          "gate_tol_m": 0.15,
+          "widened_by_drift": true
+        },
+        "band_over_answer": 0.259,
+        "priced_pose_drift_m": 0.2067,
+        "blind_floors_measured_on_this_corpus": {
+          "n_items": 3758,
+          "strongest_shortcut_row_mcq_view_pct": 46.2,
+          "chance_pct": 20.0,
+          "note": "the headline is the maximum over the ENUMERATED attack neighbourhood, which is larger than any single row here; see datacard.attack_neighbourhood.max_mcq_view"
+        },
+        "this_item_solved_by": {
+          "n_shortcuts_that_answer_it": 2,
+          "shortcuts": [
+            "one-frame scene 2-way x duration band, median distance",
+            "per-duration-band constant"
+          ],
+          "note": "a shortcut-solved item is kept and marked. Deleting it would publish the rule 'this shortcut is always wrong', which is a worse leak"
+        }
+      },
+      "out": "pass / fail for this item"
+    }
+  ],
+  "camera": {
+    "model": "pinhole",
+    "camera": null,
+    "width": 1408,
+    "height": 1408,
+    "K": [
+      [
+        715.6337443065623,
+        0.0,
+        703.5
+      ],
+      [
+        0.0,
+        715.6337443065623,
+        703.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "fx": 715.6337443065623,
+    "fy": 715.6337443065623,
+    "cx": 703.5,
+    "cy": 703.5,
+    "hfov_deg": 89.06095564344945,
+    "distortion": null,
+    "note": "depth (u,v) and video pixels share this pinhole model",
+    "T_Device_Camera": {
+      "R_dc": [
+        [
+          0.04046514171888793,
+          0.9946485709526631,
+          0.09506204609356617
+        ],
+        [
+          -0.78657283543226,
+          0.09038084627775628,
+          -0.6108473436024515
+        ],
+        [
+          -0.6161702255592405,
+          -0.050055198810329105,
+          0.786020820466184
+        ]
+      ],
+      "t_dc": [
+        -0.004388862157571635,
+        -0.01191385619522731,
+        -0.004683182751934286
+      ]
+    },
+    "pose_clip_from_camera_4x4": {
+      "source_frames": [
+        0,
+        39
+      ],
+      "rows": [
+        [
+          [
+            0.099244,
+            0.366956,
+            0.924929,
+            0.0
+          ],
+          [
+            -0.965319,
+            0.261073,
+            0.0,
+            0.0
+          ],
+          [
+            -0.241474,
+            -0.892852,
+            0.38014,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.168528,
+            0.451367,
+            0.87628,
+            0.048442
+          ],
+          [
+            -0.975611,
+            0.203233,
+            0.082948,
+            -0.074419
+          ],
+          [
+            -0.140649,
+            -0.868887,
+            0.474609,
+            0.023239
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.284739,
+            0.409544,
+            0.866717,
+            0.076705
+          ],
+          [
+            -0.937888,
+            0.305977,
+            0.163539,
+            -0.175238
+          ],
+          [
+            -0.198219,
+            -0.859449,
+            0.471229,
+            0.04556
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.37667,
+            0.406037,
+            0.832618,
+            0.085872
+          ],
+          [
+            -0.912602,
+            0.316914,
+            0.258306,
+            -0.26155
+          ],
+          [
+            -0.158987,
+            -0.857146,
+            0.489923,
+            0.046172
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.444733,
+            0.456536,
+            0.770576,
+            0.073524
+          ],
+          [
+            -0.886209,
+            0.348973,
+            0.304717,
+            -0.334603
+          ],
+          [
+            -0.129796,
+            -0.818409,
+            0.559786,
+            0.060689
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.450522,
+            0.502846,
+            0.737682,
+            0.061503
+          ],
+          [
+            -0.886912,
+            0.346552,
+            0.305431,
+            -0.38112
+          ],
+          [
+            -0.10206,
+            -0.791863,
+            0.60211,
+            0.056247
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.463705,
+            0.476938,
+            0.746664,
+            0.075243
+          ],
+          [
+            -0.881632,
+            0.33187,
+            0.33554,
+            -0.405695
+          ],
+          [
+            -0.087764,
+            -0.813875,
+            0.574374,
+            0.050026
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.50238,
+            0.455468,
+            0.734958,
+            0.086866
+          ],
+          [
+            -0.862818,
+            0.319339,
+            0.391878,
+            -0.411696
+          ],
+          [
+            -0.056213,
+            -0.831006,
+            0.553416,
+            0.049439
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.529352,
+            0.449461,
+            0.719563,
+            0.091954
+          ],
+          [
+            -0.84803,
+            0.305415,
+            0.433089,
+            -0.413321
+          ],
+          [
+            -0.025109,
+            -0.839468,
+            0.542829,
+            0.044716
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.544654,
+            0.443911,
+            0.711544,
+            0.096852
+          ],
+          [
+            -0.838529,
+            0.303253,
+            0.452666,
+            -0.417222
+          ],
+          [
+            -0.014835,
+            -0.843197,
+            0.5374,
+            0.04364
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.536573,
+            0.437194,
+            0.721769,
+            0.11205
+          ],
+          [
+            -0.843688,
+            0.294904,
+            0.448578,
+            -0.416524
+          ],
+          [
+            -0.016737,
+            -0.849643,
+            0.527093,
+            0.03949
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.545115,
+            0.424613,
+            0.722878,
+            0.145511
+          ],
+          [
+            -0.838224,
+            0.291648,
+            0.460785,
+            -0.404239
+          ],
+          [
+            -0.015171,
+            -0.857115,
+            0.514902,
+            0.026929
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.58135,
+            0.422075,
+            0.695619,
+            0.218806
+          ],
+          [
+            -0.813645,
+            0.305532,
+            0.494603,
+            -0.354478
+          ],
+          [
+            -0.003774,
+            -0.853524,
+            0.52104,
+            0.020482
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.560823,
+            0.415724,
+            0.715997,
+            0.360276
+          ],
+          [
+            -0.827633,
+            0.304881,
+            0.471244,
+            -0.249905
+          ],
+          [
+            -0.022386,
+            -0.856867,
+            0.515051,
+            -0.013007
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.580745,
+            0.43736,
+            0.686623,
+            0.502306
+          ],
+          [
+            -0.812516,
+            0.363741,
+            0.455533,
+            -0.098463
+          ],
+          [
+            -0.050521,
+            -0.822441,
+            0.566603,
+            0.002254
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.622122,
+            0.533223,
+            0.573269,
+            0.603031
+          ],
+          [
+            -0.782333,
+            0.39503,
+            0.481567,
+            -0.012948
+          ],
+          [
+            0.030324,
+            -0.74808,
+            0.662915,
+            0.06229
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.669661,
+            0.544038,
+            0.505546,
+            0.708186
+          ],
+          [
+            -0.739818,
+            0.429103,
+            0.518208,
+            0.018465
+          ],
+          [
+            0.064993,
+            -0.721036,
+            0.689843,
+            0.085186
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.712076,
+            0.577133,
+            0.399832,
+            0.793619
+          ],
+          [
+            -0.692843,
+            0.485429,
+            0.533224,
+            0.015377
+          ],
+          [
+            0.113651,
+            -0.656717,
+            0.745524,
+            0.083989
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.72224,
+            0.599671,
+            0.344623,
+            0.87123
+          ],
+          [
+            -0.680201,
+            0.52558,
+            0.510972,
+            -0.001844
+          ],
+          [
+            0.125288,
+            -0.603457,
+            0.787491,
+            0.092993
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.706821,
+            0.58885,
+            0.391994,
+            0.931188
+          ],
+          [
+            -0.704626,
+            0.537114,
+            0.463693,
+            -0.016684
+          ],
+          [
+            0.0625,
+            -0.603957,
+            0.794562,
+            0.084439
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.570546,
+            0.418053,
+            0.706901,
+            0.996757
+          ],
+          [
+            -0.807923,
+            0.440232,
+            0.391734,
+            0.006629
+          ],
+          [
+            -0.147435,
+            -0.794624,
+            0.588927,
+            0.085287
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.344149,
+            0.161661,
+            0.924893,
+            1.050077
+          ],
+          [
+            -0.903641,
+            0.324501,
+            0.279522,
+            0.048641
+          ],
+          [
+            -0.254941,
+            -0.931968,
+            0.257761,
+            0.070983
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.341188,
+            0.226467,
+            0.912307,
+            1.032771
+          ],
+          [
+            -0.908602,
+            0.328184,
+            0.258335,
+            0.10231
+          ],
+          [
+            -0.2409,
+            -0.917065,
+            0.317741,
+            0.072394
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.3679,
+            0.322759,
+            0.872053,
+            1.001026
+          ],
+          [
+            -0.904278,
+            0.342674,
+            0.254667,
+            0.147997
+          ],
+          [
+            -0.216634,
+            -0.882271,
+            0.417933,
+            0.082592
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.305087,
+            0.312494,
+            0.899594,
+            0.993901
+          ],
+          [
+            -0.925082,
+            0.321572,
+            0.202026,
+            0.179893
+          ],
+          [
+            -0.226152,
+            -0.893834,
+            0.38719,
+            0.082322
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.187147,
+            0.262671,
+            0.946562,
+            1.006893
+          ],
+          [
+            -0.948256,
+            0.299901,
+            0.10426,
+            0.195436
+          ],
+          [
+            -0.256488,
+            -0.917095,
+            0.305205,
+            0.07712
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.103698,
+            0.168378,
+            0.980253,
+            1.027542
+          ],
+          [
+            -0.961349,
+            0.269706,
+            0.05537,
+            0.202868
+          ],
+          [
+            -0.255057,
+            -0.948107,
+            0.189838,
+            0.06714
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.071698,
+            0.141529,
+            0.987334,
+            1.034214
+          ],
+          [
+            -0.96315,
+            0.267095,
+            0.031655,
+            0.196932
+          ],
+          [
+            -0.259232,
+            -0.953221,
+            0.155464,
+            0.065552
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.023237,
+            0.185496,
+            0.98237,
+            1.034894
+          ],
+          [
+            -0.960164,
+            0.277849,
+            -0.029753,
+            0.179991
+          ],
+          [
+            -0.27847,
+            -0.942545,
+            0.184563,
+            0.068507
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.02731,
+            0.351967,
+            0.935614,
+            1.023652
+          ],
+          [
+            -0.949854,
+            0.282523,
+            -0.134007,
+            0.157252
+          ],
+          [
+            -0.311498,
+            -0.892357,
+            0.326601,
+            0.082377
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.01731,
+            0.455669,
+            0.889981,
+            1.018776
+          ],
+          [
+            -0.954364,
+            0.272951,
+            -0.121189,
+            0.124944
+          ],
+          [
+            -0.298144,
+            -0.847268,
+            0.439599,
+            0.072168
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.019491,
+            0.50522,
+            0.862771,
+            1.045568
+          ],
+          [
+            -0.974643,
+            0.202,
+            -0.096268,
+            0.0326
+          ],
+          [
+            -0.222916,
+            -0.839017,
+            0.496346,
+            0.059181
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.341656,
+            0.643686,
+            0.684792,
+            1.010003
+          ],
+          [
+            -0.93961,
+            0.218346,
+            0.26355,
+            -0.025683
+          ],
+          [
+            0.020121,
+            -0.73348,
+            0.679413,
+            0.075772
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.520723,
+            0.780255,
+            0.346482,
+            0.919727
+          ],
+          [
+            -0.800111,
+            0.304466,
+            0.51684,
+            -0.039705
+          ],
+          [
+            0.297775,
+            -0.546354,
+            0.782833,
+            0.070103
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.473616,
+            0.822928,
+            0.313811,
+            0.873905
+          ],
+          [
+            -0.820827,
+            0.28327,
+            0.495986,
+            0.005673
+          ],
+          [
+            0.319267,
+            -0.492491,
+            0.809642,
+            0.049207
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.398906,
+            0.851774,
+            0.33964,
+            0.81299
+          ],
+          [
+            -0.881035,
+            0.253304,
+            0.399517,
+            0.097206
+          ],
+          [
+            0.254266,
+            -0.458604,
+            0.851487,
+            0.042579
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.333914,
+            0.852773,
+            0.401597,
+            0.761052
+          ],
+          [
+            -0.929318,
+            0.226553,
+            0.291621,
+            0.181176
+          ],
+          [
+            0.157703,
+            -0.470587,
+            0.868146,
+            0.052835
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.268257,
+            0.84894,
+            0.455345,
+            0.73018
+          ],
+          [
+            -0.96038,
+            0.198598,
+            0.195524,
+            0.217961
+          ],
+          [
+            0.075557,
+            -0.489754,
+            0.86858,
+            0.06187
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.25389,
+            0.868383,
+            0.425972,
+            0.694066
+          ],
+          [
+            -0.966787,
+            0.21446,
+            0.139033,
+            0.200774
+          ],
+          [
+            0.02938,
+            -0.447123,
+            0.89399,
+            0.063163
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.3174,
+            0.745886,
+            0.585586,
+            0.753766
+          ],
+          [
+            -0.938531,
+            0.335456,
+            0.081419,
+            0.155042
+          ],
+          [
+            -0.135709,
+            -0.575433,
+            0.806511,
+            0.081675
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "convention": "clip-local gravity-aligned world; origin=frame-0 camera center; x forward, y left, z up; matrices are 4x4 clip<-camera (metric, meters)",
+      "world_frame": "clip_local_gravity_aligned_cam0_origin",
+      "note": "clip <- camera, one 4x4 per SERVED frame; row k is source frame lo+k"
+    },
+    "ego_motion": {
+      "speed_mps": [
+        0.45744680033638885,
+        0.5102161290561089,
+        0.4858391466617321,
+        0.44586007301058034,
+        0.3107177914265612,
+        0.18114346320527278,
+        0.1237978408252745,
+        0.04118580934011131,
+        0.028308734023265683,
+        0.05514090556927769,
+        0.11989399626753626,
+        0.2728515959967982,
+        0.6662575053603524,
+        1.0680774662261159,
+        0.9206393030747712,
+        0.649565718610519,
+        0.521191932780046,
+        0.3912632618186891,
+        0.41220167351795167,
+        0.21886471168509555,
+        0.47960188832092815,
+        0.2345435483529658,
+        0.3102443370135868,
+        0.2258617753693617,
+        0.1264299391164925,
+        0.12481184882053467,
+        0.07290197877972861,
+        0.05459290010614934,
+        0.14130676659664956,
+        0.10976161614152737,
+        0.321458229451355,
+        0.5373212411248972,
+        0.6341731790504861,
+        0.2854555039826698,
+        0.4519044063316932,
+        0.590117786460466,
+        0.3825609403010193,
+        0.18920736531382704,
+        0.26574652018229705,
+        0.6388140805782228
+      ],
+      "angular_speed_radps": [
+        0.00733729302944894,
+        0.0043589771736039186,
+        0.0046312203575299676,
+        0.005977567147259827,
+        0.00791496241305036,
+        0.0021482304345670183,
+        0.004113788643088023,
+        0.005090085362741965,
+        0.00294523649305111,
+        0.002818279971897753,
+        0.003709597552295936,
+        0.004660712499178639,
+        0.0032048458621281614,
+        0.0027850922785430288,
+        0.01306031844941003,
+        0.011076749523213025,
+        0.008186914253856578,
+        0.02098176877672614,
+        0.00896989191685162,
+        0.018324466104091545,
+        0.09049822303227838,
+        0.011740053492212035,
+        0.01554686325275938,
+        0.009360958978651706,
+        0.01909681675044299,
+        0.021693557223286367,
+        0.016444858649438128,
+        0.004436120038952959,
+        0.03020341775362517,
+        0.03268249858869423,
+        0.022737629383908955,
+        0.027682397692396516,
+        0.1629993131457921,
+        0.024379601596416625,
+        0.017075017774514905,
+        0.0257260491525613,
+        0.033591249217616186,
+        0.013099520143883134,
+        0.03589092762802321,
+        0.051879573918836304
+      ],
+      "why_both": "a head-mounted camera turns without the wearer moving; separating angular from linear speed is what stops a head turn being read as translation -- a failure this project has already measured"
+    },
+    "projection_recipe": "a point in the clip frame goes to camera coords with inv(pose_clip_from_camera) and then u = fx*x/z + cx, v = fy*y/z + cy (pinhole, no distortion: the video is already undistorted)"
+  },
+  "perception": {
+    "frames": {},
+    "instances_file": "source/instance/ego4D/uniandes_bouldering_034_30/instances.json",
+    "masks_file": "source/instance/ego4D/uniandes_bouldering_034_30/masks.npz",
+    "mask_encoding": "RLE, arrays counts/index/shape",
+    "frame_grid": "identical to source/meta -- frame i here IS frame i everywhere else",
+    "name2id": {
+      "floor": 1,
+      "wall": 2,
+      "ceiling": 3,
+      "table": 4,
+      "countertop": 5,
+      "cabinet": 6,
+      "door": 7,
+      "window": 8,
+      "shelf": 9,
+      "sofa": 10,
+      "bed": 11,
+      "stairs": 12,
+      "carpet": 13,
+      "curtain": 14,
+      "ground": 15,
+      "grass": 16,
+      "sky": 17,
+      "road": 18,
+      "sidewalk": 19,
+      "tree": 20,
+      "building": 21,
+      "water": 22,
+      "arm": 23,
+      "hand": 24,
+      "bowl": 25,
+      "plate": 26,
+      "cup": 27,
+      "mug": 28,
+      "bottle": 29,
+      "jar": 30,
+      "pan": 31,
+      "pot": 32,
+      "kettle": 33,
+      "cutting board": 34,
+      "knife": 35,
+      "spoon": 36,
+      "fork": 37,
+      "food": 38,
+      "vegetable": 39,
+      "fruit": 40,
+      "bread": 41,
+      "egg": 42,
+      "container": 43,
+      "box": 44,
+      "bag": 45,
+      "cloth": 46,
+      "towel": 47,
+      "sponge": 48,
+      "paper": 49,
+      "tool": 50,
+      "wrench": 51,
+      "screwdriver": 52,
+      "pump": 53,
+      "wheel": 54,
+      "tire": 55,
+      "bicycle": 56,
+      "chain": 57,
+      "pedal": 58,
+      "phone": 59,
+      "book": 60,
+      "glove": 61,
+      "test kit": 62,
+      "swab": 63,
+      "syringe": 64,
+      "bandage": 65,
+      "violin": 66,
+      "guitar": 67,
+      "bow": 68,
+      "instrument case": 69,
+      "counter": 70,
+      "sink": 71,
+      "stove": 72,
+      "chair": 73
+    },
+    "field_notes": {
+      "why_not_boxes": "EgoExo4D has no 3-D box track here: the object record IS the segmentation mask, so 'how big' and 'is it visible' are pixel counts, not projected hulls",
+      "depth": "metric position comes from the semi-dense depth in source/dense_depth/ego4D/<take>/f<native>.npz, sampled inside the mask"
+    }
+  },
+  "validation": {
+    "recomputed": 0.7982,
+    "expected": 0.7982,
+    "passed": true
+  }
+}

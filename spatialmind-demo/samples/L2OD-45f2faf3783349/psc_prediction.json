@@ -1,0 +1,17 @@
+{
+  "id": "L2OD-45f2faf3783349",
+  "status": "available",
+  "provenance": {
+    "model": "SpatialMind / Qwen3.5-9B / retained step 4400",
+    "record_file_sha256": "1c07b29ca56c6f97266490b8db212da8533313237e3e76c246bc6e9f4770f58f",
+    "source_record": "step_004400/raw_generations.jsonl",
+    "run_kind": "archived_inference",
+    "fresh_blind_test": false,
+    "input_policy": "Observed RGB and question; no future frames",
+    "frame_count": 8,
+    "input_frame_indices": null,
+    "input_frame_indices_note": "The archived generation JSONL stores ID and generation only; exact selected indices and decoding flags were not persisted in that record."
+  },
+  "raw_output": "<STATE_CHAIN>\n<GROUND>\nentity.e0 = cyclist wearing a backpack and a helmet\nobserved_scope = clip_time 1.0s:3.4s\nreference_frame = anchor_clip_world_ground\nquantity = e0.route_length_ground\nmeasurement_convention = route.ground_static_override@1\n</GROUND>\n<CURRENT>\ne0.motion_state = motion_state.moving\n</CURRENT>\n<DYNAMICS>\nobject_motion.route_length_m = 10.023\nobject_motion.motion_state = motion_state.moving\n</DYNAMICS>\n</STATE_CHAIN>\n<ANSWER>\n10\n</ANSWER>",
+  "answer": "10"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "L2RM-6f5b3ac41030c9",
+  "question": "Which of these best describes how the dark green car moves relative to you over this clip? Judge how its distance and direction from you change; the question is about its motion relative to you, not about whether the object itself is moving through the world.",
+  "options": {
+    "A": "it keeps roughly the same distance and direction from you",
+    "B": "it comes closer to you",
+    "C": "it moves further away from you",
+    "D": "it moves across your view to the right",
+    "E": "it moves across your view to the left"
+  },
+  "family": "L2_relative_motion",
+  "domain": "waymo"
+}

@@ -1,0 +1,5 @@
+{
+  "id": "L3_future_distance__indiana_cooking_23_3__s66__e35__h30",
+  "status": "not_a_training_record",
+  "reason": "This held-out benchmark item is not in the training split. Genuine training targets are supplied separately in training-psc.json."
+}

@@ -1,0 +1,765 @@
+{
+  "kind": "training_supervision",
+  "not_benchmark_predictions": true,
+  "examples": [
+    {
+      "ID": "L1MS-EGO-0036665c99c54c",
+      "Question": "What is the average speed of the camera wearer between 0.6s and 10.2s? Answer with a single number in metres per second.",
+      "Task": "ego4d/L1_motion_state",
+      "Answer": "1.98",
+      "Candidates": {},
+      "chain_text": "<GROUND>\nentity.ego = camera wearer\nobserved_scope = clip_time 0.6s:10.2s\nreference_frame = clip_world\nquantity = ego.average_speed\nmeasurement_convention = speed.sample_mean_frames@1\n</GROUND>\n<CURRENT>\nego.average_speed_mps = 1.9779\n</CURRENT>\n<ANSWER>\n1.98\n</ANSWER>",
+      "chain_structured": {
+        "answer": {
+          "format": "numeric",
+          "output": "1.98"
+        },
+        "current": [
+          {
+            "answer_bearing": true,
+            "field": "ego.average_speed_mps",
+            "provenance": {
+              "binding_id": "proof_result.numeric@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                3,
+                51
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.V"
+              ]
+            },
+            "reference_frame": "clip_world",
+            "rendered": "1.9779",
+            "role": "observed_derived",
+            "unit": "m/s",
+            "valid": true,
+            "value": 1.9779
+          }
+        ],
+        "dynamics": null,
+        "future": null,
+        "ground": {
+          "entities": {
+            "ego": "camera wearer"
+          },
+          "future_target": null,
+          "measurement_convention": "speed.sample_mean_frames@1",
+          "observed_scope": {
+            "end_s": 10.2,
+            "kind": "clip_time",
+            "rendered": "clip_time 0.6s:10.2s",
+            "start_s": 0.6
+          },
+          "quantity": "ego.average_speed",
+          "reference_frame": "clip_world"
+        }
+      },
+      "chain_schema": "bostr.progressive_state_chain.v2.1R",
+      "chain_sha256": "a3441a410a48aca0a328cf3a7196a01e188ad75b9446f4930e7d43f967b20e93"
+    },
+    {
+      "ID": "l2ed_cmu_bike03_5_056_094",
+      "Question": "Between 11.2s and 18.8s, how far did the camera wearer end up from where they started? Answer with a single number in metres.",
+      "Task": "ego4d/L2_ego_distance",
+      "Answer": "0.97",
+      "Candidates": {},
+      "chain_text": "<GROUND>\nentity.ego = camera wearer\nobserved_scope = clip_time 11.2s:18.8s\nreference_frame = anchor_clip_world_ground\nquantity = ego.net_displacement_ground\nmeasurement_convention = displacement.smoothed_endpoint_chord_7f@1\n</GROUND>\n<CURRENT>\nego.start_position_anchor_xy_m = [0.0,0.0]\nego.end_position_anchor_xy_m = [-0.8311,-0.4927]\n</CURRENT>\n<DYNAMICS>\nego_motion.net_displacement_m = 0.9662\n</DYNAMICS>\n<ANSWER>\n0.97\n</ANSWER>",
+      "chain_structured": {
+        "answer": {
+          "format": "numeric",
+          "output": "0.97"
+        },
+        "current": [
+          {
+            "answer_bearing": false,
+            "field": "ego.start_position_anchor_xy_m",
+            "provenance": {
+              "binding_id": "anchor_origin@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                56,
+                94
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.A"
+              ]
+            },
+            "reference_frame": "anchor_clip_world_ground",
+            "rendered": "[0.0,0.0]",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "answer_bearing": false,
+            "field": "ego.end_position_anchor_xy_m",
+            "provenance": {
+              "binding_id": "smoothed_endpoint_delta@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                56,
+                94
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.A",
+                "$.derivation.blocks[0].recompute.data.B"
+              ]
+            },
+            "reference_frame": "anchor_clip_world_ground",
+            "rendered": "[-0.8311,-0.4927]",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": [
+              -0.8311,
+              -0.4927
+            ]
+          }
+        ],
+        "dynamics": [
+          {
+            "answer_bearing": true,
+            "field": "ego_motion.net_displacement_m",
+            "provenance": {
+              "binding_id": "proof_result.numeric@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                56,
+                94
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.A",
+                "$.derivation.blocks[0].recompute.data.B"
+              ]
+            },
+            "reference_frame": "anchor_clip_world_ground",
+            "rendered": "0.9662",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": 0.9662
+          }
+        ],
+        "future": null,
+        "ground": {
+          "entities": {
+            "ego": "camera wearer"
+          },
+          "future_target": null,
+          "measurement_convention": "displacement.smoothed_endpoint_chord_7f@1",
+          "observed_scope": {
+            "end_s": 18.8,
+            "kind": "clip_time",
+            "rendered": "clip_time 11.2s:18.8s",
+            "start_s": 11.2
+          },
+          "quantity": "ego.net_displacement_ground",
+          "reference_frame": "anchor_clip_world_ground"
+        }
+      },
+      "chain_schema": "bostr.progressive_state_chain.v2.1R",
+      "chain_sha256": "0627042acfa6aa2f808623f2a4479ab36d677b7c24ae7ac4547ef15199ff8468"
+    },
+    {
+      "ID": "L3_future_distance__fair_cooking_05_2__s42__e76__h20",
+      "Question": "You are shown only the first 77 of 97 frames of this clip.\nConsider the silver cone-shaped metal cover with textured surface with vertical ridges as it appears in frame 77.\nAt frame 97, how far will it be from the camera, in metres?",
+      "Task": "ego4d/L3_future_distance",
+      "Answer": "0.951",
+      "Candidates": {},
+      "chain_text": "<GROUND>\nentity.e0 = silver cone-shaped metal cover with textured surface with vertical ridges\nobserved_scope = clip_frames 1:77\nfuture_target = clip_frame 97\nreference_frame = camera_optical\nquantity = future.e0.anchor_surface_point_range\nmeasurement_convention = future_range.frozen_anchor_surface_point@1\n</GROUND>\n<CURRENT>\ne0.visible = true\ne0.anchor_surface_point_range_m = 0.8148\n</CURRENT>\n<DYNAMICS>\nrelative_motion.range_start_end_m = [0.8138,0.8148]\nrelative_motion.range_trend = range_trend.increasing\nobject_motion.motion_state = motion_state.static\n</DYNAMICS>\n<FUTURE>\nfuture.e0.anchor_surface_point_range_m = 0.951\n</FUTURE>\n<ANSWER>\n0.951\n</ANSWER>",
+      "chain_structured": {
+        "answer": {
+          "format": "numeric",
+          "output": "0.951"
+        },
+        "current": [
+          {
+            "answer_bearing": false,
+            "field": "e0.visible",
+            "provenance": {
+              "binding_id": "anchor_mask_nonempty@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                0,
+                76
+              ],
+              "source_paths": [
+                "$.derivation.read.numbers.n_semidense_points_in_mask"
+              ]
+            },
+            "reference_frame": null,
+            "rendered": "true",
+            "role": "observed_predictable",
+            "unit": "1",
+            "valid": true,
+            "value": true
+          },
+          {
+            "answer_bearing": false,
+            "field": "e0.anchor_surface_point_range_m",
+            "provenance": {
+              "binding_id": "anchor_point_norm@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                0,
+                76
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.Xc"
+              ]
+            },
+            "reference_frame": "camera_optical",
+            "rendered": "0.8148",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": 0.8148
+          }
+        ],
+        "dynamics": [
+          {
+            "answer_bearing": false,
+            "field": "relative_motion.range_start_end_m",
+            "provenance": {
+              "binding_id": "observed_frozen_point_endpoints@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                0,
+                76
+              ],
+              "source_paths": [
+                "$.derivation.read.numbers.per_frame_table"
+              ]
+            },
+            "reference_frame": "camera_optical",
+            "rendered": "[0.8138,0.8148]",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": [
+              0.8138,
+              0.8148
+            ]
+          },
+          {
+            "answer_bearing": false,
+            "field": "relative_motion.range_trend",
+            "provenance": {
+              "binding_id": "typed_trend@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                0,
+                76
+              ],
+              "source_paths": [
+                "$.derivation.read.numbers.per_frame_table"
+              ]
+            },
+            "reference_frame": null,
+            "rendered": "range_trend.increasing",
+            "role": "observed_derived",
+            "unit": "enum",
+            "valid": true,
+            "value": "range_trend.increasing"
+          },
+          {
+            "answer_bearing": false,
+            "field": "object_motion.motion_state",
+            "provenance": {
+              "binding_id": "static_residual_gate@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                0,
+                76
+              ],
+              "source_paths": [
+                "$.derivation.read.numbers.static_proof_rms_residual_m",
+                "$.derivation.read.numbers.static_proof_cap_m"
+              ]
+            },
+            "reference_frame": null,
+            "rendered": "motion_state.static",
+            "role": "observed_derived",
+            "unit": "enum",
+            "valid": true,
+            "value": "motion_state.static"
+          }
+        ],
+        "future": [
+          {
+            "answer_bearing": true,
+            "field": "future.e0.anchor_surface_point_range_m",
+            "provenance": {
+              "binding_id": "proof_result.numeric@1",
+              "lineage_role": "future_target",
+              "source_frame_span": [
+                96,
+                96
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.Xc",
+                "$.derivation.blocks[0].recompute.data.Pe",
+                "$.derivation.blocks[0].recompute.data.C"
+              ]
+            },
+            "reference_frame": "camera_optical",
+            "rendered": "0.951",
+            "role": "future_target",
+            "unit": "m",
+            "valid": true,
+            "value": 0.951
+          }
+        ],
+        "ground": {
+          "entities": {
+            "e0": "silver cone-shaped metal cover with textured surface with vertical ridges"
+          },
+          "future_target": {
+            "frame": 97,
+            "kind": "clip_frame",
+            "rendered": "clip_frame 97"
+          },
+          "measurement_convention": "future_range.frozen_anchor_surface_point@1",
+          "observed_scope": {
+            "end": 77,
+            "kind": "clip_frames",
+            "rendered": "clip_frames 1:77",
+            "start": 1
+          },
+          "quantity": "future.e0.anchor_surface_point_range",
+          "reference_frame": "camera_optical"
+        }
+      },
+      "chain_schema": "bostr.progressive_state_chain.v2.1R",
+      "chain_sha256": "f67408bff77b3ef78acb7edb2a02b50cb58d154d096badf39d28b4621a21b272"
+    },
+    {
+      "ID": "L1MS-E-00208c7ec03f10",
+      "Question": "What is the average speed of the camera vehicle between 14.4 s and 18.4 s? Answer with a single number in m/s.",
+      "Task": "waymo/L1_motion_state",
+      "Answer": "0.72",
+      "Candidates": {},
+      "chain_text": "<GROUND>\nentity.ego = camera vehicle\nobserved_scope = clip_time 14.4s:18.4s\nreference_frame = clip_world\nquantity = ego.average_speed\nmeasurement_convention = speed.path_over_sensor_time@1\n</GROUND>\n<CURRENT>\nego.average_speed_mps = 0.724\n</CURRENT>\n<ANSWER>\n0.72\n</ANSWER>",
+      "chain_structured": {
+        "answer": {
+          "format": "numeric",
+          "output": "0.72"
+        },
+        "current": [
+          {
+            "answer_bearing": true,
+            "field": "ego.average_speed_mps",
+            "provenance": {
+              "binding_id": "proof_result.numeric@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                72,
+                92
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data"
+              ]
+            },
+            "reference_frame": "clip_world",
+            "rendered": "0.724",
+            "role": "observed_derived",
+            "unit": "m/s",
+            "valid": true,
+            "value": 0.724
+          }
+        ],
+        "dynamics": null,
+        "future": null,
+        "ground": {
+          "entities": {
+            "ego": "camera vehicle"
+          },
+          "future_target": null,
+          "measurement_convention": "speed.path_over_sensor_time@1",
+          "observed_scope": {
+            "end_s": 18.4,
+            "kind": "clip_time",
+            "rendered": "clip_time 14.4s:18.4s",
+            "start_s": 14.4
+          },
+          "quantity": "ego.average_speed",
+          "reference_frame": "clip_world"
+        }
+      },
+      "chain_schema": "bostr.progressive_state_chain.v2.1R",
+      "chain_sha256": "ef4fbda96e348cd6fc42aee955172c714efd565160064e838c7f06342f273747"
+    },
+    {
+      "ID": "L2ED-001ce2078ab55c",
+      "Question": "Between 15.8 s and 18.8 s, how far did the camera vehicle move? Measure the distance travelled along its route, not the straight line between its start and end positions. Answer in metres.",
+      "Task": "waymo/L2_ego_distance",
+      "Answer": "46",
+      "Candidates": {},
+      "chain_text": "<GROUND>\nentity.ego = camera vehicle\nobserved_scope = clip_time 15.8s:18.8s\nreference_frame = anchor_clip_world\nquantity = ego.route_length_3d\nmeasurement_convention = route.sum_consecutive_3d@1\n</GROUND>\n<CURRENT>\nego.start_position_anchor_xyz_m = [0.0,0.0,0.0]\nego.end_position_anchor_xyz_m = [1.0901,-46.1798,0.4142]\n</CURRENT>\n<DYNAMICS>\nego_motion.route_length_m = 46.195\nego_motion.net_displacement_m = 46.1945\n</DYNAMICS>\n<ANSWER>\n46\n</ANSWER>",
+      "chain_structured": {
+        "answer": {
+          "format": "numeric",
+          "output": "46"
+        },
+        "current": [
+          {
+            "answer_bearing": false,
+            "field": "ego.start_position_anchor_xyz_m",
+            "provenance": {
+              "binding_id": "anchor_origin@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                79,
+                94
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.P"
+              ]
+            },
+            "reference_frame": "anchor_clip_world",
+            "rendered": "[0.0,0.0,0.0]",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "answer_bearing": false,
+            "field": "ego.end_position_anchor_xyz_m",
+            "provenance": {
+              "binding_id": "trajectory_endpoint_delta@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                79,
+                94
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.P"
+              ]
+            },
+            "reference_frame": "anchor_clip_world",
+            "rendered": "[1.0901,-46.1798,0.4142]",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": [
+              1.0901,
+              -46.1798,
+              0.4142
+            ]
+          }
+        ],
+        "dynamics": [
+          {
+            "answer_bearing": true,
+            "field": "ego_motion.route_length_m",
+            "provenance": {
+              "binding_id": "proof_result.numeric@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                79,
+                94
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.P"
+              ]
+            },
+            "reference_frame": "anchor_clip_world",
+            "rendered": "46.195",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": 46.195
+          },
+          {
+            "answer_bearing": false,
+            "field": "ego_motion.net_displacement_m",
+            "provenance": {
+              "binding_id": "trajectory_endpoint_chord@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                79,
+                94
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.P"
+              ]
+            },
+            "reference_frame": "anchor_clip_world",
+            "rendered": "46.1945",
+            "role": "observed_derived",
+            "unit": "m",
+            "valid": true,
+            "value": 46.1945
+          }
+        ],
+        "future": null,
+        "ground": {
+          "entities": {
+            "ego": "camera vehicle"
+          },
+          "future_target": null,
+          "measurement_convention": "route.sum_consecutive_3d@1",
+          "observed_scope": {
+            "end_s": 18.8,
+            "kind": "clip_time",
+            "rendered": "clip_time 15.8s:18.8s",
+            "start_s": 15.8
+          },
+          "quantity": "ego.route_length_3d",
+          "reference_frame": "anchor_clip_world"
+        }
+      },
+      "chain_schema": "bostr.progressive_state_chain.v2.1R",
+      "chain_sha256": "b3a72b12103f817e6cc73c4cc78ab55c8c8f59c12c3b27c80bb0b074505cbedb"
+    },
+    {
+      "ID": "L3FD-00090906abbd5a",
+      "Question": "Watching only this clip, what will the camera vehicle do over the next 10.0 seconds?\nA. come to a stop   B. turn left   C. turn right   D. go straight",
+      "Task": "waymo/L3_future_direction",
+      "Answer": "A",
+      "Candidates": {
+        "A": "come to a stop",
+        "B": "turn left",
+        "C": "turn right",
+        "D": "go straight"
+      },
+      "chain_text": "<GROUND>\nentity.ego = camera vehicle\nobserved_scope = clip_frames 1:31\nfuture_target = horizon +10.0s\nreference_frame = clip_world\nquantity = future.ego.action\nmeasurement_convention = ego_action.end_speed_accumulated_turn@1\n</GROUND>\n<CURRENT>\nego.speed_mps = 9.761\nego.heading_deg = -0.872\n</CURRENT>\n<DYNAMICS>\nego_motion.speed_start_end_mps = [11.187,9.761]\nego_motion.speed_trend = speed_trend.decelerating\nego_motion.heading_change_deg = -0.572\nego_motion.turn_trend = turn_trend.nearly_straight\n</DYNAMICS>\n<FUTURE>\nfuture.ego.speed_mps = 0.272\nfuture.ego.turn_deg = -7.5\nfuture.ego.action = ego_action.stop\n</FUTURE>\n<ANSWER>\nA\n</ANSWER>",
+      "chain_structured": {
+        "answer": {
+          "format": "mcq",
+          "output": "A"
+        },
+        "current": [
+          {
+            "answer_bearing": false,
+            "field": "ego.speed_mps",
+            "provenance": {
+              "binding_id": "served_tail_speed@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                19,
+                49
+              ],
+              "source_paths": [
+                "$.derivation.window.numbers.served_window_per_frame_table"
+              ]
+            },
+            "reference_frame": "clip_world",
+            "rendered": "9.761",
+            "role": "observed_derived",
+            "unit": "m/s",
+            "valid": true,
+            "value": 9.761
+          },
+          {
+            "answer_bearing": false,
+            "field": "ego.heading_deg",
+            "provenance": {
+              "binding_id": "served_tail_heading@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                19,
+                49
+              ],
+              "source_paths": [
+                "$.derivation.window.numbers.served_window_per_frame_table"
+              ]
+            },
+            "reference_frame": "clip_world",
+            "rendered": "-0.872",
+            "role": "observed_derived",
+            "unit": "deg",
+            "valid": true,
+            "value": -0.872
+          }
+        ],
+        "dynamics": [
+          {
+            "answer_bearing": false,
+            "field": "ego_motion.speed_start_end_mps",
+            "provenance": {
+              "binding_id": "served_speed_endpoints@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                19,
+                49
+              ],
+              "source_paths": [
+                "$.derivation.window.numbers.served_window_per_frame_table"
+              ]
+            },
+            "reference_frame": "clip_world",
+            "rendered": "[11.187,9.761]",
+            "role": "observed_derived",
+            "unit": "m/s",
+            "valid": true,
+            "value": [
+              11.187,
+              9.761
+            ]
+          },
+          {
+            "answer_bearing": false,
+            "field": "ego_motion.speed_trend",
+            "provenance": {
+              "binding_id": "typed_trend@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                19,
+                49
+              ],
+              "source_paths": [
+                "$.derivation.window.numbers.served_window_per_frame_table"
+              ]
+            },
+            "reference_frame": null,
+            "rendered": "speed_trend.decelerating",
+            "role": "observed_derived",
+            "unit": "enum",
+            "valid": true,
+            "value": "speed_trend.decelerating"
+          },
+          {
+            "answer_bearing": false,
+            "field": "ego_motion.heading_change_deg",
+            "provenance": {
+              "binding_id": "served_accumulated_turn@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                19,
+                49
+              ],
+              "source_paths": [
+                "$.derivation.window.numbers.served_window_per_frame_table"
+              ]
+            },
+            "reference_frame": "clip_world",
+            "rendered": "-0.572",
+            "role": "observed_derived",
+            "unit": "deg",
+            "valid": true,
+            "value": -0.572
+          },
+          {
+            "answer_bearing": false,
+            "field": "ego_motion.turn_trend",
+            "provenance": {
+              "binding_id": "typed_turn_gate@1",
+              "lineage_role": "observed",
+              "source_frame_span": [
+                19,
+                49
+              ],
+              "source_paths": [
+                "$.derivation.window.numbers.served_window_per_frame_table"
+              ]
+            },
+            "reference_frame": null,
+            "rendered": "turn_trend.nearly_straight",
+            "role": "observed_derived",
+            "unit": "enum",
+            "valid": true,
+            "value": "turn_trend.nearly_straight"
+          }
+        ],
+        "future": [
+          {
+            "answer_bearing": false,
+            "field": "future.ego.speed_mps",
+            "provenance": {
+              "binding_id": "proof_result.future_speed@1",
+              "lineage_role": "future_target",
+              "source_frame_span": [
+                50,
+                99
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.M",
+                "$.derivation.blocks[0].recompute.data.T"
+              ]
+            },
+            "reference_frame": "clip_world",
+            "rendered": "0.272",
+            "role": "future_target",
+            "unit": "m/s",
+            "valid": true,
+            "value": 0.272
+          },
+          {
+            "answer_bearing": false,
+            "field": "future.ego.turn_deg",
+            "provenance": {
+              "binding_id": "proof_result.future_turn@1",
+              "lineage_role": "future_target",
+              "source_frame_span": [
+                50,
+                99
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data.M"
+              ]
+            },
+            "reference_frame": "clip_world",
+            "rendered": "-7.5",
+            "role": "future_target",
+            "unit": "deg",
+            "valid": true,
+            "value": -7.5
+          },
+          {
+            "answer_bearing": true,
+            "field": "future.ego.action",
+            "provenance": {
+              "binding_id": "proof_result.canonical_ego_action@1",
+              "lineage_role": "future_target",
+              "source_frame_span": [
+                50,
+                99
+              ],
+              "source_paths": [
+                "$.derivation.blocks[0].recompute.data"
+              ]
+            },
+            "reference_frame": null,
+            "rendered": "ego_action.stop",
+            "role": "future_target",
+            "unit": "enum",
+            "valid": true,
+            "value": "ego_action.stop"
+          }
+        ],
+        "ground": {
+          "entities": {
+            "ego": "camera vehicle"
+          },
+          "future_target": {
+            "horizon_s": 10.0,
+            "kind": "horizon",
+            "rendered": "horizon +10.0s"
+          },
+          "measurement_convention": "ego_action.end_speed_accumulated_turn@1",
+          "observed_scope": {
+            "end": 31,
+            "kind": "clip_frames",
+            "rendered": "clip_frames 1:31",
+            "start": 1
+          },
+          "quantity": "future.ego.action",
+          "reference_frame": "clip_world"
+        }
+      },
+      "chain_schema": "bostr.progressive_state_chain.v2.1R",
+      "chain_sha256": "b81214e083e86a4f55f7a59b4bb8ce44f1bf5c9728973f814dd7465a9b6d4d2e"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+#radar {
+  width:100%; min-width:0; font-size:14px; font-variant-numeric:tabular-nums;
+  --radar-primary:#1e5da5; --radar-secondary:#8c5707;
+}
+#radar .radar-panel {
+  background:white; border:1px solid var(--line); border-radius:10px;
+  padding:16px clamp(12px,2vw,28px); container-type:inline-size;
+}
+#radar-plot { width:100%; max-width:505px; margin:0 auto 12px; overflow:visible; }
+#radar-plot .axis { fill:#324c64; font-size:13.5px; font-weight:520; text-anchor:middle; cursor:pointer; }
+#radar-plot .axis line { stroke:#d3e0e9; }
+#radar-plot .axis:is(:hover,.active) { fill:var(--radar-primary); font-weight:700; }
+#radar-plot .axis:is(:hover,.active) line { stroke:#73a4cb; stroke-width:1.5; }
+#radar-plot .axis line.radar-hit { stroke:transparent; stroke-width:30; }
+#radar-plot .radar-grid { fill:none; stroke:#cddbe5; }
+#radar-plot .radar-series { fill:currentColor; }
+#radar-plot .radar-series polygon { stroke:currentColor; stroke-linejoin:round; }
+#radar-plot .radar-ours polygon { fill:#4787c2; fill-opacity:.19; stroke:#286cb3; stroke-width:2.3; }
+#radar-plot .radar-other polygon { fill:#edb137; stroke:#d89616; fill-opacity:.06; stroke-width:1.65; }
+#radar-plot .radar-reference polygon { fill-opacity:.11; stroke-width:1.25; }
+#radar-plot .radar-series :is(circle,rect) { stroke:white; stroke-width:1.15; }
+#radar-plot .radar-other rect { fill:#db9711; }
+#radar-plot .radar-values { font-size:13px; text-anchor:middle; fill:currentColor; font-weight:700; }
+#radar-plot .radar-values text { fill:currentColor; stroke:white; stroke-width:3px; paint-order:stroke; }
+#radar-plot .radar-values .radar-other { font-size:11.5px; font-weight:580; }
+#radar-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 15px; font-size:12px; }
+#radar-legend button { display:flex; align-items:center; gap:5px; color:var(--muted); min-height:26px; }
+#radar-legend button::before { content:""; width:12px; height:3px; background:var(--trace); }
+#radar-legend button:hover { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+#radar .radar-scale { display:block; margin:5px 0 14px; text-align:center; color:var(--muted); font-size:13px; line-height:1.45; text-wrap:balance; }
+#radar .radar-ours { color:var(--radar-primary); }
+#radar .radar-other { color:var(--radar-secondary); }
+#radar .radar-line { display:flex; align-items:center; gap:10px; min-height:41px; }
+#radar .radar-line.radar-control { border-top:1px solid var(--line); padding-top:12px; margin-bottom:3px; }
+#radar .radar-line strong { margin-left:auto; color:inherit; font-size:18px; line-height:1.1; }
+#radar .radar-line:not(.radar-control)::before {
+  content:""; width:10px; height:10px; background:currentColor; flex:none;
+}
+#radar .radar-ours::before { border-radius:50%; }
+#radar .radar-line.radar-other::before { background:#db9711; }
+#radar .radar-line span { font-weight:600; }
+#radar #radar-metric { margin-left:auto; font-size:12px; font-weight:500; color:var(--muted); white-space:nowrap; }
+#radar select {
+  min-width:0; background:#fff; border:1px solid var(--line); border-radius:5px;
+  font-size:14px; font-weight:530; padding:6px 8px; text-overflow:ellipsis; min-height:36px;
+}
+#radar select:hover { border-color:currentColor; }
+#radar figcaption { margin-top:12px; text-align:center; }
+#radar figcaption button { justify-content:center; flex-wrap:wrap; }
+#radar figcaption img { width:100%; height:auto; }
+#radar .radar-panel:not([hidden]) + figcaption img { display:none; }
+#radar .radar-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@container (max-width:490px) {
+  #radar-legend { gap:1px 18px; display:grid; grid-template-columns:auto auto; }
+}
+@container (max-width:400px) {
+  #radar-plot .axis { font-size:14px; }
+  #radar-plot .radar-values { font-size:14px; }
+  #radar-plot .radar-values .radar-other { font-size:13px; }
+  #radar-legend { gap:2px 12px; font-size:11px; }
+  #radar .radar-scale { font-size:12px; margin:6px 0 12px; }
+  #radar .radar-line { gap:6px; }
+  #radar select { font-size:13px; padding:5px 3px; }
+  #radar .radar-line strong { font-size:16px; }
+}

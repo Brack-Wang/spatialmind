@@ -1,0 +1,1888 @@
+{
+  "id": "L3_future_distance__indiana_cooking_23_3__s66__e35__h30",
+  "kind": "reference_annotation_computation",
+  "recipe": {
+    "expression": "round(dist([Pe[0][0]*Xc[0] + Pe[0][1]*Xc[1] + Pe[0][2]*Xc[2] + Pe[0][3], Pe[1][0]*Xc[0] + Pe[1][1]*Xc[1] + Pe[1][2]*Xc[2] + Pe[1][3], Pe[2][0]*Xc[0] + Pe[2][1]*Xc[1] + Pe[2][2]*Xc[2] + Pe[2][3]], C), 3)",
+    "data": {
+      "Xc": [
+        -0.403076,
+        -0.026719,
+        0.524006
+      ],
+      "Pe": [
+        [
+          0.439989216,
+          -0.642138483,
+          0.627748085,
+          0.02433276
+        ],
+        [
+          -0.895055415,
+          -0.370185248,
+          0.248673856,
+          0.083126229
+        ],
+        [
+          0.072700028,
+          -0.671283138,
+          -0.737627043,
+          -0.034923633
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "C": [
+        0.030145463,
+        -0.021071696,
+        -0.037016286
+      ]
+    },
+    "expect": 0.741,
+    "ndigits": 3,
+    "namespace": "math.* plus dist/sum/abs/min/max/len/range/sorted/round/atan2/degrees/radians/enumerate/zip/float/int/list/tuple/any/all/str",
+    "note": "Xc is the measured camera-optical median from step 3, Pe is the anchor frame's 4x4 clip-world <- camera pose, C is the camera centre at the asked frame. The expression applies the pose by hand, row by row, so the coordinate transform is IN the recipe rather than assumed by it.",
+    "verified": true,
+    "recomputed_value": 0.741
+  },
+  "answer": {
+    "value": 0.741,
+    "unit": "m",
+    "letter": null,
+    "options": null,
+    "type": "numeric",
+    "grading": {
+      "rule": "max(0.10 m, 5%)",
+      "abs_m": 0.1,
+      "rel": 0.05,
+      "secondary": {
+        "abs_m": 0.05,
+        "rel": 0.05,
+        "rule": "max(0.05 m, 5%)"
+      }
+    }
+  },
+  "steps": [
+    {
+      "step": "locate",
+      "inputs": {
+        "tracker_slot": 66,
+        "tracker_class_name": "grater",
+        "track_id": "grater_66",
+        "instance_source": "SAM3-video slot map, source/instance/ego4D/indiana_cooking_23_3/inst/inst_%04d.png (512x512), upsampled by common/instances.instance_map",
+        "wording_written_at_source_frame": 56,
+        "wording_model": "Qwen3-VL (common/vlmclient), temperature 0, JSON only",
+        "wording_prompt": "common/refer.DESCRIBE_PROMPT -- head-mounted-camera scene note + lexicon.DESCRIBE_PROMPT_RULES; forbids saying the object is held/carried/used and forbids naming the person",
+        "wording_images_fed": "TWO: the full frame with the object's box drawn in red, and a 40 px-margin crop of that box",
+        "wording_raw_fields": {
+          "colour": "red",
+          "kind": "grater",
+          "feature": "orange grated material on the grating surface"
+        },
+        "wording_composed_by": "common/refer.compose(colour, kind, feature); the head-noun region alone is refer.compose(colour, kind, None) and the store keeps it as `head`",
+        "head_noun_region": "A red grater",
+        "cleaning_gate": "common/refer.clean() -- rejects, never rewrites. This wording was accepted with unclean_reasons []",
+        "article_edit_before_shipping": "'A red grater with orange grated material on the grating surface' -> 'the red grater with orange grated material on the grating surface' (the article, and nothing else)",
+        "localisation_model_call": "common/refer.VERIFY_PROMPT, which asks how many objects match and DOES NOT promise that any does"
+      },
+      "numbers": {
+        "verdict_at_the_named_frame": "pass",
+        "iou_predicted_box_vs_tracker_box": 0.956,
+        "predicted_box_xyxy": [
+          0.0,
+          498.43199999999996,
+          281.6,
+          822.2719999999999
+        ],
+        "tracker_box_xyxy": [
+          0.0,
+          503.2,
+          280.5,
+          814.0
+        ],
+        "centre_inside": true,
+        "n_objects_the_judge_said_match": 1,
+        "visible_pixels_at_the_named_frame": 6788,
+        "occluded_fraction": 0.0,
+        "solidity": 0.589,
+        "n_truncated_edges": 1,
+        "same_class_competitors_visible": 0,
+        "things_visible_in_the_frame": 24,
+        "head_noun_rivals_GATE_6b": [],
+        "paraphrase_rivals_at_this_frame_GATE_6c": [],
+        "paraphrase_rivals_anywhere_in_the_prefix_GATE_6c": [],
+        "identical_wording_twin_in_the_prefix_GATE_6": false,
+        "frames_of_the_prefix_the_store_graded_this_wording_on": [
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "non_pass_verdicts_among_them": {
+          "27": "no_locate"
+        },
+        "tracker_name_agrees_with_the_wording": true
+      },
+      "out": "slot 66 of indiana_cooking_23_3, referred to as 'the red grater with orange grated material on the grating surface'"
+    },
+    {
+      "step": "window",
+      "inputs": {
+        "served_source_frames": [
+          0,
+          35
+        ],
+        "served_printed_frames": [
+          1,
+          36
+        ],
+        "held_out_source_frames": [
+          36,
+          65
+        ],
+        "named_frame_source": 35,
+        "named_frame_printed": 36,
+        "asked_frame_source": 65,
+        "asked_frame_printed": 66,
+        "horizon_frames": 30,
+        "clock": "meta.per_frame_timestamp_us. On ego this is SYNTHETIC -- the clip is stride-6 from 30 fps, so dt is exactly 0.2 s. There is no second, independent sensor clock here, and a video-vs-sensor cross-check would be a constructed zero. It is not presented as evidence."
+      },
+      "numbers": {
+        "horizon_s": 6.0,
+        "served_seconds": [
+          0.0,
+          7.0
+        ],
+        "asked_second": 13.0,
+        "frames_of_the_prefix_carrying_a_usable_measurement_of_this_object": 11,
+        "first_and_last_such_frame": [
+          23,
+          35
+        ],
+        "static_proof_window_source_frames": [
+          23,
+          35
+        ],
+        "static_proof_window_span_s": 2.4,
+        "camera_displacement_over_the_horizon_m": 0.1044,
+        "camera_path_length_over_the_horizon_m": 0.586
+      },
+      "out": "prefix [0,35] served, [36,65] withheld, question asked at 65"
+    },
+    {
+      "step": "read",
+      "inputs": {
+        "semidense_file": "source/depth/ego4D/indiana_cooking_23_3/f29190.npz",
+        "semidense_keys": "u, v (pixels, native 1408x1408) and z (metres along the optical axis). These are SLAM-triangulated observations, not a network's prediction.",
+        "rows_used": "the 134 points of that file whose (u,v) land inside the eroded mask of slot 66 at frame 35",
+        "mask": "common/instances.instance_map(indiana_cooking_23_3, 35) == 66, then eroded by a 9 px square (gold.slot_mask). The map is PAINTED, so a pixel belongs to the slot only where the slot is the VISIBLE owner -- occlusion is already accounted for and nothing behind a hand is measured as the object.",
+        "erosion_applied": true,
+        "intrinsics_fx_fy_cx_cy": [
+          709.8227568351408,
+          709.8227568351408,
+          703.5,
+          703.5
+        ],
+        "camera_frame": "OPTICAL: x right, y down, z forward. NOT the pose document's `convention` string, which describes the CLIP WORLD (x forward, y left, z up). Confusing the two is the single cheapest way to produce a plausible wrong answer here.",
+        "pose_file": "source/pose/ego4D/indiana_cooking_23_3/indiana_cooking_23_3.json",
+        "pose_key": "poses_clip_cam_4x4[35] -- clip world <- optical camera. Its translation column IS the camera centre; unlike the driving corpus there is no vehicle-to-camera extrinsic to apply.",
+        "dense_depth_file_used_only_to_cross_check": "source/dense_depth/ego4D/indiana_cooking_23_3/f29190.npz"
+      },
+      "numbers": {
+        "n_semidense_points_in_mask": 134,
+        "X_camera_optical_xyz_m": [
+          -0.403076,
+          -0.026719,
+          0.524006
+        ],
+        "pose_at_the_anchor_frame_4x4": [
+          [
+            0.439989216,
+            -0.642138483,
+            0.627748085,
+            0.02433276
+          ],
+          [
+            -0.895055415,
+            -0.370185248,
+            0.248673856,
+            0.083126229
+          ],
+          [
+            0.072700028,
+            -0.671283138,
+            -0.737627043,
+            -0.034923633
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "X_world_clip_xyz_m": [
+          0.1931,
+          0.5841,
+          -0.4328
+        ],
+        "transform_written_out": "X_world = Pe[:3,:3] @ X_camera + Pe[:3,3]",
+        "camera_centre_at_the_anchor_frame_xyz_m": [
+          0.02433276,
+          0.083126229,
+          -0.034923633
+        ],
+        "camera_centre_at_the_asked_frame_xyz_m": [
+          0.030145463,
+          -0.021071696,
+          -0.037016286
+        ],
+        "range_at_the_anchor_frame_m": 0.6616,
+        "depth_z_at_the_anchor_frame_m": 0.524,
+        "range_over_depth": 1.2626,
+        "two_source_cross_check": {
+          "semidense_median_depth_m": 0.524,
+          "dense_median_depth_m": 0.51,
+          "gap_m": 0.014,
+          "gap_cap_m": 0.05,
+          "split_half_error_m": 0.0097,
+          "split_half_cap_m": 0.021,
+          "note": "the SHIPPED number is the semidense one. The dense map is a monocular prediction affine-fitted per frame; it cross-checks and never decides."
+        },
+        "object_depth_spread_in_mask_m": {
+          "n": 134.0,
+          "min": 0.6092,
+          "max": 1.8558,
+          "p5": 0.6246,
+          "p25": 0.6405,
+          "p50": 0.6634,
+          "p75": 0.6903,
+          "p95": 0.752,
+          "iqr": 0.0498,
+          "p5_p95_span": 0.1274
+        },
+        "per_frame_table": [
+          {
+            "source_frame": 23,
+            "t_s": 4.6,
+            "n_semidense_points": 25,
+            "observed_range_m": 0.7732,
+            "frozen_point_range_m": 0.7514,
+            "residual_m": 0.0218,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 24,
+            "t_s": 4.8,
+            "n_semidense_points": 32,
+            "observed_range_m": 0.7784,
+            "frozen_point_range_m": 0.7474,
+            "residual_m": 0.031,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 27,
+            "t_s": 5.4,
+            "n_semidense_points": 20,
+            "observed_range_m": 0.7371,
+            "frozen_point_range_m": 0.6936,
+            "residual_m": 0.0435,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 28,
+            "t_s": 5.6,
+            "n_semidense_points": 24,
+            "observed_range_m": 0.7666,
+            "frozen_point_range_m": 0.6716,
+            "residual_m": 0.095,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 29,
+            "t_s": 5.8,
+            "n_semidense_points": 63,
+            "observed_range_m": 0.6623,
+            "frozen_point_range_m": 0.6458,
+            "residual_m": 0.0165,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 30,
+            "t_s": 6.0,
+            "n_semidense_points": 67,
+            "observed_range_m": 0.6316,
+            "frozen_point_range_m": 0.6201,
+            "residual_m": 0.0115,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 31,
+            "t_s": 6.2,
+            "n_semidense_points": 83,
+            "observed_range_m": 0.6259,
+            "frozen_point_range_m": 0.6122,
+            "residual_m": 0.0137,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 32,
+            "t_s": 6.4,
+            "n_semidense_points": 69,
+            "observed_range_m": 0.6071,
+            "frozen_point_range_m": 0.615,
+            "residual_m": -0.0079,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 33,
+            "t_s": 6.6,
+            "n_semidense_points": 86,
+            "observed_range_m": 0.6439,
+            "frozen_point_range_m": 0.6237,
+            "residual_m": 0.0202,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 34,
+            "t_s": 6.8,
+            "n_semidense_points": 97,
+            "observed_range_m": 0.649,
+            "frozen_point_range_m": 0.6415,
+            "residual_m": 0.0075,
+            "in_static_proof_window": true
+          },
+          {
+            "source_frame": 35,
+            "t_s": 7.0,
+            "n_semidense_points": 134,
+            "observed_range_m": 0.6634,
+            "frozen_point_range_m": 0.6616,
+            "residual_m": 0.0018,
+            "in_static_proof_window": true
+          }
+        ],
+        "static_proof_rms_residual_m": 0.035,
+        "static_proof_max_residual_m": 0.095,
+        "static_proof_cap_m": 0.05
+      },
+      "out": {
+        "X_world_clip_xyz_m": [
+          0.1931,
+          0.5841,
+          -0.4328
+        ],
+        "frozen_at_source_frame": 35
+      }
+    },
+    {
+      "step": "compute",
+      "inputs": {
+        "X_camera_optical_xyz_m": [
+          -0.403076,
+          -0.026719,
+          0.524006
+        ],
+        "pose_at_the_anchor_frame_4x4": [
+          [
+            0.439989216,
+            -0.642138483,
+            0.627748085,
+            0.02433276
+          ],
+          [
+            -0.895055415,
+            -0.370185248,
+            0.248673856,
+            0.083126229
+          ],
+          [
+            0.072700028,
+            -0.671283138,
+            -0.737627043,
+            -0.034923633
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_centre_at_the_asked_frame_xyz_m": [
+          0.030145463,
+          -0.021071696,
+          -0.037016286
+        ]
+      },
+      "numbers": {
+        "formula": "answer = round(|| Pe[:3,:3] @ Xc + Pe[:3,3]  -  C(W) ||, 3)",
+        "step_1_X_world": [
+          0.1931,
+          0.5841,
+          -0.4328
+        ],
+        "step_2_difference_vector_m": [
+          0.162955,
+          0.605172,
+          -0.395784
+        ],
+        "step_3_norm_m": 0.7412,
+        "rounding": "3 decimals, i.e. millimetres. The tolerance is 0.10 m, so the rounding is 1/100 of it.",
+        "answer_m": 0.741,
+        "for_reference_never_printed_in_the_stem": {
+          "range_at_the_last_shown_frame_m": 0.6616,
+          "change_over_the_horizon_m": 0.0796
+        }
+      },
+      "out": {
+        "answer_m": 0.741
+      }
+    },
+    {
+      "step": "rivals",
+      "inputs": {
+        "same_object": 66,
+        "same_asked_frame": 65,
+        "tolerance_m": 0.1
+      },
+      "numbers": {
+        "nearest_visible_surface_instead_of_the_median": {
+          "value_m": 0.7042,
+          "minus_gold_m": -0.037,
+          "inside_tolerance": true
+        },
+        "far_edge_of_the_visible_surface_instead_of_the_median": {
+          "value_m": 0.8316,
+          "minus_gold_m": 0.0904,
+          "inside_tolerance": true
+        },
+        "depth_z_along_the_optical_axis_instead_of_the_range": {
+          "value_m": 0.6036,
+          "minus_gold_m": -0.1376,
+          "inside_tolerance": false
+        },
+        "the_dense_monocular_depth_instead_of_the_semidense_measurement": {
+          "value_m": 0.5896,
+          "minus_gold_m": -0.1516,
+          "inside_tolerance": false
+        },
+        "answer_the_distance_at_the_last_shown_frame": {
+          "value_m": 0.6616,
+          "minus_gold_m": -0.0796,
+          "inside_tolerance": true
+        },
+        "measure_at_the_asked_frame_instead_of_freezing_the_point": {
+          "value_m": 0.7727,
+          "minus_gold_m": 0.0315,
+          "inside_tolerance": true
+        },
+        "head_turn_is_not_translation": {
+          "camera_displacement_over_the_horizon_m": 0.1044,
+          "camera_path_length_over_the_horizon_m": 0.586,
+          "note": "a wearer who only turns their head moves the landmark across the image without changing its distance. Displacement, not image motion, is what this answer depends on."
+        },
+        "asked_frame_cross_check": {
+          "observed_range_at_the_asked_frame_m": 0.7727,
+          "n_semidense_there": 66,
+          "visible_there": true,
+          "abs_diff_from_the_frozen_gold_m": 0.0315,
+          "note": "THE ONLY EVIDENCE IN THIS CHAIN THAT IS INDEPENDENT OF THE POSE CONVENTION. Every other agreement here is between two things computed from the same 4x4."
+        }
+      },
+      "out": "how far each rival reading lands from the shipped gold"
+    },
+    {
+      "step": "scoring",
+      "inputs": {
+        "tol_rule": "max(0.10 m, 5%)",
+        "tol_rule_secondary": "max(0.05 m, 5%)"
+      },
+      "numbers": {
+        "correct_if_within_m": 0.1,
+        "accepted_interval_m": [
+          0.641,
+          0.841
+        ],
+        "blind_floors_this_item": {
+          "current_distance": {
+            "pred": 0.6616,
+            "hit": true,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "answer the distance at the last shown frame -- 'nothing changes'"
+          },
+          "linear_1p6s": {
+            "pred": 0.2635,
+            "hit": false,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "fit a line to the observed distance over the last 1.6 s of prefix"
+          },
+          "linear_3p0s": {
+            "pred": 0.2069,
+            "hit": false,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "the same over the last 3.0 s"
+          },
+          "quadratic_0p8s": {
+            "pred": 3.545,
+            "hit": false,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "fit a parabola to the observed distance over the last 0.8 s"
+          },
+          "linear_whole_prefix": {
+            "pred": 0.2069,
+            "hit": false,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "a line through EVERY served distance -- the one shortcut that moves with k, which is why k must be printed"
+          },
+          "ego_constant_velocity": {
+            "pred": 0.4073,
+            "hit": false,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "keep walking exactly as you were: extrapolate the CAMERA linearly from the prefix, then measure to the frozen landmark"
+          },
+          "constant_answer": {
+            "pred": 0.5832,
+            "hit": false,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "always answer one number -- the median gold of the OTHER RECORDING ROOTS. Needs no image at all"
+          },
+          "class_name_prior": {
+            "pred": 0.4682,
+            "hit": false,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "answer the median gold of other items whose tracker class name matches, fitted on the OTHER RECORDING ROOTS. Language only"
+          },
+          "apparent_size": {
+            "pred": 0.656,
+            "hit": true,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "log-log fit of distance against 1/sqrt(visible pixels) on the OTHER RECORDING ROOTS, applied to the anchor frame. Perception, no reasoning"
+          },
+          "median_served_range": {
+            "pred": 0.6623,
+            "hit": true,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "answer the MEDIAN observed distance over the served frames. No fit, no clock, no pose"
+          },
+          "mean_last3": {
+            "pred": 0.6521,
+            "hit": true,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "answer the mean of the last three served distances"
+          },
+          "min_served_range": {
+            "pred": 0.6071,
+            "hit": false,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "answer the SMALLEST observed distance in the prefix"
+          },
+          "max_served_range": {
+            "pred": 0.7784,
+            "hit": true,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "answer the LARGEST observed distance in the prefix"
+          },
+          "first_served_range": {
+            "pred": 0.7732,
+            "hit": true,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "answer the FIRST observed distance in the prefix"
+          },
+          "dk_scaled_loroo": {
+            "pred": 0.6668,
+            "hit": true,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "answer d_k times the median gold/d_k ratio of the OTHER RECORDING ROOTS -- 'nothing changes', bias-corrected on the corpus"
+          },
+          "inv_sqrt_area_scaled": {
+            "pred": 0.7553,
+            "hit": true,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "answer median(gold * sqrt(visible px)) over the OTHER RECORDING ROOTS, divided by sqrt(this item's visible px). One number"
+          },
+          "head_noun_prior": {
+            "pred": 0.4988,
+            "hit": false,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "answer the median gold of the OTHER RECORDING ROOTS whose wording has the same head noun. Language only, ONE WORD"
+          },
+          "one_bit_court_word_rule": {
+            "pred": 0.5807,
+            "hit": false,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "ONE BIT of language: does the wording contain any of basketball / hoop / backboard / net / rim? Answer the median gold of the OTHER RECORDING ROOTS on the same side of that bit. The word list was chosen by the auditor AFTER looking at the corpus, which makes it a STRONGER attack, not a weaker one, and it is published exactly as it was written"
+          },
+          "stem_numbers_regression": {
+            "pred": 0.7477,
+            "hit": true,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "least squares on the three numbers PRINTED IN THE STEM (k, W, h), fitted on the OTHER RECORDING ROOTS. Reads no image"
+          },
+          "mean_last5": {
+            "pred": 0.6379,
+            "hit": false,
+            "fit": "no fit; closed form from the served geometry",
+            "what": "answer the mean of the last FIVE served distances. No fit, no clock, no pose -- the top of the mean_lastN band, which current_distance is the bottom of"
+          },
+          "colour_bitvector_prior": {
+            "pred": 0.5735,
+            "hit": false,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "SIX BITS of language: which of white/black/red/blue/silver/grey appear in the wording. Answer the median gold of the OTHER RECORDING ROOTS with the same six bits"
+          },
+          "first_adjective_prior": {
+            "pred": 0.5977,
+            "hit": false,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "ONE WORD of language: word index 1 of the shipped wording. Answer that group's median gold on the OTHER RECORDING ROOTS"
+          },
+          "single_frame_activity_prior": {
+            "pred": 0.6037,
+            "hit": false,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "what a ONE-FRAME scene classifier would give, proxied by the activity token in the take name (cooking / covid / basketball / sushi). Answer that activity's median gold on the OTHER RECORDING ROOTS. The proxy is the adjudicator's own and it is generous to the attacker"
+          },
+          "phrase_word_count_prior": {
+            "pred": 0.7759,
+            "hit": true,
+            "fit": "leave-one-RECORDING-ROOT-out",
+            "what": "ONE INTEGER of language: how many words the shipped wording has. Answer that group's MEAN gold on the OTHER RECORDING ROOTS. This is the same shape as first_adjective_prior with a different key and a different reduction, and it beats the language-only ceiling this family published in round 3"
+          },
+          "page_p25_constant": {
+            "pred": 0.5,
+            "hit": false,
+            "fit": "NOT fitted by the attacker -- copied from this family's own published page, which computes it on the whole shipped corpus",
+            "what": "answer 0.42 m to every question, forever. That number is not fitted by the attacker: it is the p25 of the gold distribution THIS FAMILY PRINTS ON ITS OWN REVIEW PAGE, in the summary table, so anyone who has read the page has it. It reads no frame, no stem and no wording, and on this corpus it is exactly as strong as the best single constant that exists"
+          }
+        },
+        "union_any_shortcut_solves_this_item": true,
+        "note": "these are CLOSED-FORM ATTACKS run by the build, not model scores. The union is a LOWER BOUND on how solvable the corpus is."
+      },
+      "out": "pass/fail per item"
+    }
+  ],
+  "camera": {
+    "model": "pinhole",
+    "camera": null,
+    "width": 1408,
+    "height": 1408,
+    "K": [
+      [
+        709.8227568351408,
+        0.0,
+        703.5
+      ],
+      [
+        0.0,
+        709.8227568351408,
+        703.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "fx": 709.8227568351408,
+    "fy": 709.8227568351408,
+    "cx": 703.5,
+    "cy": 703.5,
+    "hfov_deg": 89.52806318338155,
+    "distortion": null,
+    "note": "depth (u,v) and video pixels share this pinhole model",
+    "T_Device_Camera": {
+      "R_dc": [
+        [
+          0.04182822410311106,
+          0.9945185868146529,
+          0.09582891081800717
+        ],
+        [
+          -0.7867303278036863,
+          0.09190687714880823,
+          -0.6104166751053399
+        ],
+        [
+          -0.6158780650277165,
+          -0.04985886493833892,
+          0.7862622352655483
+        ]
+      ],
+      "t_dc": [
+        -0.004042718198042059,
+        -0.01232000892964968,
+        -0.004435922875754303
+      ]
+    },
+    "pose_clip_from_camera_4x4": {
+      "source_frames": [
+        0,
+        35
+      ],
+      "rows": [
+        [
+          [
+            -0.137537,
+            -0.77855,
+            0.612326,
+            0.0
+          ],
+          [
+            -0.984752,
+            0.173964,
+            -0.0,
+            0.0
+          ],
+          [
+            -0.106523,
+            -0.602989,
+            -0.790605,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.105808,
+            -0.721635,
+            0.68414,
+            0.002149
+          ],
+          [
+            -0.987428,
+            0.157497,
+            0.013415,
+            0.010579
+          ],
+          [
+            -0.117431,
+            -0.67412,
+            -0.729227,
+            0.014242
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.116609,
+            -0.679257,
+            0.724577,
+            0.001824
+          ],
+          [
+            -0.987371,
+            0.158061,
+            -0.010727,
+            0.013614
+          ],
+          [
+            -0.107241,
+            -0.716677,
+            -0.689111,
+            0.019621
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.191851,
+            -0.726438,
+            0.65991,
+            0.0053
+          ],
+          [
+            -0.980516,
+            0.170796,
+            -0.097044,
+            0.000463
+          ],
+          [
+            -0.042214,
+            -0.66567,
+            -0.745052,
+            0.002246
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.219409,
+            -0.754119,
+            0.619002,
+            0.004659
+          ],
+          [
+            -0.975255,
+            0.187193,
+            -0.117632,
+            -0.010662
+          ],
+          [
+            -0.027164,
+            -0.629494,
+            -0.77653,
+            -0.00852
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.190921,
+            -0.772746,
+            0.60532,
+            -0.002791
+          ],
+          [
+            -0.98151,
+            0.158868,
+            -0.106763,
+            -0.003848
+          ],
+          [
+            -0.013665,
+            -0.614511,
+            -0.78879,
+            -0.011731
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.088688,
+            -0.786352,
+            0.61138,
+            -0.011726
+          ],
+          [
+            -0.99592,
+            0.080283,
+            -0.041211,
+            0.021246
+          ],
+          [
+            -0.016677,
+            -0.61254,
+            -0.790263,
+            -0.009453
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.03741,
+            -0.809422,
+            0.586034,
+            -0.011002
+          ],
+          [
+            -0.999261,
+            0.02509,
+            -0.029134,
+            0.037191
+          ],
+          [
+            0.008878,
+            -0.586691,
+            -0.809763,
+            -0.015107
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.010193,
+            -0.814318,
+            0.580329,
+            -0.008144
+          ],
+          [
+            -0.999792,
+            -0.001947,
+            -0.020294,
+            0.044025
+          ],
+          [
+            0.017656,
+            -0.580415,
+            -0.814129,
+            -0.016079
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.002382,
+            -0.815089,
+            0.579331,
+            -0.00458
+          ],
+          [
+            -0.999792,
+            -0.013684,
+            -0.015143,
+            0.047023
+          ],
+          [
+            0.02027,
+            -0.579174,
+            -0.814952,
+            -0.015347
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.004074,
+            -0.816367,
+            0.577519,
+            -0.001807
+          ],
+          [
+            -0.999791,
+            -0.0149,
+            -0.01401,
+            0.04775
+          ],
+          [
+            0.020042,
+            -0.577342,
+            -0.816257,
+            -0.015153
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.005785,
+            -0.80821,
+            0.588865,
+            0.001446
+          ],
+          [
+            -0.999921,
+            -0.001898,
+            -0.012428,
+            0.047548
+          ],
+          [
+            0.011162,
+            -0.588891,
+            -0.808136,
+            -0.01227
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.027215,
+            -0.807906,
+            0.588683,
+            -0.002944
+          ],
+          [
+            -0.999625,
+            0.023762,
+            -0.013602,
+            0.040865
+          ],
+          [
+            -0.002999,
+            -0.588833,
+            -0.808249,
+            -0.010492
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.093459,
+            -0.813399,
+            0.57415,
+            -0.001995
+          ],
+          [
+            -0.995351,
+            0.089824,
+            -0.034767,
+            0.022085
+          ],
+          [
+            -0.023293,
+            -0.574729,
+            -0.818012,
+            -0.012339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.15786,
+            -0.815375,
+            0.556995,
+            -0.001059
+          ],
+          [
+            -0.985719,
+            0.163612,
+            -0.039857,
+            0.001602
+          ],
+          [
+            -0.058632,
+            -0.555333,
+            -0.829559,
+            -0.014924
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.202667,
+            -0.821165,
+            0.533493,
+            -0.000807
+          ],
+          [
+            -0.975287,
+            0.218211,
+            -0.034623,
+            -0.013446
+          ],
+          [
+            -0.087983,
+            -0.527326,
+            -0.845096,
+            -0.020291
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.222979,
+            -0.826787,
+            0.516433,
+            -0.003435
+          ],
+          [
+            -0.967984,
+            0.250435,
+            -0.017009,
+            -0.02324
+          ],
+          [
+            -0.11527,
+            -0.503692,
+            -0.856158,
+            -0.023757
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.230231,
+            -0.82215,
+            0.520638,
+            -0.005763
+          ],
+          [
+            -0.961992,
+            0.273018,
+            0.005725,
+            -0.026785
+          ],
+          [
+            -0.14685,
+            -0.499531,
+            -0.853759,
+            -0.022537
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.216104,
+            -0.826073,
+            0.520484,
+            -0.003467
+          ],
+          [
+            -0.963595,
+            0.266398,
+            0.022724,
+            -0.025824
+          ],
+          [
+            -0.157427,
+            -0.496625,
+            -0.853569,
+            -0.021863
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.193849,
+            -0.817683,
+            0.542049,
+            0.000374
+          ],
+          [
+            -0.966789,
+            0.253034,
+            0.035957,
+            -0.024034
+          ],
+          [
+            -0.166558,
+            -0.517077,
+            -0.839577,
+            -0.016705
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.161861,
+            -0.813482,
+            0.558613,
+            0.007431
+          ],
+          [
+            -0.97183,
+            0.229674,
+            0.05287,
+            -0.02207
+          ],
+          [
+            -0.171308,
+            -0.534319,
+            -0.827742,
+            -0.0131
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.134873,
+            -0.819078,
+            0.557602,
+            0.013274
+          ],
+          [
+            -0.974137,
+            0.21257,
+            0.076627,
+            -0.020537
+          ],
+          [
+            -0.181293,
+            -0.532846,
+            -0.826564,
+            -0.012308
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.107793,
+            -0.821579,
+            0.559811,
+            0.015964
+          ],
+          [
+            -0.978228,
+            0.188097,
+            0.087692,
+            -0.016194
+          ],
+          [
+            -0.177345,
+            -0.53817,
+            -0.823967,
+            -0.010228
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.08042,
+            -0.824231,
+            0.560514,
+            0.016349
+          ],
+          [
+            -0.981672,
+            0.162969,
+            0.098799,
+            -0.010783
+          ],
+          [
+            -0.17278,
+            -0.542295,
+            -0.822231,
+            -0.009092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.058431,
+            -0.804933,
+            0.590482,
+            0.012822
+          ],
+          [
+            -0.988338,
+            0.129961,
+            0.07936,
+            -0.000181
+          ],
+          [
+            -0.140619,
+            -0.578959,
+            -0.80314,
+            -0.003049
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.021268,
+            -0.780756,
+            0.624473,
+            0.004321
+          ],
+          [
+            -0.996264,
+            0.068842,
+            0.05214,
+            0.017578
+          ],
+          [
+            -0.083698,
+            -0.621032,
+            -0.779304,
+            0.001843
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.103663,
+            -0.763334,
+            0.637633,
+            -0.007928
+          ],
+          [
+            -0.99458,
+            -0.084707,
+            0.060288,
+            0.046283
+          ],
+          [
+            0.007992,
+            -0.640426,
+            -0.767978,
+            -0.000739
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.168084,
+            -0.769984,
+            0.615526,
+            -0.017857
+          ],
+          [
+            -0.983912,
+            -0.169393,
+            0.05678,
+            0.077544
+          ],
+          [
+            0.060546,
+            -0.615167,
+            -0.786069,
+            -0.008505
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.237654,
+            -0.766195,
+            0.597048,
+            -0.030351
+          ],
+          [
+            -0.967362,
+            -0.242333,
+            0.07407,
+            0.108804
+          ],
+          [
+            0.087932,
+            -0.595164,
+            -0.798779,
+            -0.014157
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.267029,
+            -0.752097,
+            0.602533,
+            -0.035923
+          ],
+          [
+            -0.954196,
+            -0.293887,
+            0.056041,
+            0.142981
+          ],
+          [
+            0.134928,
+            -0.589899,
+            -0.796124,
+            -0.020416
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.293624,
+            -0.742969,
+            0.601483,
+            -0.04289
+          ],
+          [
+            -0.940308,
+            -0.337743,
+            0.041837,
+            0.176484
+          ],
+          [
+            0.172063,
+            -0.577864,
+            -0.797789,
+            -0.029421
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.275407,
+            -0.758355,
+            0.590804,
+            -0.042241
+          ],
+          [
+            -0.941886,
+            -0.335839,
+            0.007983,
+            0.182357
+          ],
+          [
+            0.192361,
+            -0.558668,
+            -0.806776,
+            -0.035377
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.335834,
+            -0.692931,
+            0.638014,
+            -0.026495
+          ],
+          [
+            -0.917672,
+            -0.393405,
+            0.055771,
+            0.16944
+          ],
+          [
+            0.212353,
+            -0.604218,
+            -0.768002,
+            -0.035165
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.451203,
+            -0.639346,
+            0.622618,
+            -0.008035
+          ],
+          [
+            -0.872631,
+            -0.462192,
+            0.157774,
+            0.14687
+          ],
+          [
+            0.186897,
+            -0.614504,
+            -0.766456,
+            -0.036106
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.497522,
+            -0.60874,
+            0.617987,
+            0.005211
+          ],
+          [
+            -0.856658,
+            -0.45683,
+            0.239673,
+            0.116273
+          ],
+          [
+            0.136416,
+            -0.648646,
+            -0.748765,
+            -0.03611
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.439989,
+            -0.642138,
+            0.627748,
+            0.024333
+          ],
+          [
+            -0.895055,
+            -0.370185,
+            0.248674,
+            0.083126
+          ],
+          [
+            0.0727,
+            -0.671283,
+            -0.737627,
+            -0.034924
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "convention": "clip-local gravity-aligned world; origin=frame-0 camera center; x forward, y left, z up; matrices are 4x4 clip<-camera (metric, meters)",
+      "world_frame": "clip_local_gravity_aligned_cam0_origin",
+      "note": "clip <- camera, one 4x4 per SERVED frame; row k is source frame lo+k"
+    },
+    "ego_motion": {
+      "speed_mps": [
+        0.054867057593787544,
+        0.12781747862088344,
+        0.10460391964453342,
+        0.10923728802016279,
+        0.041476550845025675,
+        0.11149053417667348,
+        0.11322257408308645,
+        0.05517634958929414,
+        0.029387283304177687,
+        0.01563844097088965,
+        0.016727344140657838,
+        0.017348916392674208,
+        0.0687914516927794,
+        0.10264924558904465,
+        0.10139999129684381,
+        0.055794329720859646,
+        0.042640440300259576,
+        0.01394216876959966,
+        0.028111509048786402,
+        0.04339543213288699,
+        0.036507754724167854,
+        0.03097697009069802,
+        0.029067040595836372,
+        0.04650670476393699,
+        0.06894869569469751,
+        0.13599231159885472,
+        0.1369173853789211,
+        0.1365875622339018,
+        0.16518602100056778,
+        0.19268564583279169,
+        0.14516076325922236,
+        0.07002455273687938,
+        0.14000113840251444,
+        0.22144466510846453,
+        0.26522732231804474,
+        0.15426552400325874
+      ],
+      "angular_speed_radps": [
+        0.05282258873815254,
+        0.5713366569064162,
+        0.48379111962498855,
+        0.31636118698411786,
+        0.08564275949547633,
+        0.2951095406421148,
+        0.28324361564208295,
+        0.13820363638124722,
+        0.07197475697076024,
+        0.03434927195735012,
+        0.018470943181115577,
+        0.023321573896287532,
+        0.17813806651302805,
+        0.26356808813853017,
+        0.29101421721455467,
+        0.1557638918010204,
+        0.1011423555193372,
+        0.0899584191668573,
+        0.037580492998362865,
+        0.17669198026792274,
+        0.11951338267323873,
+        0.059423657729897446,
+        0.12228922465614049,
+        0.13992103379763887,
+        0.249170236204086,
+        0.39357797324672533,
+        0.5052630975966877,
+        0.42068034231587287,
+        0.28596201385848435,
+        0.17875981431518662,
+        0.2600620450373333,
+        0.33881831271199025,
+        0.6770787412302944,
+        0.4399256788742844,
+        0.8532482021000689,
+        0.32685421486038696
+      ],
+      "why_both": "a head-mounted camera turns without the wearer moving; separating angular from linear speed is what stops a head turn being read as translation -- a failure this project has already measured"
+    },
+    "projection_recipe": "a point in the clip frame goes to camera coords with inv(pose_clip_from_camera) and then u = fx*x/z + cx, v = fy*y/z + cy (pinhole, no distortion: the video is already undistorted)"
+  },
+  "perception": {
+    "frames": {
+      "0": [
+        {
+          "instance_id": "grater_66",
+          "name": null,
+          "source_frame": 0,
+          "note": "mask geometry is in masks.npz (RLE: counts/index/shape); the family generator reads it through common/instances.py"
+        }
+      ],
+      "35": [
+        {
+          "instance_id": "grater_66",
+          "name": null,
+          "source_frame": 35,
+          "note": "mask geometry is in masks.npz (RLE: counts/index/shape); the family generator reads it through common/instances.py"
+        }
+      ],
+      "36": [
+        {
+          "instance_id": "grater_66",
+          "name": null,
+          "source_frame": 36,
+          "note": "mask geometry is in masks.npz (RLE: counts/index/shape); the family generator reads it through common/instances.py"
+        }
+      ],
+      "65": [
+        {
+          "instance_id": "grater_66",
+          "name": null,
+          "source_frame": 65,
+          "note": "mask geometry is in masks.npz (RLE: counts/index/shape); the family generator reads it through common/instances.py"
+        }
+      ],
+      "99": [
+        {
+          "instance_id": "grater_66",
+          "name": null,
+          "source_frame": 99,
+          "note": "mask geometry is in masks.npz (RLE: counts/index/shape); the family generator reads it through common/instances.py"
+        }
+      ]
+    },
+    "instances_file": "source/instance/ego4D/indiana_cooking_23_3/instances.json",
+    "masks_file": "source/instance/ego4D/indiana_cooking_23_3/masks.npz",
+    "mask_encoding": "RLE, arrays counts/index/shape",
+    "frame_grid": "identical to source/meta -- frame i here IS frame i everywhere else",
+    "name2id": {
+      "floor": 1,
+      "wall": 2,
+      "ceiling": 3,
+      "table": 4,
+      "countertop": 5,
+      "cabinet": 6,
+      "door": 7,
+      "window": 8,
+      "shelf": 9,
+      "sofa": 10,
+      "bed": 11,
+      "stairs": 12,
+      "carpet": 13,
+      "curtain": 14,
+      "ground": 15,
+      "grass": 16,
+      "sky": 17,
+      "road": 18,
+      "sidewalk": 19,
+      "tree": 20,
+      "building": 21,
+      "water": 22,
+      "bowl": 23,
+      "cutting board": 24,
+      "grater": 25,
+      "induction cooktop": 26,
+      "jar": 27,
+      "knife": 28,
+      "paper": 29,
+      "recipe paper": 30,
+      "salad": 31,
+      "spoon": 32,
+      "timer": 33,
+      "hand": 34,
+      "arm": 35,
+      "plate": 36,
+      "cup": 37,
+      "mug": 38,
+      "bottle": 39,
+      "pan": 40,
+      "pot": 41,
+      "kettle": 42,
+      "fork": 43,
+      "food": 44,
+      "vegetable": 45,
+      "fruit": 46,
+      "bread": 47,
+      "egg": 48,
+      "container": 49,
+      "box": 50,
+      "bag": 51,
+      "cloth": 52,
+      "towel": 53,
+      "sponge": 54,
+      "tool": 55,
+      "wrench": 56,
+      "screwdriver": 57,
+      "pump": 58,
+      "wheel": 59,
+      "tire": 60,
+      "bicycle": 61,
+      "chain": 62,
+      "pedal": 63,
+      "phone": 64,
+      "book": 65,
+      "glove": 66,
+      "test kit": 67,
+      "swab": 68,
+      "syringe": 69,
+      "bandage": 70,
+      "violin": 71,
+      "guitar": 72,
+      "bow": 73,
+      "instrument case": 74,
+      "counter": 75,
+      "sink": 76,
+      "stove": 77,
+      "chair": 78
+    },
+    "field_notes": {
+      "why_not_boxes": "EgoExo4D has no 3-D box track here: the object record IS the segmentation mask, so 'how big' and 'is it visible' are pixel counts, not projected hulls",
+      "depth": "metric position comes from the semi-dense depth in source/dense_depth/ego4D/<take>/f<native>.npz, sampled inside the mask"
+    }
+  },
+  "validation": {
+    "recomputed": 0.741,
+    "expected": 0.741,
+    "passed": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "l2ed_uniandes_bouldering_034_30_002_036",
+  "question": "Between 0.4s and 7.2s, how far did the camera wearer end up from where they started? Answer with a single number in meters.",
+  "options": null,
+  "family": "L2_ego_distance",
+  "domain": "ego4d"
+}

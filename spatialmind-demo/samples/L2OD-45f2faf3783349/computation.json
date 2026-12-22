@@ -1,0 +1,4348 @@
+{
+  "id": "L2OD-45f2faf3783349",
+  "kind": "reference_annotation_computation",
+  "recipe": {
+    "expression": "0.0 if (STATIC_FLAG == 1 and round(sum(dist(P[k], P[k + 1]) for k in range(len(P) - 1)), 3) <= STATIC_MAX_M) else round(sum(dist(P[k], P[k + 1]) for k in range(len(P) - 1)), 3)",
+    "data": {
+      "P": [
+        [
+          17.685913518095706,
+          2.6036627435115154
+        ],
+        [
+          19.61563100572602,
+          2.7196697911754915
+        ],
+        [
+          21.649626002089317,
+          2.9181445367060603
+        ],
+        [
+          23.813117002952577,
+          3.14396335030388
+        ],
+        [
+          26.070806663520763,
+          3.4134183216588667
+        ],
+        [
+          28.45718146653546,
+          3.827995326095439
+        ],
+        [
+          30.853239668505555,
+          4.247587102094629
+        ]
+      ],
+      "STATIC_FLAG": 0,
+      "STATIC_MAX_M": 1.0
+    },
+    "expect": 13.28,
+    "ndigits": 3,
+    "namespace": "math.* plus dist/sum/abs/min/max/len/range/sorted/round/atan2/degrees/radians",
+    "note": "P is the ground-plane (x, y) table from step 3, at full stored precision and in sample-frame order. STATIC_FLAG is track[i][tid].static ANDed over the window. Nothing else is needed: no pose, no calibration, no video.",
+    "verified": true,
+    "recomputed_value": 13.28
+  },
+  "answer": {
+    "value": 13.28,
+    "unit": "m",
+    "letter": null,
+    "options": null,
+    "type": "numeric",
+    "grading": {
+      "rule": "abs(pred - value) <= tol_abs",
+      "tol_abs": 1.328,
+      "tol_rel": 0.1,
+      "tol_abs_secondary": 1.0,
+      "tol_rel_secondary": 0.05,
+      "tol_abs_floor_m": 1.0
+    }
+  },
+  "steps": [
+    {
+      "step": "locate",
+      "inputs": {
+        "store_root": "data/exam/QA/general/refer_v4_check/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels",
+        "phrase_file": "data/exam/QA/general/refer_v4_check/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels/describe.json",
+        "phrase_file_key": "-LzWji5byBLxqIzMY9AtLA",
+        "phrase_fields_read": [
+          "colour",
+          "kind",
+          "feature",
+          "phrase",
+          "clean",
+          "unclean_reasons",
+          "describe_frame"
+        ],
+        "verdict_file": "data/exam/QA/general/refer_v4_check/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels/verify.json",
+        "verdict_file_keys": [
+          "-LzWji5byBLxqIzMY9AtLA|5",
+          "-LzWji5byBLxqIzMY9AtLA|17"
+        ],
+        "verdict_key_format": "'<track_id>|<frame>'",
+        "geometry_file": "data/exam/QA/general/refer_v4_check/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels/facts.json",
+        "geometry_path": "objects[track_id=-LzWji5byBLxqIzMY9AtLA].frames['5'|'17']",
+        "model": "qwen3vl-32b (Qwen3-VL-32B on vLLM, our own held cards; common/vlmclient.py, no external API)",
+        "model_stamp_caveat": "the store rows carry NO model field -- the name above is the endpoint pool's advertised model, not a per-row provenance stamp. Reported as a gap in the shared store schema, not repaired here.",
+        "describe_prompt": "Describe only appearance: colour, what kind of thing it is, and at most one distinctive\nfeature (a roof rack, a logo, a decal, a ladder).\n\nDo not mention where it is in the image. Do not say left, right, ahead, behind, front,\nback, middle, nearest or farthest. A viewer will be shown a different frame, so any\nstatement about position is very likely to be false there.\n\nDo not mention motion or its absence. Do not say parked, stopped, standing, stationary,\nwaiting, moving, driving, turning, approaching, crossing, walking or riding. From one\nframe you cannot tell: a car at the kerb may be pulling out, and a person on the\npavement may be mid-stride.\n\nDo not identify a person by a single colour. Name a garment instead: \"a person in a\nblack coat\", never \"a black person\".\n\nThe object is inside the red box in the first image; the second image is a close crop.\nAnswer as JSON only: {\"colour\": \"...\", \"kind\": \"...\", \"feature\": \"...\" or null}\n\"kind\" is a concrete noun (\"sedan\", \"SUV\", \"pickup truck\", \"person\", \"cyclist\").\n\"feature\" is one distinctive visible detail, or null if nothing stands out.\nFor a person, \"feature\" is REQUIRED and must be what they wear or carry, starting with\n\"wearing\", \"carrying\" or \"in\" (e.g. \"wearing a red jacket\"). Never describe a person by\nskin or body colour.\n",
+        "verify_prompt_template": "This is one frame from a camera mounted on the front of a car.\n\nDescription: \"%s\"\n\nDecide how many objects in this frame match that description, then answer.\n\nReturn ONLY this JSON:\n{\"n_matching\": <0, 1, or 2 for \"two or more\">, \"bbox_2d\": [x0, y0, x1, y1]}\n- n_matching = 1  -> give the box of that object.\n- n_matching = 2  -> the description is ambiguous; give the box of the best match anyway.\n- n_matching = 0  -> nothing matches; use an empty list for bbox_2d.\nBounding boxes are normalised to 0-1000, origin at the top-left corner.",
+        "prompt_pair_sha256": "97b6df77d8556ad7ed4ca1688903726d149e3105ac2004aced5051e0a51f20f9",
+        "refer_schema": "refer-v4.2",
+        "describe_images": [
+          "image 1 = the FULL frame 0 with a red 4-px rectangle drawn on the target's box2d [422, 638, 599, 972] (context)",
+          "image 2 = the same frame cropped to that box grown by 30 px on every side, clipped to the 1920x1280 frame (close-up)"
+        ],
+        "verify_image": "ONE clean frame, no marking of any kind; boxes are requested normalised to 0-1000 and multiplied back by (W, H) = (1920, 1280)"
+      },
+      "numbers": {
+        "raw_model_return": {
+          "colour": "dark",
+          "kind": "cyclist",
+          "feature": "wearing a backpack and a helmet"
+        },
+        "sanitisers_applied": {
+          "sane_colour": "dark",
+          "sane_kind": "cyclist",
+          "head_noun_must_belong_to_class": [
+            "bicycle",
+            "bike",
+            "cyclist",
+            "man",
+            "motorcycle",
+            "person",
+            "rider",
+            "scooter",
+            "woman"
+          ],
+          "compose_join_rule": "prepositional/participial features attach bare, 'has X' -> 'with X', a finite clause is dropped (common/refer.py:_join)",
+          "clean_reasons_removed": [],
+          "family_bans_violated": [],
+          "semantic_motion_cues_found": [],
+          "ungrammatical_with_clause": false
+        },
+        "phrase_as_composed": "A cyclist wearing a backpack and a helmet",
+        "phrase_as_it_appears_in_the_stem": "the cyclist wearing a backpack and a helmet",
+        "article_rewrite_rule": "drop the indefinite article, prepend 'the', lowercase the first letter (gen.as_target)",
+        "described_at_frame": 0,
+        "reverse_localisation": {
+          "5": {
+            "frame": 5,
+            "verdict_as_stored": "pass",
+            "iou_as_stored": 0.599,
+            "n_matching_the_judge_reported": 1,
+            "centre_of_pred_inside_gold_box": true,
+            "pred_box_xyxy_px": [
+              570.24,
+              624.64,
+              654.72,
+              820.48
+            ],
+            "gold_box2d_xyxy_px": [
+              556,
+              615,
+              673,
+              851
+            ],
+            "frame_size_px": [
+              1920,
+              1280
+            ],
+            "iou_recomputed_here": 0.5992,
+            "pred_box_frac_of_frame": 0.0067,
+            "target_area_px": 27612,
+            "target_area_frac": 0.01124,
+            "target_occluded_frac": 0.0,
+            "target_truncated": false,
+            "target_dist_m": 16.386,
+            "nearest_competitor_gap_frac_of_W": 0.1984,
+            "containment_in_a_competitor": 0.0,
+            "contained_by": null,
+            "n_same_class_competitors": 10,
+            "competitors": [
+              {
+                "id": "9YccRcFR6ZOGFTDrbgVjHg",
+                "box2d": [
+                  1027,
+                  589,
+                  1181,
+                  850
+                ],
+                "area_px": 40194,
+                "dist_m": 14.684,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "ANywED_RZVzmplijMWskNA",
+                "box2d": [
+                  1681,
+                  557,
+                  1768,
+                  681
+                ],
+                "area_px": 10788,
+                "dist_m": 31.584,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "BLXVDRcB5ocL0-TRaKg_qQ",
+                "box2d": [
+                  1145,
+                  648,
+                  1332,
+                  1005
+                ],
+                "area_px": 66759,
+                "dist_m": 10.765,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "Lvs8JpCfU5_nJLZRhRCK9Q",
+                "box2d": [
+                  1433,
+                  631,
+                  1686,
+                  1057
+                ],
+                "area_px": 107778,
+                "dist_m": 10.156,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "P1RDecbJYd9DGUXxecXDfA",
+                "box2d": [
+                  958,
+                  580,
+                  995,
+                  649
+                ],
+                "area_px": 2553,
+                "dist_m": 49.673,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "YhtDXsPzfdRppLk_Nj7hsw",
+                "box2d": [
+                  1586,
+                  668,
+                  1789,
+                  998
+                ],
+                "area_px": 66990,
+                "dist_m": 11.193,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "dxh3X1iBjZHMzmmfbUdnjw",
+                "box2d": [
+                  1846,
+                  640,
+                  1920,
+                  1243
+                ],
+                "area_px": 44622,
+                "dist_m": 7.339,
+                "truncated": true,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "jUVmbAZoblbaYrogcWe9kg",
+                "box2d": [
+                  1390,
+                  565,
+                  1472,
+                  697
+                ],
+                "area_px": 10824,
+                "dist_m": 29.187,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              }
+            ],
+            "competitors_shown": 8,
+            "best_competitor_iou_vs_pred": 0.0,
+            "target_beats_every_competitor": true
+          },
+          "17": {
+            "frame": 17,
+            "verdict_as_stored": "pass",
+            "iou_as_stored": 0.781,
+            "n_matching_the_judge_reported": 1,
+            "centre_of_pred_inside_gold_box": true,
+            "pred_box_xyxy_px": [
+              624.0,
+              608.0,
+              675.8399999999999,
+              725.76
+            ],
+            "gold_box2d_xyxy_px": [
+              621,
+              605,
+              683,
+              731
+            ],
+            "frame_size_px": [
+              1920,
+              1280
+            ],
+            "iou_recomputed_here": 0.7814,
+            "pred_box_frac_of_frame": 0.0025,
+            "target_area_px": 7812,
+            "target_area_frac": 0.00318,
+            "target_occluded_frac": 0.0,
+            "target_truncated": false,
+            "target_dist_m": 29.636,
+            "nearest_competitor_gap_frac_of_W": 0.1845,
+            "containment_in_a_competitor": 0.0,
+            "contained_by": null,
+            "n_same_class_competitors": 8,
+            "competitors": [
+              {
+                "id": "-3eOMO08z-08xJJk7HgXeg",
+                "box2d": [
+                  1807,
+                  629,
+                  1920,
+                  1136
+                ],
+                "area_px": 57291,
+                "dist_m": 8.825,
+                "truncated": true,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "9YccRcFR6ZOGFTDrbgVjHg",
+                "box2d": [
+                  949,
+                  590,
+                  1062,
+                  789
+                ],
+                "area_px": 22487,
+                "dist_m": 19.092,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "ANywED_RZVzmplijMWskNA",
+                "box2d": [
+                  1453,
+                  566,
+                  1537,
+                  692
+                ],
+                "area_px": 10584,
+                "dist_m": 30.063,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "Au1GkPV-LGjIV2vo7nlZ4Q",
+                "box2d": [
+                  1511,
+                  611,
+                  1754,
+                  1040
+                ],
+                "area_px": 104247,
+                "dist_m": 10.518,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "BLXVDRcB5ocL0-TRaKg_qQ",
+                "box2d": [
+                  1124,
+                  602,
+                  1262,
+                  858
+                ],
+                "area_px": 35328,
+                "dist_m": 14.59,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "Lvs8JpCfU5_nJLZRhRCK9Q",
+                "box2d": [
+                  1290,
+                  577,
+                  1460,
+                  886
+                ],
+                "area_px": 52530,
+                "dist_m": 13.362,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "dxh3X1iBjZHMzmmfbUdnjw",
+                "box2d": [
+                  1408,
+                  660,
+                  1647,
+                  1055
+                ],
+                "area_px": 94405,
+                "dist_m": 10.239,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              },
+              {
+                "id": "kMvLW0NIgY8ohhIyaV0MiA",
+                "box2d": [
+                  1032,
+                  609,
+                  1196,
+                  896
+                ],
+                "area_px": 47068,
+                "dist_m": 13.292,
+                "truncated": false,
+                "iou_pred_vs_this_competitor": 0.0
+              }
+            ],
+            "competitors_shown": 8,
+            "best_competitor_iou_vs_pred": 0.0,
+            "target_beats_every_competitor": true
+          }
+        },
+        "grader_ladder": {
+          "pass": "IoU >= 0.50 AND the target beats every same-class competitor AND the judge did not itself report 2+ matches",
+          "located_imprecise": "IoU >= 0.30, or >= 0.15 with the predicted centre inside the gold box -- NOT accepted by this family",
+          "wrong_object": "some competitor fits the predicted box better (>= 0.30)",
+          "ambiguous": "the judge reported n_matching >= 2",
+          "pred_too_large": "pred covers > 0.12 of the frame AND > 6x the gold",
+          "accepted_by_this_family": [
+            "pass"
+          ],
+          "min_iou_floor": 0.5
+        },
+        "uniqueness_over_the_whole_served_clip": {
+          "modifier_to_noun_bindings": [],
+          "scope": "every frame of [0, 98] at step=1",
+          "clashes_found": [],
+          "frames_checked": 13,
+          "other_described_wordings_in_this_clip": [
+            "A black sedan wearing a small red and white decal on the rear bumper",
+            "A black suv wearing a roof rack",
+            "A black suv wearing a roof rack",
+            "A black suv with a roof rack",
+            "A dark blue sedan with red taillights",
+            "A person wearing a black backpack",
+            "A person wearing a black backpack",
+            "A person wearing a black backpack and black leggings",
+            "A person wearing a black backpack with a green logo",
+            "A person wearing a black coat and beige pants",
+            "A person wearing a black coat and light-colored pants",
+            "A person wearing a black jacket",
+            "A person wearing a black jacket and blue jeans",
+            "A person wearing a black jacket and carrying a black backpack",
+            "A person wearing a black jacket and carrying a black backpack",
+            "A person wearing a blue jacket and carrying a yellow broom",
+            "A person wearing a dark backpack",
+            "A person wearing a dark backpack",
+            "A person wearing a dark backpack and black leggings",
+            "A person wearing a dark backpack with a purple circular design",
+            "A person wearing a dark green hoodie and carrying a black backpack",
+            "A person wearing a dark jacket and dark pants",
+            "A person wearing a dark jacket and light-colored pants",
+            "A person wearing a grey backpack",
+            "A person wearing a grey backpack and a black coat",
+            "A person wearing a grey jacket and carrying a black shoulder bag",
+            "A person wearing a grey jacket and carrying a black shoulder bag",
+            "A person wearing a grey long-sleeve top and blue jeans",
+            "A person wearing a red jacket",
+            "A person wearing a white jacket and carrying a beige tote bag",
+            "A person wearing a white long-sleeve top and blue jeans, carrying a beige tote bag",
+            "A person wearing a yellow jacket and carrying a yellow backpack with white straps",
+            "A person wearing a yellow jacket and carrying a yellow backpack with white straps",
+            "A person wearing backpacks and casual clothing",
+            "A person wearing red shoes and carrying a black handbag",
+            "A red sedan wearing a chrome emblem on the trunk",
+            "A white box truck with a brown advertisement with the word 'associated' and an orange stripe",
+            "A white box truck with blue 'shred-it' logo on the rear doors",
+            "A white sedan with red taillights",
+            "A white suv tinted rear windows",
+            "A white suv with range rover logo on the tailgate",
+            "A white truck with ryder logo with red and black text",
+            "A yellow sedan with black rear bumper and trim"
+          ],
+          "residual_it_cannot_see": 0,
+          "residual_note": "the twin gate compares DESCRIBED objects only; n_undescribed_visible is the same-class competitor pool it structurally cannot compare against and is NOT zero. It is also scoped to the annotation -- see annotation_horizon_m_*."
+        },
+        "refutations_anywhere_in_the_served_clip": {
+          "30": "no_locate",
+          "36": "no_locate"
+        },
+        "refutation_gate": "no wrong_object/ambiguous/pred_too_large at ANY graded frame of [0, 98]",
+        "annotation_horizon_caveat": "every uniqueness claim above is scoped to objects the 3-D annotation recorded, i.e. roughly within 75 m. A same-class vehicle beyond that is visible to the reader and invisible to every gate here."
+      },
+      "out": {
+        "track_id": "-LzWji5byBLxqIzMY9AtLA",
+        "cls": "cyclist",
+        "the_object_the_rest_of_this_chain_is_about": "A cyclist wearing a backpack and a helmet"
+      }
+    },
+    {
+      "step": "window",
+      "inputs": {
+        "clock_file": "source/meta/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.json -> per_frame_timestamp_s (sensor) and fps=5 (video)",
+        "video_file": "source/video/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.mp4",
+        "window_source": "both instants are drawn from Referent.verified_frames, i.e. frames where the wording was actually graded, never from the raw grid",
+        "duration_bucket_s": [
+          2.0,
+          5.0
+        ]
+      },
+      "numbers": {
+        "asked_frames": [
+          5,
+          17
+        ],
+        "served_frames": [
+          0,
+          98
+        ],
+        "held_out_frames": [],
+        "n_frames_in_window": 13,
+        "printed_in_the_stem_s": [
+          1.0,
+          3.4
+        ],
+        "CLOCK_THE_STEM_PRINTS": "SENSOR (paths.timestamps: meta.per_frame_timestamp_s minus t[0])",
+        "video_clock_s": [
+          1.0,
+          3.4
+        ],
+        "video_clock_rule": "frame i is shown at i/fps = i/5 s in the served mp4",
+        "clock_skew_s": 0.0,
+        "clock_caveat": "the served mp4 runs at a CONSTANT 5 fps and the sensor stamps do not, so a reader who seeks the mp4 at the printed second lands on frame round(t*fps). Step 5 computes what that costs on this item instead of assuming it costs nothing.",
+        "duration_sensor_s": 2.4,
+        "duration_video_s": 2.4,
+        "sample_frames_the_gold_reads": [
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17
+        ],
+        "stride_frames": 2,
+        "stride_rule": "stride = clamp(round(n_frames/6), 2, 15); the endpoint i1 is always unioned in"
+      },
+      "out": "frames 5..17 of segment-30779396576054160_1880_000_1900_000_with_camera_labels, sampled at [5, 7, 9, 11, 13, 15, 17]"
+    },
+    {
+      "step": "read",
+      "inputs": {
+        "track_file": "source/track/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.json",
+        "track_file_layout": "a JSON array of 99 frames; element i is the list of objects visible at frame i",
+        "row_selector": "track[i] -> the element with id == '-LzWji5byBLxqIzMY9AtLA'",
+        "rows_used": [
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17
+        ],
+        "field_read": "center_world[0], center_world[1] (metres). The stored field has THREE floats; z is deliberately dropped, because this family asks for the distance travelled ALONG THE GROUND -- the gold and the recompute table are both 2-D. Measured on this build: 6 of 12 items have a 3-D route that differs from the shipped answer (e.g. 7.871 vs 7.869 m), so the distinction is not cosmetic and the prose must not say `three floats`.",
+        "fields_present_but_NOT_used": [
+          "center_cam_optical (optical frame; used below only as the cross-check)",
+          "heading",
+          "size_wlh",
+          "box2d",
+          "corners2d",
+          "speed_mps"
+        ],
+        "frame_of_reference": {
+          "name": "clip-local world",
+          "meta_field_object_center_frame": "camera_optical_z_forward (+ center_world in clip frame)",
+          "meta_field_world_frame": "clip_local_ego_frame0_origin",
+          "meta_field_pose_convention": "frame0-normalized vehicle_to_clipworld_4x4 (pose[0]=I)",
+          "origin": "the ego vehicle body frame at frame 0 of this clip",
+          "axes": "x forward, y left, z up (Waymo vehicle convention at frame 0)",
+          "units": "metres",
+          "to_absolute_waymo_world": "meta.T0_vehicle_to_waymoworld_4x4; NOT applied, because a route length is invariant under a rigid map"
+        },
+        "calib_file": "source/calib/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.json -> extrinsic_cam_to_vehicle_4x4, intrinsic_9",
+        "pose_file": "source/pose/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.npy  (shape (99, 4, 4), vehicle_to_clipworld)"
+      },
+      "numbers": {
+        "transform_chain": "p_world = pose[i] . E . R_OPT2CAM . p_optical",
+        "R_OPT2CAM_optical_to_waymo_camera": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "R_OPT2CAM_meaning": "x_cam = z_opt, y_cam = -x_opt, z_cam = -y_opt: optical is (right, down, forward) and the Waymo camera frame is (forward, left, up)",
+        "E_extrinsic_cam_to_vehicle_4x4": [
+          [
+            0.9998362731902033,
+            -0.0061264906579119325,
+            0.01702624225551874,
+            1.538666713905355
+          ],
+          [
+            0.006212629204228849,
+            0.9999681466335748,
+            -0.005010883812664572,
+            -0.02493885762968132
+          ],
+          [
+            -0.01699500077951916,
+            0.005115841126518574,
+            0.999842486653809,
+            2.1153399048271977
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "intrinsic_9_fu_fv_cu_cv_k1_k2_p1_p2_k3": [
+          2056.2823692090583,
+          2056.2823692090583,
+          939.5779800048163,
+          641.1030804525235,
+          0.030161695455207253,
+          -0.27366348163840665,
+          0.001099757907898257,
+          -0.0019278126890982551,
+          0.0
+        ],
+        "intrinsic_note": "recorded for completeness; the gold never projects, so no intrinsic enters the answer",
+        "per_sample_frame": [
+          {
+            "frame": 5,
+            "t_sensor_s": 1.0,
+            "t_video_s": 1.0,
+            "center_world_xyz_as_stored": [
+              17.685913518095706,
+              2.6036627435115154,
+              1.1878930442002662
+            ],
+            "center_cam_optical_xyz": [
+              -2.524765274620412,
+              0.6667387048947306,
+              16.176998305640552
+            ],
+            "a_after_R_OPT2CAM_xyz": [
+              16.176998,
+              2.524765,
+              -0.666739
+            ],
+            "b_after_extrinsic_xyz": [
+              17.686196,
+              2.603589,
+              1.186694
+            ],
+            "c_after_pose_xyz": [
+              17.685914,
+              2.603663,
+              1.187893
+            ],
+            "pose_vehicle_to_clipworld_4x4": [
+              [
+                0.9999999403953552,
+                -2.809470515785506e-06,
+                -9.583243081578985e-05,
+                -0.00016079485067166388
+              ],
+              [
+                2.840880824805936e-06,
+                0.9999999403953552,
+                0.00019174751651007682,
+                -0.00020352839783299714
+              ],
+              [
+                9.583099745213985e-05,
+                -0.00019174815679434687,
+                0.9999999403953552,
+                3.0430232982325833e-06
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "rebuild_residual_m": 3.552713678800501e-15,
+            "heading_rad_UNUSED": 0.11844,
+            "size_wlh_m_UNUSED": [
+              0.81,
+              1.935,
+              1.73
+            ],
+            "dist_m": 16.386
+          },
+          {
+            "frame": 7,
+            "t_sensor_s": 1.4,
+            "t_video_s": 1.4,
+            "center_world_xyz_as_stored": [
+              19.61563100572602,
+              2.7196697911754915,
+              1.2198786231145498
+            ],
+            "center_cam_optical_xyz": [
+              -2.6291858767608525,
+              0.6012903374224996,
+              18.106269441953152
+            ],
+            "a_after_R_OPT2CAM_xyz": [
+              18.106269,
+              2.629186,
+              -0.60129
+            ],
+            "b_after_extrinsic_xyz": [
+              19.615626,
+              2.719664,
+              1.219879
+            ],
+            "c_after_pose_xyz": [
+              19.615631,
+              2.71967,
+              1.219879
+            ],
+            "pose_vehicle_to_clipworld_4x4": [
+              [
+                1.0,
+                1.3335686721571705e-17,
+                -3.469446951953614e-18,
+                4.729263309855014e-06
+              ],
+              [
+                -5.811323644522304e-17,
+                1.0,
+                3.469446951953614e-18,
+                5.986132237012498e-06
+              ],
+              [
+                -3.469446951953614e-18,
+                3.469446951953614e-18,
+                1.0,
+                -8.950064511736855e-08
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "rebuild_residual_m": 3.552713678800501e-15,
+            "heading_rad_UNUSED": 0.11844,
+            "size_wlh_m_UNUSED": [
+              0.81,
+              1.935,
+              1.73
+            ],
+            "dist_m": 18.306
+          },
+          {
+            "frame": 9,
+            "t_sensor_s": 1.8,
+            "t_video_s": 1.8,
+            "center_world_xyz_as_stored": [
+              21.649626002089317,
+              2.9181445367060603,
+              1.2668122812375862
+            ],
+            "center_cam_optical_xyz": [
+              -2.8150533857685547,
+              0.5269419560991131,
+              20.14073127319775
+            ],
+            "a_after_R_OPT2CAM_xyz": [
+              20.140731,
+              2.815053,
+              -0.526942
+            ],
+            "b_after_extrinsic_xyz": [
+              21.649882,
+              2.917792,
+              1.260591
+            ],
+            "c_after_pose_xyz": [
+              21.649626,
+              2.918145,
+              1.266812
+            ],
+            "pose_vehicle_to_clipworld_4x4": [
+              [
+                0.9999999403953552,
+                -8.52823541208636e-06,
+                -0.00028749453485943377,
+                0.00013241928536444902
+              ],
+              [
+                8.53249821375357e-06,
+                1.0,
+                -1.5308508904965379e-09,
+                0.0001676116226008162
+              ],
+              [
+                0.00028749427292495966,
+                -4.0844672088979905e-10,
+                1.0,
+                -2.506018972781021e-06
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "rebuild_residual_m": 3.552713678800501e-15,
+            "heading_rad_UNUSED": 0.11843,
+            "size_wlh_m_UNUSED": [
+              0.81,
+              1.935,
+              1.73
+            ],
+            "dist_m": 20.343
+          },
+          {
+            "frame": 11,
+            "t_sensor_s": 2.2,
+            "t_video_s": 2.2,
+            "center_world_xyz_as_stored": [
+              23.813117002952577,
+              3.14396335030388,
+              1.2710525139234528
+            ],
+            "center_cam_optical_xyz": [
+              -3.0277553016418826,
+              0.4850396846907039,
+              22.305184983852772
+            ],
+            "a_after_R_OPT2CAM_xyz": [
+              22.305185,
+              3.027755,
+              -0.48504
+            ],
+            "b_after_extrinsic_xyz": [
+              23.813392,
+              3.143724,
+              1.266789
+            ],
+            "c_after_pose_xyz": [
+              23.813117,
+              3.143963,
+              1.271053
+            ],
+            "pose_vehicle_to_clipworld_4x4": [
+              [
+                1.0,
+                -5.673758550983621e-06,
+                -0.00019166228594258428,
+                -1.4187777196639217e-05
+              ],
+              [
+                5.691616934200283e-06,
+                1.0,
+                9.587309614289552e-05,
+                -1.7958385797101073e-05
+              ],
+              [
+                0.0001916632754728198,
+                -9.587562090018764e-05,
+                1.0,
+                2.685021627257811e-07
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "rebuild_residual_m": 0.0,
+            "heading_rad_UNUSED": 0.11844,
+            "size_wlh_m_UNUSED": [
+              0.81,
+              1.935,
+              1.73
+            ],
+            "dist_m": 22.515
+          },
+          {
+            "frame": 13,
+            "t_sensor_s": 2.6,
+            "t_video_s": 2.6,
+            "center_world_xyz_as_stored": [
+              26.070806663520763,
+              3.4134183216588667,
+              1.263642315088257
+            ],
+            "center_cam_optical_xyz": [
+              -3.2834531836209653,
+              0.4532705041062026,
+              24.56417956836848
+            ],
+            "a_after_R_OPT2CAM_xyz": [
+              24.56418,
+              3.283453,
+              -0.453271
+            ],
+            "b_after_extrinsic_xyz": [
+              26.070991,
+              3.413289,
+              1.26147
+            ],
+            "c_after_pose_xyz": [
+              26.070807,
+              3.413418,
+              1.263642
+            ],
+            "pose_vehicle_to_clipworld_4x4": [
+              [
+                0.9999999403953552,
+                -2.871242713808897e-06,
+                -9.58319433266297e-05,
+                -5.2021860028617084e-05
+              ],
+              [
+                2.840880824805936e-06,
+                1.0,
+                9.587412932887673e-05,
+                -6.584742368431762e-05
+              ],
+              [
+                9.583099745213985e-05,
+                -9.587505337549374e-05,
+                1.0,
+                9.845076647252426e-07
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "rebuild_residual_m": 4.440892098500626e-16,
+            "heading_rad_UNUSED": 0.11844,
+            "size_wlh_m_UNUSED": [
+              0.81,
+              1.935,
+              1.73
+            ],
+            "dist_m": 24.787
+          },
+          {
+            "frame": 15,
+            "t_sensor_s": 3.0,
+            "t_video_s": 3.0,
+            "center_world_xyz_as_stored": [
+              28.45718146653546,
+              3.827995326095439,
+              1.2710989277615798
+            ],
+            "center_cam_optical_xyz": [
+              -3.6834563538246843,
+              0.40745050206703626,
+              26.95264157526881
+            ],
+            "a_after_R_OPT2CAM_xyz": [
+              26.952642,
+              3.683456,
+              -0.407451
+            ],
+            "b_after_extrinsic_xyz": [
+              28.457391,
+              3.827889,
+              1.268737
+            ],
+            "c_after_pose_xyz": [
+              28.457181,
+              3.827995,
+              1.271099
+            ],
+            "pose_vehicle_to_clipworld_4x4": [
+              [
+                0.9999999403953552,
+                -2.871242713808897e-06,
+                -9.58319433266297e-05,
+                -7.566816202597693e-05
+              ],
+              [
+                2.840880824805936e-06,
+                1.0,
+                9.587412932887673e-05,
+                -9.577807213645428e-05
+              ],
+              [
+                9.583099745213985e-05,
+                -9.587505337549374e-05,
+                1.0,
+                1.4320110039989231e-06
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "rebuild_residual_m": 3.552713678800501e-15,
+            "heading_rad_UNUSED": 0.11844,
+            "size_wlh_m_UNUSED": [
+              0.81,
+              1.935,
+              1.73
+            ],
+            "dist_m": 27.206
+          },
+          {
+            "frame": 17,
+            "t_sensor_s": 3.4,
+            "t_video_s": 3.4,
+            "center_world_xyz_as_stored": [
+              30.853239668505555,
+              4.247587102094629,
+              1.2839325692524093
+            ],
+            "center_cam_optical_xyz": [
+              -4.088537402694583,
+              0.35275440142329284,
+              29.350622104559747
+            ],
+            "a_after_R_OPT2CAM_xyz": [
+              29.350622,
+              4.088537,
+              -0.352754
+            ],
+            "b_after_extrinsic_xyz": [
+              30.853429,
+              4.24758,
+              1.284744
+            ],
+            "c_after_pose_xyz": [
+              30.85324,
+              4.247587,
+              1.283933
+            ],
+            "pose_vehicle_to_clipworld_4x4": [
+              [
+                1.0,
+                -6.954651521340338e-09,
+                1.4143400894894853e-09,
+                -0.00018917041597887874
+              ],
+              [
+                -5.811323644522304e-17,
+                0.9999999403953552,
+                0.00019174697808921337,
+                -0.0002394451730651781
+              ],
+              [
+                -3.469446951953614e-18,
+                -0.0001917476038215682,
+                0.9999999403953552,
+                3.5800276236841455e-06
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "rebuild_residual_m": 3.552713678800501e-15,
+            "heading_rad_UNUSED": 0.11844,
+            "size_wlh_m_UNUSED": [
+              0.81,
+              1.935,
+              1.73
+            ],
+            "dist_m": 29.636
+          }
+        ],
+        "worst_rebuild_residual_m": 3.552713678800501e-15,
+        "rebuild_verdict": "the stored center_world is reproduced from center_cam_optical to 3.55e-15 m, so the two stored frames are consistent and the frame labels above are correct",
+        "axes_the_answer_uses": "x, y only -- z is DROPPED",
+        "why_z_is_dropped": "measured on this pool (_probe_noise section 3): z carries 0.03%% of a mover's displacement and 14.7%% of the jitter on a definitionally-stationary track. Keeping it buys nothing and imports a third of the noise. The 3-D route is computed anyway and published as a rival in step 5.",
+        "P_xy_the_answer_is_computed_from": [
+          [
+            17.685913518095706,
+            2.6036627435115154
+          ],
+          [
+            19.61563100572602,
+            2.7196697911754915
+          ],
+          [
+            21.649626002089317,
+            2.9181445367060603
+          ],
+          [
+            23.813117002952577,
+            3.14396335030388
+          ],
+          [
+            26.070806663520763,
+            3.4134183216588667
+          ],
+          [
+            28.45718146653546,
+            3.827995326095439
+          ],
+          [
+            30.853239668505555,
+            4.247587102094629
+          ]
+        ]
+      },
+      "out": {
+        "P": "7 ground-plane points at frames [5, 7, 9, 11, 13, 15, 17]"
+      }
+    },
+    {
+      "step": "compute",
+      "inputs": {
+        "P_xy": "step 3",
+        "sample_frames": [
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17
+        ],
+        "static_flag_source": "track[i][tid].static, ANDed over every frame of [5, 17]",
+        "static_max_m": 1.0,
+        "min_move_m_for_a_moving_item": 5.0
+      },
+      "numbers": {
+        "formula": "answer_m = round(sum_k sqrt((x[k+1]-x[k])^2 + (y[k+1]-y[k])^2), 3)",
+        "n_legs": 6,
+        "per_leg": [
+          {
+            "leg": 1,
+            "from_frame": 5,
+            "to_frame": 7,
+            "P_from_xy": [
+              17.685913518095706,
+              2.6036627435115154
+            ],
+            "P_to_xy": [
+              19.61563100572602,
+              2.7196697911754915
+            ],
+            "dx_m": 1.9297,
+            "dy_m": 0.116,
+            "length_m": 1.9332,
+            "cumulative_m": 1.9332,
+            "dt_sensor_s": 0.4,
+            "leg_speed_mps": 4.833
+          },
+          {
+            "leg": 2,
+            "from_frame": 7,
+            "to_frame": 9,
+            "P_from_xy": [
+              19.61563100572602,
+              2.7196697911754915
+            ],
+            "P_to_xy": [
+              21.649626002089317,
+              2.9181445367060603
+            ],
+            "dx_m": 2.034,
+            "dy_m": 0.1985,
+            "length_m": 2.0437,
+            "cumulative_m": 3.9769,
+            "dt_sensor_s": 0.4,
+            "leg_speed_mps": 5.109
+          },
+          {
+            "leg": 3,
+            "from_frame": 9,
+            "to_frame": 11,
+            "P_from_xy": [
+              21.649626002089317,
+              2.9181445367060603
+            ],
+            "P_to_xy": [
+              23.813117002952577,
+              3.14396335030388
+            ],
+            "dx_m": 2.1635,
+            "dy_m": 0.2258,
+            "length_m": 2.1752,
+            "cumulative_m": 6.1521,
+            "dt_sensor_s": 0.4,
+            "leg_speed_mps": 5.438
+          },
+          {
+            "leg": 4,
+            "from_frame": 11,
+            "to_frame": 13,
+            "P_from_xy": [
+              23.813117002952577,
+              3.14396335030388
+            ],
+            "P_to_xy": [
+              26.070806663520763,
+              3.4134183216588667
+            ],
+            "dx_m": 2.2577,
+            "dy_m": 0.2695,
+            "length_m": 2.2737,
+            "cumulative_m": 8.4258,
+            "dt_sensor_s": 0.4,
+            "leg_speed_mps": 5.684
+          },
+          {
+            "leg": 5,
+            "from_frame": 13,
+            "to_frame": 15,
+            "P_from_xy": [
+              26.070806663520763,
+              3.4134183216588667
+            ],
+            "P_to_xy": [
+              28.45718146653546,
+              3.827995326095439
+            ],
+            "dx_m": 2.3864,
+            "dy_m": 0.4146,
+            "length_m": 2.4221,
+            "cumulative_m": 10.8479,
+            "dt_sensor_s": 0.4,
+            "leg_speed_mps": 6.055
+          },
+          {
+            "leg": 6,
+            "from_frame": 15,
+            "to_frame": 17,
+            "P_from_xy": [
+              28.45718146653546,
+              3.827995326095439
+            ],
+            "P_to_xy": [
+              30.853239668505555,
+              4.247587102094629
+            ],
+            "dx_m": 2.3961,
+            "dy_m": 0.4196,
+            "length_m": 2.4325,
+            "cumulative_m": 13.2805,
+            "dt_sensor_s": 0.4,
+            "leg_speed_mps": 6.081
+          }
+        ],
+        "arithmetic": "1.9332 + 2.0437 + 2.1752 + 2.2737 + 2.4221 + 2.4325 = 13.2804 m",
+        "measured_route_m": 13.28,
+        "track_flagged_static_over_the_whole_window": false,
+        "static_override_applied": false,
+        "static_override_rule": "not applicable: the track moves",
+        "rounding": "3 decimal places, applied to the SUM (never to the legs before summing -- rounding the legs first made route_minus_chord read -0.0000 on a straight window, i.e. a negative length)",
+        "mean_speed_mps": 5.53,
+        "answer_m": 13.28
+      },
+      "out": {
+        "answer_m": 13.28,
+        "answer_unit": "m"
+      }
+    },
+    {
+      "step": "rivals",
+      "inputs": {
+        "same_window": [
+          5,
+          17
+        ],
+        "same_track_id": "-LzWji5byBLxqIzMY9AtLA",
+        "tolerance_used_for_would_pass": 1.328
+      },
+      "numbers": {
+        "readings": [
+          {
+            "reading": "straight line first->last, ground plane (the reading the stem forbids in words)",
+            "value_m": 13.27,
+            "delta_vs_gold_m": -0.01,
+            "would_pass": true
+          },
+          {
+            "reading": "route traced at EVERY frame instead of every 2",
+            "value_m": 13.282,
+            "delta_vs_gold_m": 0.002,
+            "would_pass": true
+          },
+          {
+            "reading": "route in 3-D instead of the ground plane",
+            "value_m": 13.281,
+            "delta_vs_gold_m": 0.001,
+            "would_pass": true
+          },
+          {
+            "reading": "straight line first->last in 3-D",
+            "value_m": 13.27,
+            "delta_vs_gold_m": -0.01,
+            "would_pass": true
+          },
+          {
+            "reading": "the EGO's route over the same window (watched the video, never found the object)",
+            "value_m": 0.001,
+            "delta_vs_gold_m": -13.279,
+            "would_pass": false
+          }
+        ],
+        "route_over_chord": 1.00082,
+        "identity_check": "route >= chord always; 13.280 >= 13.270",
+        "reading_the_printed_time_on_the_video_clock": {
+          "printed_t0_t1_s": [
+            1.0,
+            3.4
+          ],
+          "clock_the_stem_prints": "sensor (paths.timestamps)",
+          "frames_a_video_clock_reader_lands_on": [
+            5,
+            17
+          ],
+          "frames_the_gold_used": [
+            5,
+            17
+          ],
+          "frame_offset": [
+            0,
+            0
+          ],
+          "route_over_those_frames_m": 13.28,
+          "delta_vs_gold_m": 0.0,
+          "note": "the two clocks land on the same two frames for this item"
+        },
+        "self_consistency_witness": {
+          "value_m": 13.295,
+          "abs_gap_m": 0.0141,
+          "rel_gap": 0.0011,
+          "gate": "moving items only, rel gap <= 0.20",
+          "what_it_is": "trapezoidal integral of |velocity_world_mps| (x,y) over the SENSOR timestamps",
+          "what_it_is_NOT": "self_consistency_witness -- velocity_world_mps is a centre difference of the same center_world track, NOT an independent sensor"
+        },
+        "max_leg_speed_mps": 6.08,
+        "min_leg_speed_mps": 4.83,
+        "why_leg_speeds_are_published": "the witness structurally cannot see an id swap (the velocity field is a central difference of the same swapped centres). Uniform legs are physics; one huge leg is a swap."
+      },
+      "out": "how far each rival reading lands from the shipped gold"
+    },
+    {
+      "step": "scoring",
+      "inputs": {
+        "tol_rel": 0.1,
+        "tol_abs_floor_m": 1.0,
+        "tol_rel_secondary": 0.05
+      },
+      "numbers": {
+        "tolerance_formula": "tol_abs = max(1.0, 0.10 * answer)",
+        "correct_if_within_m": 1.328,
+        "accepted_interval_m": [
+          11.952,
+          14.608
+        ],
+        "secondary_tolerance_m": 1.0,
+        "why_the_1m_floor": "an object centre is a per-frame 3-D box fit, not a SLAM pose. Definitionally-stationary tracks measure a route of p95 0.715 m on this pool, so a floor below that would be grading noise.",
+        "random_floor": "none -- an open numeric answer has no guessing floor; a blind attacker should score 0%, not 20%",
+        "blind_shortcuts": {
+          "answer_zero": 0.0,
+          "const_5mps_x_duration": 12.0,
+          "const_8mps_x_duration": 19.2,
+          "const_11mps_x_duration": 26.4,
+          "loo_median_gold": 5.21,
+          "cue_zero_else_loo_median": 5.21,
+          "short_phrase_zero": 5.21,
+          "loo_bucket_median": 0.0,
+          "loo_linear_duration": 1.92,
+          "ego_route_same_window": 0.001,
+          "chord_xy": 13.27,
+          "chord_3d": 13.27,
+          "per_frame_xy": 13.282
+        },
+        "blind_shortcut_kinds": {
+          "answer_zero": "no video",
+          "const_5mps_x_duration": "no video",
+          "const_8mps_x_duration": "no video",
+          "const_11mps_x_duration": "no video",
+          "loo_median_gold": "no video, constant fitted leave-one-unit-out",
+          "cue_zero_else_loo_median": "no video, reads only the WORDING",
+          "short_phrase_zero": "no video, reads only the LENGTH of the wording",
+          "loo_bucket_median": "no video, constant per duration bucket, leave-one-unit-out",
+          "loo_linear_duration": "no video, reads only the two numbers in the stem",
+          "ego_route_same_window": "watches the video, never finds the object",
+          "chord_xy": "the wrong convention -- straight line, not route",
+          "chord_3d": "the wrong convention, in 3D",
+          "per_frame_xy": "the wrong convention -- integrate every frame instead of ~6 segments"
+        },
+        "blind_shortcuts_that_hit_this_item": [
+          "chord_3d",
+          "chord_xy",
+          "const_5mps_x_duration",
+          "per_frame_xy"
+        ]
+      },
+      "out": "pass/fail per item"
+    }
+  ],
+  "camera": {
+    "width": 1920,
+    "height": 1280,
+    "camera": "FRONT",
+    "intrinsic_9": [
+      2056.2823692090583,
+      2056.2823692090583,
+      939.5779800048163,
+      641.1030804525235,
+      0.030161695455207253,
+      -0.27366348163840665,
+      0.001099757907898257,
+      -0.0019278126890982551,
+      0.0
+    ],
+    "intrinsic_note": "[f_u,f_v,c_u,c_v,k1,k2,p1,p2,k3]",
+    "K": [
+      [
+        2056.2823692090583,
+        0.0,
+        939.5779800048163
+      ],
+      [
+        0.0,
+        2056.2823692090583,
+        641.1030804525235
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion": [
+      0.030161695455207253,
+      -0.27366348163840665,
+      0.001099757907898257,
+      -0.0019278126890982551,
+      0.0
+    ],
+    "extrinsic_cam_to_vehicle_4x4": [
+      0.9998362731902033,
+      -0.0061264906579119325,
+      0.01702624225551874,
+      1.538666713905355,
+      0.006212629204228849,
+      0.9999681466335748,
+      -0.005010883812664572,
+      -0.02493885762968132,
+      -0.01699500077951916,
+      0.005115841126518574,
+      0.999842486653809,
+      2.1153399048271977,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "pose_world_from_vehicle_4x4": {
+      "source_frames": [
+        0,
+        98
+      ],
+      "rows": [
+        [
+          [
+            1.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -5.7e-05
+          ],
+          [
+            -0.0,
+            1.0,
+            9.6e-05,
+            -7.2e-05
+          ],
+          [
+            -0.0,
+            -9.6e-05,
+            1.0,
+            1e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            -0.000184
+          ],
+          [
+            -0.0,
+            1.0,
+            0.000192,
+            -0.000233
+          ],
+          [
+            -0.0,
+            -0.000192,
+            1.0,
+            3e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -3e-06,
+            -9.6e-05,
+            -9e-06
+          ],
+          [
+            3e-06,
+            1.0,
+            -0.0,
+            -1.2e-05
+          ],
+          [
+            9.6e-05,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -3e-06,
+            -9.6e-05,
+            1.9e-05
+          ],
+          [
+            3e-06,
+            1.0,
+            -0.0,
+            2.4e-05
+          ],
+          [
+            9.6e-05,
+            0.0,
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -3e-06,
+            -9.6e-05,
+            -0.000161
+          ],
+          [
+            3e-06,
+            1.0,
+            0.000192,
+            -0.000204
+          ],
+          [
+            9.6e-05,
+            -0.000192,
+            1.0,
+            3e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -3e-06,
+            -9.6e-05,
+            -1.9e-05
+          ],
+          [
+            3e-06,
+            1.0,
+            -0.0,
+            -2.4e-05
+          ],
+          [
+            9.6e-05,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            -0.0,
+            5e-06
+          ],
+          [
+            -0.0,
+            1.0,
+            0.0,
+            6e-06
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -6e-06,
+            -0.000192,
+            9.9e-05
+          ],
+          [
+            6e-06,
+            1.0,
+            0.0,
+            0.000126
+          ],
+          [
+            0.000192,
+            -0.0,
+            1.0,
+            -2e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -9e-06,
+            -0.000287,
+            0.000132
+          ],
+          [
+            9e-06,
+            1.0,
+            -0.0,
+            0.000168
+          ],
+          [
+            0.000287,
+            -0.0,
+            1.0,
+            -3e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -6e-06,
+            -0.000192,
+            5.2e-05
+          ],
+          [
+            6e-06,
+            1.0,
+            0.0,
+            6.6e-05
+          ],
+          [
+            0.000192,
+            -0.0,
+            1.0,
+            -1e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -6e-06,
+            -0.000192,
+            -1.4e-05
+          ],
+          [
+            6e-06,
+            1.0,
+            9.6e-05,
+            -1.8e-05
+          ],
+          [
+            0.000192,
+            -9.6e-05,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -6e-06,
+            -0.000192,
+            -4.7e-05
+          ],
+          [
+            6e-06,
+            1.0,
+            0.000192,
+            -6e-05
+          ],
+          [
+            0.000192,
+            -0.000192,
+            1.0,
+            1e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -3e-06,
+            -9.6e-05,
+            -5.2e-05
+          ],
+          [
+            3e-06,
+            1.0,
+            9.6e-05,
+            -6.6e-05
+          ],
+          [
+            9.6e-05,
+            -9.6e-05,
+            1.0,
+            1e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -3e-06,
+            -9.6e-05,
+            -6.1e-05
+          ],
+          [
+            3e-06,
+            1.0,
+            9.6e-05,
+            -7.8e-05
+          ],
+          [
+            9.6e-05,
+            -9.6e-05,
+            1.0,
+            1e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -3e-06,
+            -9.6e-05,
+            -7.6e-05
+          ],
+          [
+            3e-06,
+            1.0,
+            9.6e-05,
+            -9.6e-05
+          ],
+          [
+            9.6e-05,
+            -9.6e-05,
+            1.0,
+            1e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -5.7e-05
+          ],
+          [
+            -0.0,
+            1.0,
+            9.6e-05,
+            -7.2e-05
+          ],
+          [
+            -0.0,
+            -9.6e-05,
+            1.0,
+            1e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            -0.000189
+          ],
+          [
+            -0.0,
+            1.0,
+            0.000192,
+            -0.000239
+          ],
+          [
+            -0.0,
+            -0.000192,
+            1.0,
+            4e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.000161
+          ],
+          [
+            -0.0,
+            1.0,
+            9.6e-05,
+            -0.000204
+          ],
+          [
+            -0.0,
+            -9.6e-05,
+            1.0,
+            3e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.000156
+          ],
+          [
+            -0.0,
+            1.0,
+            9.6e-05,
+            -0.000198
+          ],
+          [
+            -0.0,
+            -9.6e-05,
+            1.0,
+            3e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            -0.00017
+          ],
+          [
+            -0.0,
+            1.0,
+            0.000192,
+            -0.000216
+          ],
+          [
+            -0.0,
+            -0.000192,
+            1.0,
+            3e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            -0.00017
+          ],
+          [
+            -0.0,
+            1.0,
+            0.000192,
+            -0.000216
+          ],
+          [
+            -0.0,
+            -0.000192,
+            1.0,
+            3e-06
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            0.001745
+          ],
+          [
+            -0.0,
+            1.0,
+            0.000192,
+            0.000634
+          ],
+          [
+            -0.0,
+            -0.000192,
+            1.0,
+            1.4e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            8.4e-05,
+            -0.000386,
+            0.003788
+          ],
+          [
+            -8.4e-05,
+            1.0,
+            0.000286,
+            7.1e-05
+          ],
+          [
+            0.000386,
+            -0.000286,
+            1.0,
+            6.9e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -2e-05,
+            -0.000671,
+            0.008749
+          ],
+          [
+            2e-05,
+            1.0,
+            0.000383,
+            -1e-06
+          ],
+          [
+            0.000671,
+            -0.000384,
+            1.0,
+            -0.000836
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -2.5e-05,
+            -0.000862,
+            0.018651
+          ],
+          [
+            2.6e-05,
+            1.0,
+            0.000479,
+            -0.000116
+          ],
+          [
+            0.000862,
+            -0.000479,
+            1.0,
+            -0.001648
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.000127,
+            -0.001051,
+            0.04057
+          ],
+          [
+            0.000127,
+            1.0,
+            0.000481,
+            0.000863
+          ],
+          [
+            0.001051,
+            -0.000481,
+            0.999999,
+            -0.001267
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.000124,
+            -0.000956,
+            0.076336
+          ],
+          [
+            0.000124,
+            1.0,
+            0.000577,
+            0.000422
+          ],
+          [
+            0.000955,
+            -0.000577,
+            0.999999,
+            -0.001587
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.000124,
+            -0.000956,
+            0.121816
+          ],
+          [
+            0.000124,
+            1.0,
+            0.000481,
+            0.001308
+          ],
+          [
+            0.000955,
+            -0.000481,
+            0.999999,
+            -0.000762
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.000209,
+            -0.000569,
+            0.179123
+          ],
+          [
+            0.000209,
+            1.0,
+            0.000291,
+            0.002941
+          ],
+          [
+            0.000569,
+            -0.000291,
+            1.0,
+            -0.000739
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.000395,
+            -0.000372,
+            0.24654
+          ],
+          [
+            0.000395,
+            1.0,
+            0.000295,
+            0.004777
+          ],
+          [
+            0.000372,
+            -0.000295,
+            1.0,
+            -0.000533
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.000482,
+            -8.2e-05,
+            0.323085
+          ],
+          [
+            0.000482,
+            1.0,
+            0.000297,
+            0.007144
+          ],
+          [
+            8.2e-05,
+            -0.000297,
+            1.0,
+            -0.000171
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            -0.000465,
+            0.000493,
+            0.401805
+          ],
+          [
+            0.000465,
+            1.0,
+            0.000489,
+            0.00917
+          ],
+          [
+            -0.000493,
+            -0.000488,
+            1.0,
+            0.001241
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.000643,
+            0.000978,
+            0.476506
+          ],
+          [
+            0.000642,
+            0.999999,
+            0.00078,
+            0.010777
+          ],
+          [
+            -0.000978,
+            -0.00078,
+            0.999999,
+            0.001589
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.000637,
+            0.001169,
+            0.547309
+          ],
+          [
+            0.000636,
+            0.999999,
+            0.000876,
+            0.012175
+          ],
+          [
+            -0.00117,
+            -0.000875,
+            0.999999,
+            0.001872
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.000925,
+            0.001177,
+            0.610281
+          ],
+          [
+            0.000924,
+            0.999999,
+            0.001074,
+            0.013107
+          ],
+          [
+            -0.001178,
+            -0.001073,
+            0.999999,
+            0.002022
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001024,
+            0.001084,
+            0.66851
+          ],
+          [
+            0.001023,
+            0.999999,
+            0.001171,
+            0.012758
+          ],
+          [
+            -0.001085,
+            -0.00117,
+            0.999999,
+            0.002119
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001314,
+            0.000997,
+            0.71747
+          ],
+          [
+            0.001313,
+            0.999998,
+            0.001177,
+            0.011699
+          ],
+          [
+            -0.000998,
+            -0.001176,
+            0.999999,
+            0.002067
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001306,
+            0.001284,
+            0.759346
+          ],
+          [
+            0.001304,
+            0.999998,
+            0.001273,
+            0.011119
+          ],
+          [
+            -0.001286,
+            -0.001271,
+            0.999998,
+            0.001867
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001596,
+            0.001196,
+            0.786174
+          ],
+          [
+            0.001595,
+            0.999998,
+            0.001279,
+            0.012013
+          ],
+          [
+            -0.001198,
+            -0.001277,
+            0.999999,
+            0.002342
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001503,
+            0.001098,
+            0.803861
+          ],
+          [
+            0.001502,
+            0.999998,
+            0.001277,
+            0.012305
+          ],
+          [
+            -0.0011,
+            -0.001275,
+            0.999999,
+            0.001664
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001602,
+            0.001005,
+            0.807644
+          ],
+          [
+            0.0016,
+            0.999998,
+            0.001374,
+            0.01237
+          ],
+          [
+            -0.001007,
+            -0.001373,
+            0.999999,
+            0.001733
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001607,
+            0.000813,
+            0.804357
+          ],
+          [
+            0.001606,
+            0.999998,
+            0.001374,
+            0.012933
+          ],
+          [
+            -0.000815,
+            -0.001373,
+            0.999999,
+            0.001655
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.00161,
+            0.000717,
+            0.805563
+          ],
+          [
+            0.001609,
+            0.999998,
+            0.00147,
+            0.012885
+          ],
+          [
+            -0.000719,
+            -0.001469,
+            0.999999,
+            0.001679
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.805246
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.01243
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.000685
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.803142
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.012916
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.000631
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.802948
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.01267
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.000635
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.802957
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.012682
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.000634
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.803
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.012736
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.000634
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.802957
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.012736
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.001635
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.802948
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.01267
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.000635
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.00161,
+            0.000717,
+            0.80299
+          ],
+          [
+            0.001609,
+            0.999998,
+            0.001374,
+            0.012778
+          ],
+          [
+            -0.000719,
+            -0.001373,
+            0.999999,
+            0.001634
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.802981
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.012712
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.000634
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.80299
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.012778
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.001634
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001613,
+            0.000621,
+            0.802976
+          ],
+          [
+            0.001612,
+            0.999998,
+            0.00147,
+            0.01276
+          ],
+          [
+            -0.000623,
+            -0.001469,
+            0.999999,
+            0.001634
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001615,
+            0.000525,
+            0.803038
+          ],
+          [
+            0.001615,
+            0.999998,
+            0.001469,
+            0.012784
+          ],
+          [
+            -0.000528,
+            -0.001469,
+            0.999999,
+            0.000633
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001615,
+            0.000525,
+            0.802995
+          ],
+          [
+            0.001615,
+            0.999997,
+            0.001565,
+            0.01273
+          ],
+          [
+            -0.000528,
+            -0.001564,
+            0.999999,
+            0.000634
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001615,
+            0.000525,
+            0.803047
+          ],
+          [
+            0.001615,
+            0.999998,
+            0.001469,
+            0.012796
+          ],
+          [
+            -0.000528,
+            -0.001469,
+            0.999999,
+            0.000633
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001615,
+            0.000525,
+            0.803042
+          ],
+          [
+            0.001615,
+            0.999998,
+            0.001469,
+            0.01279
+          ],
+          [
+            -0.000528,
+            -0.001469,
+            0.999999,
+            0.000633
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001615,
+            0.000525,
+            0.803047
+          ],
+          [
+            0.001615,
+            0.999998,
+            0.001469,
+            0.012796
+          ],
+          [
+            -0.000528,
+            -0.001469,
+            0.999999,
+            0.000633
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001623,
+            0.000238,
+            0.803269
+          ],
+          [
+            0.001623,
+            0.999998,
+            0.001469,
+            0.013077
+          ],
+          [
+            -0.00024,
+            -0.001469,
+            0.999999,
+            0.000628
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999999,
+            -0.001629,
+            4.6e-05,
+            0.804471
+          ],
+          [
+            0.001629,
+            0.999997,
+            0.001564,
+            0.013023
+          ],
+          [
+            -4.8e-05,
+            -0.001564,
+            0.999999,
+            0.000653
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001727,
+            -4.7e-05,
+            0.813262
+          ],
+          [
+            0.001728,
+            0.999997,
+            0.001566,
+            0.013076
+          ],
+          [
+            4.5e-05,
+            -0.001566,
+            0.999999,
+            -0.000185
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001815,
+            0.000243,
+            0.82909
+          ],
+          [
+            0.001815,
+            0.999997,
+            0.00176,
+            0.015792
+          ],
+          [
+            -0.000246,
+            -0.00176,
+            0.999998,
+            3.1e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001815,
+            0.000243,
+            0.848768
+          ],
+          [
+            0.001815,
+            0.999997,
+            0.001664,
+            0.017083
+          ],
+          [
+            -0.000246,
+            -0.001664,
+            0.999999,
+            0.00036
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001815,
+            0.000243,
+            0.865249
+          ],
+          [
+            0.001815,
+            0.999997,
+            0.001473,
+            0.017476
+          ],
+          [
+            -0.000246,
+            -0.001472,
+            0.999999,
+            0.000657
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001911,
+            0.000246,
+            0.869202
+          ],
+          [
+            0.001911,
+            0.999997,
+            0.001378,
+            0.017757
+          ],
+          [
+            -0.000249,
+            -0.001378,
+            0.999999,
+            0.000723
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001922,
+            -0.000137,
+            0.86478
+          ],
+          [
+            0.001922,
+            0.999997,
+            0.001378,
+            0.018404
+          ],
+          [
+            0.000135,
+            -0.001378,
+            0.999999,
+            -0.000379
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001914,
+            0.00015,
+            0.866932
+          ],
+          [
+            0.001913,
+            0.999997,
+            0.001474,
+            0.018032
+          ],
+          [
+            -0.000153,
+            -0.001474,
+            0.999999,
+            0.000672
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001919,
+            -4.1e-05,
+            0.864979
+          ],
+          [
+            0.001919,
+            0.999997,
+            0.001378,
+            0.017081
+          ],
+          [
+            3.9e-05,
+            -0.001378,
+            0.999999,
+            -0.000336
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001914,
+            0.00015,
+            0.865797
+          ],
+          [
+            0.001913,
+            0.999997,
+            0.001474,
+            0.016596
+          ],
+          [
+            -0.000153,
+            -0.001474,
+            0.999999,
+            0.000693
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001914,
+            0.00015,
+            0.865783
+          ],
+          [
+            0.001913,
+            0.999997,
+            0.001474,
+            0.016578
+          ],
+          [
+            -0.000153,
+            -0.001474,
+            0.999999,
+            0.000694
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001914,
+            0.00015,
+            0.865717
+          ],
+          [
+            0.001913,
+            0.999997,
+            0.001474,
+            0.016494
+          ],
+          [
+            -0.000153,
+            -0.001474,
+            0.999999,
+            0.000695
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001914,
+            0.00015,
+            0.865835
+          ],
+          [
+            0.001913,
+            0.999997,
+            0.001378,
+            0.016644
+          ],
+          [
+            -0.000153,
+            -0.001378,
+            0.999999,
+            0.000693
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001914,
+            0.00015,
+            0.865764
+          ],
+          [
+            0.001913,
+            0.999997,
+            0.001474,
+            0.016554
+          ],
+          [
+            -0.000153,
+            -0.001474,
+            0.999999,
+            0.000694
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001911,
+            0.000246,
+            0.865608
+          ],
+          [
+            0.001911,
+            0.999997,
+            0.00157,
+            0.016356
+          ],
+          [
+            -0.000249,
+            -0.00157,
+            0.999999,
+            0.000697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001911,
+            0.000246,
+            0.86574
+          ],
+          [
+            0.001911,
+            0.999997,
+            0.001378,
+            0.016524
+          ],
+          [
+            -0.000249,
+            -0.001378,
+            0.999999,
+            0.000695
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001911,
+            0.000246,
+            0.865679
+          ],
+          [
+            0.001911,
+            0.999997,
+            0.00157,
+            0.016446
+          ],
+          [
+            -0.000249,
+            -0.00157,
+            0.999999,
+            0.000696
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001911,
+            0.000246,
+            0.86566
+          ],
+          [
+            0.001911,
+            0.999997,
+            0.00157,
+            0.016422
+          ],
+          [
+            -0.000249,
+            -0.00157,
+            0.999999,
+            0.000696
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001911,
+            0.000245,
+            0.865546
+          ],
+          [
+            0.001911,
+            0.999997,
+            0.001666,
+            0.016278
+          ],
+          [
+            -0.000249,
+            -0.001666,
+            0.999999,
+            0.000698
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001911,
+            0.000246,
+            0.865594
+          ],
+          [
+            0.001911,
+            0.999997,
+            0.00157,
+            0.016338
+          ],
+          [
+            -0.000249,
+            -0.00157,
+            0.999999,
+            0.000697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001911,
+            0.000246,
+            0.865632
+          ],
+          [
+            0.001911,
+            0.999997,
+            0.00157,
+            0.016386
+          ],
+          [
+            -0.000249,
+            -0.00157,
+            0.999999,
+            0.000697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001818,
+            0.000147,
+            0.865896
+          ],
+          [
+            0.001818,
+            0.999997,
+            0.001664,
+            0.016721
+          ],
+          [
+            -0.00015,
+            -0.001664,
+            0.999999,
+            0.000692
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001823,
+            -4.5e-05,
+            0.865305
+          ],
+          [
+            0.001823,
+            0.999997,
+            0.001664,
+            0.017494
+          ],
+          [
+            4.2e-05,
+            -0.001664,
+            0.999999,
+            -0.000343
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001916,
+            5.4e-05,
+            0.865461
+          ],
+          [
+            0.001916,
+            0.999997,
+            0.001666,
+            0.017745
+          ],
+          [
+            -5.7e-05,
+            -0.001666,
+            0.999999,
+            0.000653
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.001829,
+            -0.000236,
+            0.870081
+          ],
+          [
+            0.001829,
+            0.999997,
+            0.001663,
+            0.017242
+          ],
+          [
+            0.000233,
+            -0.001664,
+            0.999999,
+            -0.000246
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.00193,
+            -0.000425,
+            0.878967
+          ],
+          [
+            0.001931,
+            0.999997,
+            0.001665,
+            0.017468
+          ],
+          [
+            0.000422,
+            -0.001666,
+            0.999999,
+            -8.6e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999998,
+            -0.002026,
+            -0.000423,
+            0.893424
+          ],
+          [
+            0.002026,
+            0.999997,
+            0.001667,
+            0.018395
+          ],
+          [
+            0.000419,
+            -0.001667,
+            0.999999,
+            -0.000845
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999997,
+            -0.002127,
+            -0.000612,
+            0.921543
+          ],
+          [
+            0.002128,
+            0.999996,
+            0.001668,
+            0.017774
+          ],
+          [
+            0.000608,
+            -0.001669,
+            0.999998,
+            -0.000301
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999997,
+            -0.002233,
+            -0.000993,
+            0.96243
+          ],
+          [
+            0.002235,
+            0.999996,
+            0.001765,
+            0.017464
+          ],
+          [
+            0.000989,
+            -0.001767,
+            0.999998,
+            -0.001527
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999997,
+            -0.002329,
+            -0.00099,
+            1.017146
+          ],
+          [
+            0.002331,
+            0.999996,
+            0.001766,
+            0.018966
+          ],
+          [
+            0.000986,
+            -0.001769,
+            0.999998,
+            -0.001548
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999996,
+            -0.00262,
+            -0.001077,
+            1.086895
+          ],
+          [
+            0.002621,
+            0.999995,
+            0.001579,
+            0.019029
+          ],
+          [
+            0.001073,
+            -0.001582,
+            0.999998,
+            -0.001247
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999996,
+            -0.002715,
+            -0.001074,
+            1.174245
+          ],
+          [
+            0.002717,
+            0.999995,
+            0.001581,
+            0.019276
+          ],
+          [
+            0.00107,
+            -0.001584,
+            0.999998,
+            -0.001621
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999994,
+            -0.0032,
+            -0.001252,
+            1.275915
+          ],
+          [
+            0.003202,
+            0.999994,
+            0.001397,
+            0.020329
+          ],
+          [
+            0.001248,
+            -0.001401,
+            0.999998,
+            -0.001752
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999993,
+            -0.003488,
+            -0.001244,
+            1.395262
+          ],
+          [
+            0.003489,
+            0.999993,
+            0.001306,
+            0.021715
+          ],
+          [
+            0.001239,
+            -0.001311,
+            0.999998,
+            -0.001561
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.99999,
+            -0.004074,
+            -0.001609,
+            1.5269
+          ],
+          [
+            0.004076,
+            0.999991,
+            0.001027,
+            0.02286
+          ],
+          [
+            0.001605,
+            -0.001034,
+            0.999998,
+            -0.002135
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999987,
+            -0.004389,
+            -0.00256,
+            1.671614
+          ],
+          [
+            0.004392,
+            0.99999,
+            0.00122,
+            0.024812
+          ],
+          [
+            0.002555,
+            -0.001231,
+            0.999996,
+            -0.002488
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999982,
+            -0.005168,
+            -0.003019,
+            1.82582
+          ],
+          [
+            0.005172,
+            0.999985,
+            0.001517,
+            0.026182
+          ],
+          [
+            0.003011,
+            -0.001533,
+            0.999994,
+            -0.002646
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.999976,
+            -0.005769,
+            -0.003862,
+            1.992736
+          ],
+          [
+            0.005773,
+            0.999983,
+            0.000946,
+            0.026269
+          ],
+          [
+            0.003857,
+            -0.000968,
+            0.999992,
+            -0.003529
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "note": "world <- vehicle, one 4x4 per SERVED frame; row k is source frame lo+k"
+    },
+    "projection_recipe": "x_cam = extrinsic^-1 @ vehicle_point ; u = fx * x/z + cx, v = fy * y/z + cy, with the optical convention x right / y down / z forward"
+  },
+  "perception": {
+    "frames": {
+      "0": [
+        {
+          "track_id": "-LzWji5byBLxqIzMY9AtLA",
+          "cls": "cyclist",
+          "center_world": [
+            13.39695321844116,
+            2.4848027874404783,
+            1.0601391266731888
+          ],
+          "center_cam_optical": [
+            -2.431613780321614,
+            0.8657085349703821,
+            11.889870217399626
+          ],
+          "heading_ego_rad": 0.11844,
+          "size_wlh": [
+            0.81,
+            1.935,
+            1.73
+          ],
+          "dist_m": 12.167,
+          "speed_mps": 0.999,
+          "velocity_world_mps": [
+            0.999,
+            0.009,
+            0.037
+          ],
+          "static": false,
+          "box2d_amodal": [
+            422,
+            638,
+            599,
+            972
+          ],
+          "box2d_pinhole": [
+            423,
+            638,
+            600,
+            971
+          ],
+          "corners2d": [
+            [
+              465,
+              639
+            ],
+            [
+              467,
+              917
+            ],
+            [
+              597,
+              638
+            ],
+            [
+              599,
+              914
+            ],
+            [
+              422,
+              645
+            ],
+            [
+              425,
+              972
+            ],
+            [
+              578,
+              644
+            ],
+            [
+              580,
+              968
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ],
+      "5": [
+        {
+          "track_id": "-LzWji5byBLxqIzMY9AtLA",
+          "cls": "cyclist",
+          "center_world": [
+            17.685913518095706,
+            2.6036627435115154,
+            1.1878930442002662
+          ],
+          "center_cam_optical": [
+            -2.524765274620412,
+            0.6667387048947306,
+            16.176998305640552
+          ],
+          "heading_ego_rad": 0.11844,
+          "size_wlh": [
+            0.81,
+            1.935,
+            1.73
+          ],
+          "dist_m": 16.386,
+          "speed_mps": 4.801,
+          "velocity_world_mps": [
+            4.793,
+            0.279,
+            0.082
+          ],
+          "static": false,
+          "box2d_amodal": [
+            556,
+            615,
+            673,
+            851
+          ],
+          "box2d_pinhole": [
+            557,
+            615,
+            673,
+            851
+          ],
+          "corners2d": [
+            [
+              573,
+              616
+            ],
+            [
+              574,
+              824
+            ],
+            [
+              672,
+              615
+            ],
+            [
+              673,
+              822
+            ],
+            [
+              556,
+              617
+            ],
+            [
+              558,
+              851
+            ],
+            [
+              667,
+              616
+            ],
+            [
+              669,
+              849
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ],
+      "17": [
+        {
+          "track_id": "-LzWji5byBLxqIzMY9AtLA",
+          "cls": "cyclist",
+          "center_world": [
+            30.853239668505555,
+            4.247587102094629,
+            1.2839325692524093
+          ],
+          "center_cam_optical": [
+            -4.088537402694583,
+            0.35275440142329284,
+            29.350622104559747
+          ],
+          "heading_ego_rad": 0.11844,
+          "size_wlh": [
+            0.81,
+            1.935,
+            1.73
+          ],
+          "dist_m": 29.636,
+          "speed_mps": 6.205,
+          "velocity_world_mps": [
+            6.108,
+            1.09,
+            0.057
+          ],
+          "static": false,
+          "box2d_amodal": [
+            621,
+            605,
+            683,
+            731
+          ],
+          "box2d_pinhole": [
+            621,
+            605,
+            683,
+            731
+          ],
+          "corners2d": [
+            [
+              626,
+              605
+            ],
+            [
+              627,
+              723
+            ],
+            [
+              682,
+              605
+            ],
+            [
+              683,
+              722
+            ],
+            [
+              621,
+              605
+            ],
+            [
+              622,
+              731
+            ],
+            [
+              680,
+              605
+            ],
+            [
+              681,
+              730
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ]
+    },
+    "field_notes": {
+      "center_world": "clip-local world frame (meta.world_frame)",
+      "center_cam_optical": "camera optical frame: x right, y down, z forward. NOT the vehicle frame.",
+      "heading_ego_rad": "EGO frame. World yaw = heading + ego_yaw, where ego_yaw = atan2(pose[1,0], pose[0,0]). Mixing the two is a gold-level bug this project has already made once.",
+      "box2d_amodal": "the projected 3-D hull: a fully hidden object still has a large box. Use corners_visible / occluded_frac for visibility.",
+      "corners2d": "the 8 projected corners of the 3-D box, image pixels",
+      "corners_visible": "per-corner visibility, 8 booleans"
+    }
+  },
+  "validation": {
+    "recomputed": 13.28,
+    "expected": 13.28,
+    "passed": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "L3FR-4ef859b32bddb6",
+  "status": "available",
+  "provenance": {
+    "model": "SpatialMind / Qwen3.5-9B / retained step 4400",
+    "record_file_sha256": "1c07b29ca56c6f97266490b8db212da8533313237e3e76c246bc6e9f4770f58f",
+    "source_record": "step_004400/raw_generations.jsonl",
+    "run_kind": "archived_inference",
+    "fresh_blind_test": false,
+    "input_policy": "Observed RGB and question; no future frames",
+    "frame_count": 8,
+    "input_frame_indices": null,
+    "input_frame_indices_note": "The archived generation JSONL stores ID and generation only; exact selected indices and decoding flags were not persisted in that record."
+  },
+  "raw_output": "<STATE_CHAIN>\n<GROUND>\nentity.e0 = person wearing a dark green jacket and black pants\nobserved_scope = clip_frames 1:41\nfuture_target = clip_frame 61\nreference_frame = normalized_image_width\nquantity = future.screen_relation\nmeasurement_convention = screen_relation.pinhole_center_band5@1\n</GROUND>\n<CURRENT>\ne0.x_norm = 0.2901\ne0.center_range_m = 30.062\ne0.visible = true\n</CURRENT>\n<DYNAMICS>\nrelative_motion.x_start_end_norm = [0.6412,0.2901]\nrelative_motion.range_start_end_m = [26.822,30.062]\n</DYNAMICS>\n<FUTURE>\nfuture.e0.x_norm = 0.1115\nfuture.e0.visible = true\nfuture.relative.relation = screen_relation.front_left\n</FUTURE>\n</STATE_CHAIN>\n<ANSWER>\nC\n</ANSWER>",
+  "answer": "C"
+}

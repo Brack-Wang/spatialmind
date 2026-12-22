@@ -1,0 +1,7 @@
+{
+  "id": "L3_future_distance__indiana_cooking_23_3__s66__e35__h30",
+  "question": "You are shown only the first 36 of 66 frames of this clip.\nConsider the red grater with orange grated material on the grating surface as it appears in frame 36.\nAt frame 66, how far will it be from the camera, in meters?",
+  "options": null,
+  "family": "L3_future_distance",
+  "domain": "ego4d"
+}

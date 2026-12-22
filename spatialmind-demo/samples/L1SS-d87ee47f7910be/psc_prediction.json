@@ -1,0 +1,17 @@
+{
+  "id": "L1SS-d87ee47f7910be",
+  "status": "available",
+  "provenance": {
+    "model": "SpatialMind / Qwen3.5-9B / retained step 4400",
+    "record_file_sha256": "1c07b29ca56c6f97266490b8db212da8533313237e3e76c246bc6e9f4770f58f",
+    "source_record": "step_004400/raw_generations.jsonl",
+    "run_kind": "archived_inference",
+    "fresh_blind_test": false,
+    "input_policy": "Observed RGB and question; no future frames",
+    "frame_count": 8,
+    "input_frame_indices": null,
+    "input_frame_indices_note": "The archived generation JSONL stores ID and generation only; exact selected indices and decoding flags were not persisted in that record."
+  },
+  "raw_output": "<STATE_CHAIN>\n<GROUND>\nentity.e0 = person wearing red shoes and carrying a black handbag\nobserved_scope = single_visible_frame\nreference_frame = camera_optical\nquantity = e0.center_range\nmeasurement_convention = range.object_center_norm@1\n</GROUND>\n<CURRENT>\ne0.center_range_m = 13.119\ne0.range_definition = range_definition.object_center\n</CURRENT>\n</STATE_CHAIN>\n<ANSWER>\n13.1\n</ANSWER>",
+  "answer": "13.1"
+}

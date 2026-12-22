@@ -1,0 +1,274 @@
+{
+  "reference_recipes": 10,
+  "checks": [
+    {
+      "id": "L1MS-E-3551a0b62da65d",
+      "calculation": {
+        "recomputed": 5.38,
+        "expected": 5.38,
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 100,
+        "pixel_exact": false,
+        "source_first": 0,
+        "source_cutoff": 99,
+        "future_first": null,
+        "ssim_min": 0.989205,
+        "ssim_mean": 0.9913306600000001,
+        "ssim_frames": 100,
+        "note": "The served clip was re-encoded; compare each decoded frame using SSIM.",
+        "passed": true
+      }
+    },
+    {
+      "id": "L1SS-d87ee47f7910be",
+      "calculation": {
+        "recomputed": 12.904,
+        "expected": 12.904,
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 1,
+        "pixel_exact": false,
+        "source_first": 82,
+        "source_cutoff": 82,
+        "future_first": null,
+        "ssim_min": 0.989133,
+        "ssim_mean": 0.989133,
+        "ssim_frames": 1,
+        "note": "The served clip was re-encoded; compare each decoded frame using SSIM.",
+        "passed": true
+      }
+    },
+    {
+      "id": "l2ed_uniandes_bouldering_034_30_002_036",
+      "calculation": {
+        "recomputed": 0.7982,
+        "expected": 0.7982,
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 40,
+        "pixel_exact": false,
+        "source_first": 0,
+        "source_cutoff": 39,
+        "future_first": null,
+        "ssim_min": 0.990199,
+        "ssim_mean": 0.9930206500000001,
+        "ssim_frames": 40,
+        "note": "The served clip was re-encoded; compare each decoded frame using SSIM.",
+        "passed": true
+      }
+    },
+    {
+      "id": "l2ed_iiith_soccer_060_4_008_030",
+      "calculation": {
+        "recomputed": 0.645,
+        "expected": 0.645,
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 34,
+        "pixel_exact": false,
+        "source_first": 0,
+        "source_cutoff": 33,
+        "future_first": null,
+        "ssim_min": 0.98843,
+        "ssim_mean": 0.9917743235294116,
+        "ssim_frames": 34,
+        "note": "The served clip was re-encoded; compare each decoded frame using SSIM.",
+        "passed": true
+      }
+    },
+    {
+      "id": "L2OD-45f2faf3783349",
+      "calculation": {
+        "recomputed": 13.28,
+        "expected": 13.28,
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 99,
+        "pixel_exact": false,
+        "source_first": 0,
+        "source_cutoff": 98,
+        "future_first": null,
+        "ssim_min": 0.989765,
+        "ssim_mean": 0.9909021414141412,
+        "ssim_frames": 99,
+        "note": "The served clip was re-encoded; compare each decoded frame using SSIM.",
+        "passed": true
+      }
+    },
+    {
+      "id": "L2RM-6f5b3ac41030c9",
+      "calculation": {
+        "recomputed": "C",
+        "expected": "C",
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 26,
+        "pixel_exact": false,
+        "source_first": 7,
+        "source_cutoff": 32,
+        "future_first": null,
+        "ssim_min": 0.98728,
+        "ssim_mean": 0.9906056153846152,
+        "ssim_frames": 26,
+        "note": "The served clip was re-encoded; compare each decoded frame using SSIM.",
+        "passed": true
+      }
+    },
+    {
+      "id": "L3_future_distance__indiana_cooking_23_3__s66__e35__h30",
+      "calculation": {
+        "recomputed": 0.741,
+        "expected": 0.741,
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 36,
+        "pixel_exact": false,
+        "source_first": 0,
+        "source_cutoff": 35,
+        "future_first": 36,
+        "ssim_min": 0.992815,
+        "ssim_mean": 0.9941160833333331,
+        "ssim_frames": 36,
+        "note": "The served clip was re-encoded; compare each decoded frame using SSIM.",
+        "passed": true
+      }
+    },
+    {
+      "id": "L3FR-4ef859b32bddb6",
+      "calculation": {
+        "recomputed": "C. front left",
+        "expected": "C. front left",
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 41,
+        "pixel_exact": false,
+        "source_first": 0,
+        "source_cutoff": 40,
+        "future_first": 41,
+        "ssim_min": 0.98527,
+        "ssim_mean": 0.9896704878048781,
+        "ssim_frames": 41,
+        "note": "The served clip was re-encoded; compare each decoded frame using SSIM.",
+        "passed": true
+      }
+    },
+    {
+      "id": "L2RM-2bfe6449d7c7e1",
+      "calculation": {
+        "recomputed": "E",
+        "expected": "E",
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 16,
+        "pixel_exact": null,
+        "source_first": 69,
+        "source_cutoff": 84,
+        "future_first": null,
+        "basis": "Training example: exported directly from the annotated source frame interval; no separate benchmark observation exists.",
+        "passed": true
+      }
+    },
+    {
+      "id": "L3FD-c78065b331bfa5",
+      "calculation": {
+        "recomputed": 16.75,
+        "expected": 16.75,
+        "passed": true
+      },
+      "source_observation_alignment": {
+        "decoded_frames_checked": 20,
+        "pixel_exact": null,
+        "source_first": 57,
+        "source_cutoff": 76,
+        "future_first": 77,
+        "basis": "Training example: exported directly from the annotated source frame interval; no separate benchmark observation exists.",
+        "passed": true
+      }
+    }
+  ],
+  "all_passed": true,
+  "future_source_alignment": [
+    {
+      "id": "L3_future_distance__indiana_cooking_23_3__s66__e35__h30",
+      "part": "future",
+      "source_frames": [
+        36,
+        65
+      ],
+      "frames": 30,
+      "ssim_min": 0.991355,
+      "ssim_mean": 0.9921976999999997,
+      "passed": true
+    },
+    {
+      "id": "L3_future_distance__indiana_cooking_23_3__s66__e35__h30",
+      "part": "full",
+      "source_frames": [
+        0,
+        65
+      ],
+      "frames": 66,
+      "ssim_min": 0.991198,
+      "ssim_mean": 0.9920536363636363,
+      "passed": true
+    },
+    {
+      "id": "L3FR-4ef859b32bddb6",
+      "part": "future",
+      "source_frames": [
+        41,
+        60
+      ],
+      "frames": 20,
+      "ssim_min": 0.986534,
+      "ssim_mean": 0.98822815,
+      "passed": true
+    },
+    {
+      "id": "L3FR-4ef859b32bddb6",
+      "part": "full",
+      "source_frames": [
+        0,
+        60
+      ],
+      "frames": 61,
+      "ssim_min": 0.986073,
+      "ssim_mean": 0.9884487213114757,
+      "passed": true
+    },
+    {
+      "id": "L3FD-c78065b331bfa5",
+      "part": "future",
+      "source_frames": [
+        77,
+        96
+      ],
+      "frames": 20,
+      "ssim_min": 0.985804,
+      "ssim_mean": 0.9878817500000002,
+      "passed": true
+    },
+    {
+      "id": "L3FD-c78065b331bfa5",
+      "part": "full",
+      "source_frames": [
+        57,
+        96
+      ],
+      "frames": 40,
+      "ssim_min": 0.98578,
+      "ssim_mean": 0.9880367750000001,
+      "passed": true
+    }
+  ]
+}

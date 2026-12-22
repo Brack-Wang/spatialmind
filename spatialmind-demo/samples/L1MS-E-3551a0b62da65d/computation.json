@@ -1,0 +1,4001 @@
+{
+  "id": "L1MS-E-3551a0b62da65d",
+  "kind": "reference_annotation_computation",
+  "recipe": {
+    "expression": "round(round(sum(dist(P[k], P[k + 1]) for k in range(len(P) - 1)) / (T1 - T0), 4), 3)",
+    "data": {
+      "P": [
+        [
+          9.89578628540039,
+          4.039647102355957,
+          0.03639005497097969
+        ],
+        [
+          10.479361534118652,
+          4.680347442626953,
+          0.034601014107465744
+        ],
+        [
+          11.017071723937988,
+          5.357560157775879,
+          0.039694301784038544
+        ],
+        [
+          11.485797882080078,
+          6.037257671356201,
+          0.04581911489367485
+        ],
+        [
+          11.938976287841797,
+          6.786254405975342,
+          0.04776876047253609
+        ],
+        [
+          12.342580795288086,
+          7.562721252441406,
+          0.054410357028245926
+        ],
+        [
+          12.698941230773926,
+          8.369933128356934,
+          0.06183640658855438
+        ],
+        [
+          13.013999938964844,
+          9.201395988464355,
+          0.07001988589763641
+        ],
+        [
+          13.284536361694336,
+          10.057446479797363,
+          0.09093029052019119
+        ],
+        [
+          13.51878547668457,
+          10.941872596740723,
+          0.10574360191822052
+        ],
+        [
+          13.71792221069336,
+          11.850678443908691,
+          0.11641578376293182
+        ],
+        [
+          13.884501457214355,
+          12.782453536987305,
+          0.12495443224906921
+        ],
+        [
+          14.022516250610352,
+          13.737370491027832,
+          0.1274292916059494
+        ],
+        [
+          14.131258964538574,
+          14.711129188537598,
+          0.1347612887620926
+        ],
+        [
+          14.217569351196289,
+          15.707037925720215,
+          0.1331048160791397
+        ],
+        [
+          14.28546142578125,
+          16.717187881469727,
+          0.13239531219005585
+        ],
+        [
+          14.338542938232422,
+          17.745210647583008,
+          0.13174070417881012
+        ],
+        [
+          14.372359275817871,
+          18.78795051574707,
+          0.13102824985980988
+        ],
+        [
+          14.392956733703613,
+          19.843263626098633,
+          0.13130562007427216
+        ],
+        [
+          14.401713371276855,
+          20.912670135498047,
+          0.13063189387321472
+        ],
+        [
+          14.40371036529541,
+          21.993322372436523,
+          0.13502834737300873
+        ],
+        [
+          14.395618438720703,
+          23.08717918395996,
+          0.13647879660129547
+        ],
+        [
+          14.384950637817383,
+          24.194772720336914,
+          0.13010238111019135
+        ],
+        [
+          14.371171951293945,
+          25.31516456604004,
+          0.12086789309978485
+        ],
+        [
+          14.35330581665039,
+          26.44657325744629,
+          0.11274037510156631
+        ],
+        [
+          14.335315704345703,
+          27.588077545166016,
+          0.10176499933004379
+        ],
+        [
+          14.31938362121582,
+          28.739620208740234,
+          0.08797268569469452
+        ],
+        [
+          14.30548095703125,
+          29.90329360961914,
+          0.07739271968603134
+        ],
+        [
+          14.295658111572266,
+          31.07253646850586,
+          0.06695660203695297
+        ],
+        [
+          14.290034294128418,
+          32.25065231323242,
+          0.05470910668373108
+        ],
+        [
+          14.292716026306152,
+          33.44111633300781,
+          0.03478004038333893
+        ],
+        [
+          14.303486824035645,
+          34.639461517333984,
+          0.014080919325351715
+        ],
+        [
+          14.324615478515625,
+          35.84677505493164,
+          -0.011329663917422295
+        ],
+        [
+          14.354072570800781,
+          37.05624008178711,
+          -0.03458697721362114
+        ],
+        [
+          14.391356468200684,
+          38.26482009887695,
+          -0.05674391984939575
+        ],
+        [
+          14.437698364257812,
+          39.47176742553711,
+          -0.07379519194364548
+        ],
+        [
+          14.496392250061035,
+          40.68000793457031,
+          -0.09664494544267654
+        ],
+        [
+          14.559123039245605,
+          41.88846206665039,
+          -0.12643025815486908
+        ],
+        [
+          14.6347074508667,
+          43.101234436035156,
+          -0.16096878051757812
+        ],
+        [
+          14.718330383300781,
+          44.309486389160156,
+          -0.18545430898666382
+        ],
+        [
+          14.81386661529541,
+          45.5090217590332,
+          -0.20390018820762634
+        ],
+        [
+          14.916267395019531,
+          46.70200729370117,
+          -0.24134665727615356
+        ],
+        [
+          15.025653839111328,
+          47.880123138427734,
+          -0.27591753005981445
+        ],
+        [
+          15.143377304077148,
+          49.04380416870117,
+          -0.30958592891693115
+        ],
+        [
+          15.270243644714355,
+          50.196048736572266,
+          -0.3472929894924164
+        ],
+        [
+          15.402804374694824,
+          51.33411407470703,
+          -0.38213279843330383
+        ],
+        [
+          15.541953086853027,
+          52.463218688964844,
+          -0.4210110604763031
+        ],
+        [
+          15.68421459197998,
+          53.58304977416992,
+          -0.4659900963306427
+        ],
+        [
+          15.829300880432129,
+          54.69470977783203,
+          -0.5100444555282593
+        ],
+        [
+          15.97932243347168,
+          55.795936584472656,
+          -0.5521931648254395
+        ],
+        [
+          16.13594627380371,
+          56.889278411865234,
+          -0.5973564982414246
+        ],
+        [
+          16.299560546875,
+          57.97446060180664,
+          -0.6425492167472839
+        ],
+        [
+          16.467031478881836,
+          59.05084991455078,
+          -0.6838126182556152
+        ],
+        [
+          16.642154693603516,
+          60.11874771118164,
+          -0.7261004447937012
+        ],
+        [
+          16.822513580322266,
+          61.177249908447266,
+          -0.7704459428787231
+        ],
+        [
+          17.002723693847656,
+          62.222530364990234,
+          -0.8140019178390503
+        ],
+        [
+          17.18980598449707,
+          63.25422286987305,
+          -0.8596552610397339
+        ],
+        [
+          17.374126434326172,
+          64.2708511352539,
+          -0.9085836410522461
+        ],
+        [
+          17.56378173828125,
+          65.27361297607422,
+          -0.9596437811851501
+        ],
+        [
+          17.75351905822754,
+          66.26092529296875,
+          -1.0149354934692383
+        ],
+        [
+          17.940242767333984,
+          67.22867584228516,
+          -1.064569354057312
+        ]
+      ],
+      "T0": 1553534121.0321143,
+      "T1": 1553534133.021822
+    },
+    "expect": 5.38,
+    "ndigits": 3,
+    "namespace": "math.* plus dist/sum/abs/min/max/len/range/sorted/round/atan2/degrees/radians",
+    "note": "P is the per-frame pose translation table of step 3 AT FULL PRECISION (the printed table is rounded to 0.1 mm). T0 and T1 are the raw sensor timestamps of the two window ends in epoch seconds, exactly as meta.per_frame_timestamp_s stores them. The quotient is rounded to 4 dp (what gold_trace stores) and then to 3 dp (what ships).",
+    "verified": true,
+    "recomputed_value": 5.38
+  },
+  "answer": {
+    "value": 5.38,
+    "unit": "m/s",
+    "letter": null,
+    "options": null,
+    "type": "numeric",
+    "grading": {
+      "rule": "abs(pred - value) <= tol_abs",
+      "tol_rel": 0.12,
+      "tol_rel_secondary": 0.06,
+      "tol_abs_floor": 0.2,
+      "tol_abs": 0.6457
+    }
+  },
+  "steps": [
+    {
+      "step": "locate",
+      "inputs": {
+        "subject": "ego (the camera vehicle)",
+        "sentence_as_shipped": "What is the average speed of the camera vehicle between 2.6 s and 14.6 s? Answer with a single number in m/s.",
+        "referring_record": "null on every item of this sub",
+        "vlm_calls_made": 0
+      },
+      "numbers": {
+        "n_referents": 0,
+        "consequence": "the object sub's twin gate, refutation gate and IoU evidence have no counterpart here; what replaces them is that the subject is unique by construction"
+      },
+      "out": "the ego track of this clip"
+    },
+    {
+      "step": "window",
+      "inputs": {
+        "strata_s": [
+          4.0,
+          8.0,
+          12.0
+        ],
+        "stratum_used_s": 12.0,
+        "stratum_rule": "stratified by unit index, not sampled: durs[(unit_index + w) % len(durs)]",
+        "start_draw": "one uniform draw in [0, n_frames - span); no rejection",
+        "video_clock": "i / fps, fps = meta.fps = 5",
+        "sensor_clock": "source/meta/waymo/segment-18286677872269962604_3520_000_3540_000_with_camera_labels.json -> per_frame_timestamp_s"
+      },
+      "numbers": {
+        "window_frames": [
+          13,
+          73
+        ],
+        "n_frames": 61,
+        "n_steps": 60,
+        "served_frames": [
+          0,
+          99
+        ],
+        "held_out_frames": [],
+        "printed_video_clock_s": [
+          2.6,
+          14.6
+        ],
+        "sensor_clock_s": [
+          2.59,
+          14.58
+        ],
+        "clock_skew_at_the_two_ends_s": [
+          0.01,
+          0.02
+        ],
+        "duration_printed_s": 12.0,
+        "duration_sensor_s": 11.9897,
+        "sensor_gap_s_min_median_max": [
+          0.19,
+          0.2,
+          0.2
+        ]
+      },
+      "out": "frames 13..73, 11.9897 s of sensor time"
+    },
+    {
+      "step": "read",
+      "inputs": {
+        "file": "source/pose/waymo/segment-18286677872269962604_3520_000_3540_000_with_camera_labels.npy",
+        "array_shape": "(n_frames, 4, 4), float64",
+        "rows_used": [
+          13,
+          73
+        ],
+        "element": "pose[k][0,3], pose[k][1,3], pose[k][2,3]",
+        "units": "metres",
+        "frame_of_reference": {
+          "name": "clip_local_ego_frame0_origin",
+          "meta_field": "meta.world_frame / meta.pose_convention",
+          "pose_convention": "frame0-normalized vehicle_to_clipworld_4x4 (pose[0]=I)",
+          "origin": "the ego vehicle at frame 0 of this clip (pose[0] = I)",
+          "to_absolute_waymo_world": "meta.T0_vehicle_to_waymoworld_4x4; the answer is invariant to that rigid map, so it is not applied"
+        },
+        "which_point_of_the_vehicle": {
+          "used": "the VEHICLE origin (the pose translation)",
+          "not_used": "the CAMERA centre, which sits at extrinsic_cam_to_vehicle_4x4[:3,3] = [1.5394, -0.0237, 2.116] m in the vehicle frame; step 5 integrates that instead and prints the difference"
+        }
+      },
+      "numbers": {
+        "n_points": 61,
+        "first_position_xyz_m": [
+          9.8958,
+          4.0396,
+          0.0364
+        ],
+        "last_position_xyz_m": [
+          17.9402,
+          67.2287,
+          -1.0646
+        ],
+        "per_frame": [
+          {
+            "frame": 13,
+            "t_sensor_s": 0.0,
+            "pose_translation_xyz_m": [
+              9.8958,
+              4.0396,
+              0.0364
+            ],
+            "step_to_next_m": 0.8666,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.3332
+          },
+          {
+            "frame": 14,
+            "t_sensor_s": 0.2,
+            "pose_translation_xyz_m": [
+              10.4794,
+              4.6803,
+              0.0346
+            ],
+            "step_to_next_m": 0.8647,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.3237
+          },
+          {
+            "frame": 15,
+            "t_sensor_s": 0.4,
+            "pose_translation_xyz_m": [
+              11.0171,
+              5.3576,
+              0.0397
+            ],
+            "step_to_next_m": 0.8257,
+            "dt_s": 0.19,
+            "step_speed_mps": 4.3457
+          },
+          {
+            "frame": 16,
+            "t_sensor_s": 0.59,
+            "pose_translation_xyz_m": [
+              11.4858,
+              6.0373,
+              0.0458
+            ],
+            "step_to_next_m": 0.8754,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.3771
+          },
+          {
+            "frame": 17,
+            "t_sensor_s": 0.79,
+            "pose_translation_xyz_m": [
+              11.939,
+              6.7863,
+              0.0478
+            ],
+            "step_to_next_m": 0.8751,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.3756
+          },
+          {
+            "frame": 18,
+            "t_sensor_s": 0.99,
+            "pose_translation_xyz_m": [
+              12.3426,
+              7.5627,
+              0.0544
+            ],
+            "step_to_next_m": 0.8824,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.4121
+          },
+          {
+            "frame": 19,
+            "t_sensor_s": 1.19,
+            "pose_translation_xyz_m": [
+              12.6989,
+              8.3699,
+              0.0618
+            ],
+            "step_to_next_m": 0.8892,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.446
+          },
+          {
+            "frame": 20,
+            "t_sensor_s": 1.39,
+            "pose_translation_xyz_m": [
+              13.014,
+              9.2014,
+              0.07
+            ],
+            "step_to_next_m": 0.898,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.4901
+          },
+          {
+            "frame": 21,
+            "t_sensor_s": 1.59,
+            "pose_translation_xyz_m": [
+              13.2845,
+              10.0574,
+              0.0909
+            ],
+            "step_to_next_m": 0.915,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.5752
+          },
+          {
+            "frame": 22,
+            "t_sensor_s": 1.79,
+            "pose_translation_xyz_m": [
+              13.5188,
+              10.9419,
+              0.1057
+            ],
+            "step_to_next_m": 0.9304,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.6522
+          },
+          {
+            "frame": 23,
+            "t_sensor_s": 1.99,
+            "pose_translation_xyz_m": [
+              13.7179,
+              11.8507,
+              0.1164
+            ],
+            "step_to_next_m": 0.9466,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.7329
+          },
+          {
+            "frame": 24,
+            "t_sensor_s": 2.19,
+            "pose_translation_xyz_m": [
+              13.8845,
+              12.7825,
+              0.125
+            ],
+            "step_to_next_m": 0.9648,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.8242
+          },
+          {
+            "frame": 25,
+            "t_sensor_s": 2.39,
+            "pose_translation_xyz_m": [
+              14.0225,
+              13.7374,
+              0.1274
+            ],
+            "step_to_next_m": 0.9798,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.8992
+          },
+          {
+            "frame": 26,
+            "t_sensor_s": 2.59,
+            "pose_translation_xyz_m": [
+              14.1313,
+              14.7111,
+              0.1348
+            ],
+            "step_to_next_m": 0.9996,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.9982
+          },
+          {
+            "frame": 27,
+            "t_sensor_s": 2.79,
+            "pose_translation_xyz_m": [
+              14.2176,
+              15.707,
+              0.1331
+            ],
+            "step_to_next_m": 1.0124,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.0622
+          },
+          {
+            "frame": 28,
+            "t_sensor_s": 2.99,
+            "pose_translation_xyz_m": [
+              14.2855,
+              16.7172,
+              0.1324
+            ],
+            "step_to_next_m": 1.0294,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.1471
+          },
+          {
+            "frame": 29,
+            "t_sensor_s": 3.19,
+            "pose_translation_xyz_m": [
+              14.3385,
+              17.7452,
+              0.1317
+            ],
+            "step_to_next_m": 1.0433,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.2166
+          },
+          {
+            "frame": 30,
+            "t_sensor_s": 3.39,
+            "pose_translation_xyz_m": [
+              14.3724,
+              18.788,
+              0.131
+            ],
+            "step_to_next_m": 1.0555,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.2777
+          },
+          {
+            "frame": 31,
+            "t_sensor_s": 3.59,
+            "pose_translation_xyz_m": [
+              14.393,
+              19.8433,
+              0.1313
+            ],
+            "step_to_next_m": 1.0694,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.3474
+          },
+          {
+            "frame": 32,
+            "t_sensor_s": 3.79,
+            "pose_translation_xyz_m": [
+              14.4017,
+              20.9127,
+              0.1306
+            ],
+            "step_to_next_m": 1.0807,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.4035
+          },
+          {
+            "frame": 33,
+            "t_sensor_s": 3.99,
+            "pose_translation_xyz_m": [
+              14.4037,
+              21.9933,
+              0.135
+            ],
+            "step_to_next_m": 1.0939,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.4696
+          },
+          {
+            "frame": 34,
+            "t_sensor_s": 4.19,
+            "pose_translation_xyz_m": [
+              14.3956,
+              23.0872,
+              0.1365
+            ],
+            "step_to_next_m": 1.1077,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.5385
+          },
+          {
+            "frame": 35,
+            "t_sensor_s": 4.3899,
+            "pose_translation_xyz_m": [
+              14.385,
+              24.1948,
+              0.1301
+            ],
+            "step_to_next_m": 1.1205,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.6028
+          },
+          {
+            "frame": 36,
+            "t_sensor_s": 4.5899,
+            "pose_translation_xyz_m": [
+              14.3712,
+              25.3152,
+              0.1209
+            ],
+            "step_to_next_m": 1.1316,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.6581
+          },
+          {
+            "frame": 37,
+            "t_sensor_s": 4.7899,
+            "pose_translation_xyz_m": [
+              14.3533,
+              26.4466,
+              0.1127
+            ],
+            "step_to_next_m": 1.1417,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.7087
+          },
+          {
+            "frame": 38,
+            "t_sensor_s": 4.9899,
+            "pose_translation_xyz_m": [
+              14.3353,
+              27.5881,
+              0.1018
+            ],
+            "step_to_next_m": 1.1517,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.7589
+          },
+          {
+            "frame": 39,
+            "t_sensor_s": 5.1899,
+            "pose_translation_xyz_m": [
+              14.3194,
+              28.7396,
+              0.088
+            ],
+            "step_to_next_m": 1.1638,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.8192
+          },
+          {
+            "frame": 40,
+            "t_sensor_s": 5.3899,
+            "pose_translation_xyz_m": [
+              14.3055,
+              29.9033,
+              0.0774
+            ],
+            "step_to_next_m": 1.1693,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.8468
+          },
+          {
+            "frame": 41,
+            "t_sensor_s": 5.5899,
+            "pose_translation_xyz_m": [
+              14.2957,
+              31.0725,
+              0.067
+            ],
+            "step_to_next_m": 1.1782,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.8911
+          },
+          {
+            "frame": 42,
+            "t_sensor_s": 5.7899,
+            "pose_translation_xyz_m": [
+              14.29,
+              32.2507,
+              0.0547
+            ],
+            "step_to_next_m": 1.1906,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.9533
+          },
+          {
+            "frame": 43,
+            "t_sensor_s": 5.9899,
+            "pose_translation_xyz_m": [
+              14.2927,
+              33.4411,
+              0.0348
+            ],
+            "step_to_next_m": 1.1986,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.993
+          },
+          {
+            "frame": 44,
+            "t_sensor_s": 6.1899,
+            "pose_translation_xyz_m": [
+              14.3035,
+              34.6395,
+              0.0141
+            ],
+            "step_to_next_m": 1.2078,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.039
+          },
+          {
+            "frame": 45,
+            "t_sensor_s": 6.3899,
+            "pose_translation_xyz_m": [
+              14.3246,
+              35.8468,
+              -0.0113
+            ],
+            "step_to_next_m": 1.21,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.0504
+          },
+          {
+            "frame": 46,
+            "t_sensor_s": 6.5899,
+            "pose_translation_xyz_m": [
+              14.3541,
+              37.0562,
+              -0.0346
+            ],
+            "step_to_next_m": 1.2094,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.047
+          },
+          {
+            "frame": 47,
+            "t_sensor_s": 6.7899,
+            "pose_translation_xyz_m": [
+              14.3914,
+              38.2648,
+              -0.0567
+            ],
+            "step_to_next_m": 1.208,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.04
+          },
+          {
+            "frame": 48,
+            "t_sensor_s": 6.9899,
+            "pose_translation_xyz_m": [
+              14.4377,
+              39.4718,
+              -0.0738
+            ],
+            "step_to_next_m": 1.2099,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.0496
+          },
+          {
+            "frame": 49,
+            "t_sensor_s": 7.1899,
+            "pose_translation_xyz_m": [
+              14.4964,
+              40.68,
+              -0.0966
+            ],
+            "step_to_next_m": 1.2104,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.0524
+          },
+          {
+            "frame": 50,
+            "t_sensor_s": 7.3898,
+            "pose_translation_xyz_m": [
+              14.5591,
+              41.8885,
+              -0.1264
+            ],
+            "step_to_next_m": 1.2156,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.0783
+          },
+          {
+            "frame": 51,
+            "t_sensor_s": 7.5898,
+            "pose_translation_xyz_m": [
+              14.6347,
+              43.1012,
+              -0.161
+            ],
+            "step_to_next_m": 1.2114,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.0571
+          },
+          {
+            "frame": 52,
+            "t_sensor_s": 7.7898,
+            "pose_translation_xyz_m": [
+              14.7183,
+              44.3095,
+              -0.1855
+            ],
+            "step_to_next_m": 1.2035,
+            "dt_s": 0.2,
+            "step_speed_mps": 6.0176
+          },
+          {
+            "frame": 53,
+            "t_sensor_s": 7.9898,
+            "pose_translation_xyz_m": [
+              14.8139,
+              45.509,
+              -0.2039
+            ],
+            "step_to_next_m": 1.198,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.99
+          },
+          {
+            "frame": 54,
+            "t_sensor_s": 8.1898,
+            "pose_translation_xyz_m": [
+              14.9163,
+              46.702,
+              -0.2413
+            ],
+            "step_to_next_m": 1.1837,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.9186
+          },
+          {
+            "frame": 55,
+            "t_sensor_s": 8.3898,
+            "pose_translation_xyz_m": [
+              15.0257,
+              47.8801,
+              -0.2759
+            ],
+            "step_to_next_m": 1.1701,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.8507
+          },
+          {
+            "frame": 56,
+            "t_sensor_s": 8.5898,
+            "pose_translation_xyz_m": [
+              15.1434,
+              49.0438,
+              -0.3096
+            ],
+            "step_to_next_m": 1.1598,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.7993
+          },
+          {
+            "frame": 57,
+            "t_sensor_s": 8.7898,
+            "pose_translation_xyz_m": [
+              15.2702,
+              50.196,
+              -0.3473
+            ],
+            "step_to_next_m": 1.1463,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.7316
+          },
+          {
+            "frame": 58,
+            "t_sensor_s": 8.9898,
+            "pose_translation_xyz_m": [
+              15.4028,
+              51.3341,
+              -0.3821
+            ],
+            "step_to_next_m": 1.1383,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.6917
+          },
+          {
+            "frame": 59,
+            "t_sensor_s": 9.1898,
+            "pose_translation_xyz_m": [
+              15.542,
+              52.4632,
+              -0.421
+            ],
+            "step_to_next_m": 1.1297,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.6488
+          },
+          {
+            "frame": 60,
+            "t_sensor_s": 9.3898,
+            "pose_translation_xyz_m": [
+              15.6842,
+              53.583,
+              -0.466
+            ],
+            "step_to_next_m": 1.122,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.6099
+          },
+          {
+            "frame": 61,
+            "t_sensor_s": 9.5898,
+            "pose_translation_xyz_m": [
+              15.8293,
+              54.6947,
+              -0.51
+            ],
+            "step_to_next_m": 1.1122,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.5612
+          },
+          {
+            "frame": 62,
+            "t_sensor_s": 9.7898,
+            "pose_translation_xyz_m": [
+              15.9793,
+              55.7959,
+              -0.5522
+            ],
+            "step_to_next_m": 1.1054,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.5273
+          },
+          {
+            "frame": 63,
+            "t_sensor_s": 9.9898,
+            "pose_translation_xyz_m": [
+              16.1359,
+              56.8893,
+              -0.5974
+            ],
+            "step_to_next_m": 1.0984,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.4921
+          },
+          {
+            "frame": 64,
+            "t_sensor_s": 10.1898,
+            "pose_translation_xyz_m": [
+              16.2996,
+              57.9745,
+              -0.6425
+            ],
+            "step_to_next_m": 1.0901,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.4508
+          },
+          {
+            "frame": 65,
+            "t_sensor_s": 10.3898,
+            "pose_translation_xyz_m": [
+              16.467,
+              59.0508,
+              -0.6838
+            ],
+            "step_to_next_m": 1.083,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.4151
+          },
+          {
+            "frame": 66,
+            "t_sensor_s": 10.5898,
+            "pose_translation_xyz_m": [
+              16.6422,
+              60.1187,
+              -0.7261
+            ],
+            "step_to_next_m": 1.0747,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.3735
+          },
+          {
+            "frame": 67,
+            "t_sensor_s": 10.7897,
+            "pose_translation_xyz_m": [
+              16.8225,
+              61.1772,
+              -0.7704
+            ],
+            "step_to_next_m": 1.0616,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.3082
+          },
+          {
+            "frame": 68,
+            "t_sensor_s": 10.9897,
+            "pose_translation_xyz_m": [
+              17.0027,
+              62.2225,
+              -0.814
+            ],
+            "step_to_next_m": 1.0495,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.2477
+          },
+          {
+            "frame": 69,
+            "t_sensor_s": 11.1897,
+            "pose_translation_xyz_m": [
+              17.1898,
+              63.2542,
+              -0.8597
+            ],
+            "step_to_next_m": 1.0344,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.1719
+          },
+          {
+            "frame": 70,
+            "t_sensor_s": 11.3897,
+            "pose_translation_xyz_m": [
+              17.3741,
+              64.2709,
+              -0.9086
+            ],
+            "step_to_next_m": 1.0218,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.1092
+          },
+          {
+            "frame": 71,
+            "t_sensor_s": 11.5897,
+            "pose_translation_xyz_m": [
+              17.5638,
+              65.2736,
+              -0.9596
+            ],
+            "step_to_next_m": 1.0069,
+            "dt_s": 0.2,
+            "step_speed_mps": 5.0346
+          },
+          {
+            "frame": 72,
+            "t_sensor_s": 11.7897,
+            "pose_translation_xyz_m": [
+              17.7535,
+              66.2609,
+              -1.0149
+            ],
+            "step_to_next_m": 0.9868,
+            "dt_s": 0.2,
+            "step_speed_mps": 4.9344
+          },
+          {
+            "frame": 73,
+            "t_sensor_s": 11.9897,
+            "pose_translation_xyz_m": [
+              17.9402,
+              67.2287,
+              -1.0646
+            ]
+          }
+        ],
+        "per_step_formula": "s[k] = ||P[k+1] - P[k]||_2   (3-D euclidean, metres)",
+        "path_m": 64.5105,
+        "chord_m": 63.7085,
+        "elapsed_s": 11.9897,
+        "step_stats_mps": {
+          "min": 4.3237,
+          "median": 5.4809,
+          "max": 6.0783,
+          "max_over_median": 1.109
+        }
+      },
+      "out": {
+        "P": "61 world-frame points, frames 13..73",
+        "elapsed_s": 11.9897
+      }
+    },
+    {
+      "step": "compute",
+      "inputs": {
+        "P": "step 3",
+        "t[i0], t[i1]": "meta.per_frame_timestamp_s[13], [73]"
+      },
+      "numbers": {
+        "formula": "answer_mps = round(round(path_m / elapsed_s, 4), 3)",
+        "n_terms": 60,
+        "first_three_step_m": [
+          0.8666,
+          0.8647,
+          0.8257
+        ],
+        "last_three_step_m": [
+          1.0218,
+          1.0069,
+          0.9868
+        ],
+        "path_m": 64.5105,
+        "elapsed_s": 11.9897,
+        "arithmetic": "64.5105 m / 11.9897 s = 5.3805 m/s",
+        "answer_mps": 5.38,
+        "average_is_true_at_this_fraction_of_the_window": 0.683
+      },
+      "out": {
+        "answer_mps": 5.38,
+        "unit": "m/s"
+      }
+    },
+    {
+      "step": "rivals",
+      "inputs": {
+        "same_window": [
+          13,
+          73
+        ],
+        "same_files": "step 3"
+      },
+      "numbers": {
+        "gold_mps": 5.38,
+        "tolerance_mps": 0.6457,
+        "readings": [
+          {
+            "reading": "straight line start->end instead of the route travelled",
+            "value_mps": 5.3136,
+            "delta_vs_gold_mps": -0.0669,
+            "inside_tolerance": true
+          },
+          {
+            "reading": "divide by the NOMINAL clock (n_steps / fps = 12.000 s)",
+            "value_mps": 5.3759,
+            "delta_vs_gold_mps": -0.0046,
+            "inside_tolerance": true
+          },
+          {
+            "reading": "integrate the HORIZONTAL path only (x, y), which is what the shared 2-D pose helper returns",
+            "value_mps": 5.3787,
+            "delta_vs_gold_mps": -0.0018,
+            "relative": 0.00033
+          },
+          {
+            "reading": "track the CAMERA centre instead of the vehicle origin (a different point of the same rigid body: p_cam(k) = pose[k] @ [E[:3,3], 1])",
+            "value_mps": 5.3916,
+            "delta_vs_gold_mps": 0.0111,
+            "inside_tolerance": true,
+            "why_it_differs": "the two points coincide only while the vehicle drives straight; a yaw rate turns the lever arm into extra path"
+          },
+          {
+            "reading": "v2's convention: mean(meta.per_frame_speed_mps[i0..i1]) -- a mean over FRAMES of an instantaneous field, which is not time-weighted because the sensor gaps are not uniform",
+            "value_mps": 5.3692,
+            "delta_vs_gold_mps": -0.0113,
+            "relative": 0.0021,
+            "gate": "the window is dropped only if this disagrees by > 10% AND > 0.15 m/s; measured here 0.0113 m/s",
+            "status": "an INDEPENDENT source -- pose and per_frame_speed_mps are separate exports, so unlike the object sub this cross-check is a second opinion"
+          },
+          {
+            "reading": "read the speed at ONE instant (the middle of the window) and call it the average",
+            "value_mps": 5.972,
+            "delta_vs_gold_mps": 0.5915,
+            "inside_tolerance": true,
+            "why_it_is_published_and_not_gated": "on this corpus 'the average speed over 4-12 s' is very nearly 'the speed at any instant you like'. Gating it would hand an attacker the complementary rule 'the instantaneous speed is never the answer'; the fix is corpus design (windows with genuine speed variation)"
+          }
+        ]
+      },
+      "out": "how far each rival reading lands from the shipped gold"
+    },
+    {
+      "step": "scoring",
+      "inputs": {
+        "tol_rel": 0.12,
+        "tol_abs_floor_mps": 0.2,
+        "tol_rel_secondary": 0.06
+      },
+      "numbers": {
+        "formula": "correct iff |answer - gold| <= max(0.20, 0.12 * |gold|)",
+        "tol_abs_mps": 0.6457,
+        "which_term_binds": "the 12% relative term",
+        "accepted_interval_mps": [
+          4.734,
+          6.026
+        ],
+        "secondary_tolerance_mps": 0.3228,
+        "blind_shortcuts": {
+          "zero_parked": 0.0,
+          "const_8mps": 8.0,
+          "corpus_median_loo": 6.705,
+          "corpus_mean_loo": 8.274,
+          "duration_fit_loo": 8.141,
+          "t0_fit_loo": 8.264,
+          "speed_at_t0": 4.309,
+          "speed_at_mid": 5.972,
+          "speed_at_t1": 4.891,
+          "endpoint_mean": 4.6,
+          "chord_over_duration": 5.3136
+        },
+        "blind_shortcut_needs": {
+          "zero_parked": "no_video",
+          "const_8mps": "no_video",
+          "corpus_median_loo": "no_video",
+          "corpus_mean_loo": "no_video",
+          "duration_fit_loo": "no_video",
+          "t0_fit_loo": "no_video",
+          "speed_at_t0": "video_one_instant",
+          "speed_at_mid": "video_one_instant",
+          "speed_at_t1": "video_one_instant",
+          "endpoint_mean": "endpoints_only",
+          "chord_over_duration": "endpoints_only"
+        },
+        "blind_hits": [
+          "chord_over_duration",
+          "speed_at_mid",
+          "speed_at_t1"
+        ],
+        "blind_hits_without_watching_anything": [],
+        "leak_warning": "tol.tol_abs / tol.tol_rel recovers answer_numeric to 0.01 m/s whenever the 0.20 floor is not binding. Ship only `solver_visible`; the tolerance is a GRADING rule, not a question field."
+      },
+      "out": "pass/fail for one item"
+    }
+  ],
+  "camera": {
+    "width": 1920,
+    "height": 1280,
+    "camera": "FRONT",
+    "intrinsic_9": [
+      2060.1425931120934,
+      2060.1425931120934,
+      975.5965057143899,
+      630.853334844486,
+      0.04141289654300018,
+      -0.33489740041263666,
+      0.0005022866894809016,
+      -0.0009337226533304631,
+      0.0
+    ],
+    "intrinsic_note": "[f_u,f_v,c_u,c_v,k1,k2,p1,p2,k3]",
+    "K": [
+      [
+        2060.1425931120934,
+        0.0,
+        975.5965057143899
+      ],
+      [
+        0.0,
+        2060.1425931120934,
+        630.853334844486
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion": [
+      0.04141289654300018,
+      -0.33489740041263666,
+      0.0005022866894809016,
+      -0.0009337226533304631,
+      0.0
+    ],
+    "extrinsic_cam_to_vehicle_4x4": [
+      0.9999790376291948,
+      0.0045643569339703614,
+      -0.004592488211072773,
+      1.5393679168564702,
+      -0.004561049760530192,
+      0.9999893316554864,
+      0.0007303425877435168,
+      -0.023691101834458727,
+      0.004595772761080904,
+      -0.0007093807107760264,
+      0.9999891877674156,
+      2.116014704116658,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "pose_world_from_vehicle_4x4": {
+      "source_frames": [
+        0,
+        99
+      ],
+      "rows": [
+        [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.998113,
+            -0.061406,
+            -0.000653,
+            0.843399
+          ],
+          [
+            0.061402,
+            0.998097,
+            -0.005647,
+            0.019201
+          ],
+          [
+            0.000999,
+            0.005596,
+            0.999984,
+            -0.002419
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.992581,
+            -0.12152,
+            -0.004031,
+            1.688258
+          ],
+          [
+            0.121485,
+            0.99256,
+            -0.008158,
+            0.091907
+          ],
+          [
+            0.004992,
+            0.007608,
+            0.999959,
+            -0.006013
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.983401,
+            -0.181259,
+            -0.008235,
+            2.526102
+          ],
+          [
+            0.181221,
+            0.983429,
+            -0.005107,
+            0.214758
+          ],
+          [
+            0.009024,
+            0.00353,
+            0.999953,
+            -0.004943
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.9711,
+            -0.238518,
+            -0.008556,
+            3.354748
+          ],
+          [
+            0.238482,
+            0.971134,
+            -0.00508,
+            0.388874
+          ],
+          [
+            0.00952,
+            0.002893,
+            0.99995,
+            0.002775
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.955827,
+            -0.293892,
+            -0.004653,
+            4.169598
+          ],
+          [
+            0.293879,
+            0.955837,
+            -0.003371,
+            0.604581
+          ],
+          [
+            0.005438,
+            0.001854,
+            0.999983,
+            0.014921
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.937317,
+            -0.34843,
+            -0.005734,
+            4.970242
+          ],
+          [
+            0.348434,
+            0.937333,
+            -0.000405,
+            0.873419
+          ],
+          [
+            0.005515,
+            -0.001618,
+            0.999983,
+            0.020659
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.916006,
+            -0.401145,
+            -0.003858,
+            5.713428
+          ],
+          [
+            0.401155,
+            0.916008,
+            0.002209,
+            1.167365
+          ],
+          [
+            0.002648,
+            -0.003571,
+            0.99999,
+            0.027939
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.888898,
+            -0.458087,
+            -0.004136,
+            6.479821
+          ],
+          [
+            0.458094,
+            0.888903,
+            0.001017,
+            1.524369
+          ],
+          [
+            0.003211,
+            -0.002799,
+            0.999991,
+            0.028516
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.857317,
+            -0.514769,
+            -0.004516,
+            7.219079
+          ],
+          [
+            0.514782,
+            0.857316,
+            0.002745,
+            1.930111
+          ],
+          [
+            0.002459,
+            -0.004678,
+            0.999986,
+            0.032434
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.821579,
+            -0.570045,
+            -0.007524,
+            7.93514
+          ],
+          [
+            0.570094,
+            0.821512,
+            0.010515,
+            2.383641
+          ],
+          [
+            0.000187,
+            -0.012928,
+            0.999916,
+            0.037738
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.782464,
+            -0.622506,
+            -0.01535,
+            8.623927
+          ],
+          [
+            0.622687,
+            0.782346,
+            0.014007,
+            2.890686
+          ],
+          [
+            0.00329,
+            -0.020518,
+            0.999784,
+            0.034458
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.738944,
+            -0.673487,
+            -0.019409,
+            9.280698
+          ],
+          [
+            0.67374,
+            0.738865,
+            0.012358,
+            3.442482
+          ],
+          [
+            0.006018,
+            -0.022209,
+            0.999735,
+            0.032381
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.692384,
+            -0.721293,
+            -0.01843,
+            9.895786
+          ],
+          [
+            0.721512,
+            0.692316,
+            0.010879,
+            4.039647
+          ],
+          [
+            0.004913,
+            -0.02083,
+            0.999771,
+            0.03639
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.643086,
+            -0.765455,
+            -0.022757,
+            10.479362
+          ],
+          [
+            0.765744,
+            0.643099,
+            0.007754,
+            4.680347
+          ],
+          [
+            0.008699,
+            -0.022412,
+            0.999711,
+            0.034601
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.590047,
+            -0.806904,
+            -0.027393,
+            11.017072
+          ],
+          [
+            0.807308,
+            0.590079,
+            0.007765,
+            5.35756
+          ],
+          [
+            0.009899,
+            -0.026696,
+            0.999595,
+            0.039694
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.538473,
+            -0.842222,
+            -0.026638,
+            11.485798
+          ],
+          [
+            0.842597,
+            0.538505,
+            0.006562,
+            6.037258
+          ],
+          [
+            0.008818,
+            -0.025979,
+            0.999624,
+            0.045819
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.483329,
+            -0.875087,
+            -0.024807,
+            11.938976
+          ],
+          [
+            0.875357,
+            0.483477,
+            3.5e-05,
+            6.786254
+          ],
+          [
+            0.011963,
+            -0.021731,
+            0.999692,
+            0.047769
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.428035,
+            -0.903445,
+            -0.023965,
+            12.342581
+          ],
+          [
+            0.90367,
+            0.42822,
+            -0.002951,
+            7.562721
+          ],
+          [
+            0.012928,
+            -0.020393,
+            0.999708,
+            0.05441
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.373476,
+            -0.927287,
+            -0.025569,
+            12.698941
+          ],
+          [
+            0.92752,
+            0.373729,
+            -0.005755,
+            8.369933
+          ],
+          [
+            0.014892,
+            -0.021566,
+            0.999656,
+            0.061836
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.320835,
+            -0.946729,
+            -0.027734,
+            13.014
+          ],
+          [
+            0.94695,
+            0.321213,
+            -0.010378,
+            9.201396
+          ],
+          [
+            0.018734,
+            -0.022933,
+            0.999561,
+            0.07002
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.272476,
+            -0.961812,
+            -0.025967,
+            13.284536
+          ],
+          [
+            0.962066,
+            0.272732,
+            -0.006834,
+            10.057446
+          ],
+          [
+            0.013655,
+            -0.02312,
+            0.999639,
+            0.09093
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.229005,
+            -0.973092,
+            -0.025473,
+            13.518785
+          ],
+          [
+            0.973379,
+            0.22917,
+            -0.003716,
+            10.941873
+          ],
+          [
+            0.009453,
+            -0.023944,
+            0.999669,
+            0.105744
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.189194,
+            -0.981595,
+            -0.026001,
+            13.717922
+          ],
+          [
+            0.981915,
+            0.189309,
+            -0.002008,
+            11.850678
+          ],
+          [
+            0.006893,
+            -0.025151,
+            0.99966,
+            0.116416
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.153718,
+            -0.987758,
+            -0.026557,
+            13.884501
+          ],
+          [
+            0.988107,
+            0.15377,
+            0.000109,
+            12.782454
+          ],
+          [
+            0.003976,
+            -0.026258,
+            0.999647,
+            0.124954
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.121628,
+            -0.992215,
+            -0.02676,
+            14.022516
+          ],
+          [
+            0.992569,
+            0.121681,
+            -0.000323,
+            13.73737
+          ],
+          [
+            0.003576,
+            -0.026522,
+            0.999642,
+            0.127429
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.095852,
+            -0.994954,
+            -0.029663,
+            14.131259
+          ],
+          [
+            0.995395,
+            0.095801,
+            0.003162,
+            14.711129
+          ],
+          [
+            -0.000304,
+            -0.029829,
+            0.999555,
+            0.134761
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.074645,
+            -0.996715,
+            -0.031422,
+            14.217569
+          ],
+          [
+            0.99721,
+            0.074604,
+            0.002459,
+            15.707038
+          ],
+          [
+            -0.000106,
+            -0.031518,
+            0.999503,
+            0.133105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.057045,
+            -0.997926,
+            -0.029822,
+            14.285461
+          ],
+          [
+            0.998372,
+            0.057012,
+            0.001954,
+            16.717188
+          ],
+          [
+            -0.00025,
+            -0.029885,
+            0.999553,
+            0.132395
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.039525,
+            -0.998693,
+            -0.032418,
+            14.338543
+          ],
+          [
+            0.999218,
+            0.039488,
+            0.001775,
+            17.745211
+          ],
+          [
+            -0.000492,
+            -0.032462,
+            0.999473,
+            0.131741
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.024947,
+            -0.998953,
+            -0.038342,
+            14.372359
+          ],
+          [
+            0.999689,
+            0.024946,
+            0.000504,
+            18.787951
+          ],
+          [
+            0.000453,
+            -0.038343,
+            0.999265,
+            0.131028
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.013542,
+            -0.999094,
+            -0.040339,
+            14.392957
+          ],
+          [
+            0.999908,
+            0.013543,
+            0.000256,
+            19.843264
+          ],
+          [
+            0.00029,
+            -0.040339,
+            0.999186,
+            0.131306
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.004712,
+            -0.999223,
+            -0.039137,
+            14.401713
+          ],
+          [
+            0.999988,
+            0.004748,
+            -0.000841,
+            20.91267
+          ],
+          [
+            0.001026,
+            -0.039132,
+            0.999233,
+            0.130632
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.002435,
+            -0.99923,
+            -0.03915,
+            14.40371
+          ],
+          [
+            0.999995,
+            -0.00251,
+            0.001858,
+            21.993322
+          ],
+          [
+            -0.001955,
+            -0.039145,
+            0.999232,
+            0.135028
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.00736,
+            -0.999144,
+            -0.040701,
+            14.395618
+          ],
+          [
+            0.999955,
+            -0.0076,
+            0.00575,
+            23.087179
+          ],
+          [
+            -0.006054,
+            -0.040657,
+            0.999155,
+            0.136479
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.011451,
+            -0.999261,
+            -0.036691,
+            14.384951
+          ],
+          [
+            0.999901,
+            -0.011741,
+            0.007703,
+            24.194773
+          ],
+          [
+            -0.008128,
+            -0.036599,
+            0.999297,
+            0.130102
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.014417,
+            -0.999379,
+            -0.032164,
+            14.371172
+          ],
+          [
+            0.99986,
+            -0.014682,
+            0.007992,
+            25.315165
+          ],
+          [
+            -0.008459,
+            -0.032044,
+            0.999451,
+            0.120868
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.015168,
+            -0.9993,
+            -0.03421,
+            14.353306
+          ],
+          [
+            0.99984,
+            -0.015485,
+            0.009002,
+            26.446573
+          ],
+          [
+            -0.009525,
+            -0.034068,
+            0.999374,
+            0.11274
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.014573,
+            -0.999464,
+            -0.029329,
+            14.335316
+          ],
+          [
+            0.999835,
+            -0.014885,
+            0.010428,
+            27.588078
+          ],
+          [
+            -0.010859,
+            -0.029172,
+            0.999515,
+            0.101765
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.012655,
+            -0.999584,
+            -0.025927,
+            14.319384
+          ],
+          [
+            0.99986,
+            -0.012934,
+            0.010595,
+            28.73962
+          ],
+          [
+            -0.010926,
+            -0.025789,
+            0.999608,
+            0.087973
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.009968,
+            -0.999492,
+            -0.030269,
+            14.305481
+          ],
+          [
+            0.999888,
+            -0.010301,
+            0.010868,
+            29.903294
+          ],
+          [
+            -0.011174,
+            -0.030157,
+            0.999483,
+            0.077393
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -0.005422,
+            -0.999498,
+            -0.031222,
+            14.295658
+          ],
+          [
+            0.999888,
+            -0.005855,
+            0.013808,
+            31.072536
+          ],
+          [
+            -0.013984,
+            -0.031143,
+            0.999417,
+            0.066957
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.000575,
+            -0.999506,
+            -0.03143,
+            14.290034
+          ],
+          [
+            0.999843,
+            1.7e-05,
+            0.01774,
+            32.250652
+          ],
+          [
+            -0.017731,
+            -0.031436,
+            0.999348,
+            0.054709
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.007681,
+            -0.999426,
+            -0.033009,
+            14.292716
+          ],
+          [
+            0.999794,
+            0.007056,
+            0.019022,
+            33.441116
+          ],
+          [
+            -0.018778,
+            -0.033148,
+            0.999274,
+            0.03478
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.014894,
+            -0.999305,
+            -0.034171,
+            14.303487
+          ],
+          [
+            0.999677,
+            0.014178,
+            0.021091,
+            34.639462
+          ],
+          [
+            -0.020591,
+            -0.034474,
+            0.999193,
+            0.014081
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.022344,
+            -0.999164,
+            -0.034221,
+            14.324615
+          ],
+          [
+            0.999571,
+            0.021678,
+            0.019709,
+            35.846775
+          ],
+          [
+            -0.018951,
+            -0.034647,
+            0.99922,
+            -0.01133
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.029708,
+            -0.998968,
+            -0.03437,
+            14.354073
+          ],
+          [
+            0.999395,
+            0.029064,
+            0.019098,
+            37.05624
+          ],
+          [
+            -0.01808,
+            -0.034916,
+            0.999227,
+            -0.034587
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.03689,
+            -0.9987,
+            -0.035176,
+            14.391356
+          ],
+          [
+            0.999158,
+            0.036228,
+            0.019278,
+            38.26482
+          ],
+          [
+            -0.017979,
+            -0.035858,
+            0.999195,
+            -0.056744
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.045078,
+            -0.998319,
+            -0.036441,
+            14.437698
+          ],
+          [
+            0.998746,
+            0.044241,
+            0.023446,
+            39.471767
+          ],
+          [
+            -0.021795,
+            -0.037452,
+            0.999061,
+            -0.073795
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.052966,
+            -0.9978,
+            -0.039882,
+            14.496392
+          ],
+          [
+            0.998282,
+            0.051905,
+            0.02717,
+            40.680008
+          ],
+          [
+            -0.025041,
+            -0.041252,
+            0.998835,
+            -0.096645
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.061104,
+            -0.997296,
+            -0.040828,
+            14.559123
+          ],
+          [
+            0.997801,
+            0.059979,
+            0.028221,
+            41.888462
+          ],
+          [
+            -0.025696,
+            -0.042463,
+            0.998768,
+            -0.12643
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.068321,
+            -0.99695,
+            -0.037722,
+            14.634707
+          ],
+          [
+            0.997428,
+            0.067435,
+            0.024285,
+            43.101234
+          ],
+          [
+            -0.021668,
+            -0.039284,
+            0.998993,
+            -0.160969
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.077027,
+            -0.996261,
+            -0.039118,
+            14.71833
+          ],
+          [
+            0.996775,
+            0.076062,
+            0.02558,
+            44.309486
+          ],
+          [
+            -0.022509,
+            -0.040962,
+            0.998907,
+            -0.185454
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.084371,
+            -0.995625,
+            -0.040155,
+            14.813867
+          ],
+          [
+            0.995972,
+            0.083035,
+            0.033848,
+            45.509022
+          ],
+          [
+            -0.030366,
+            -0.042849,
+            0.99862,
+            -0.2039
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.09229,
+            -0.995024,
+            -0.037561,
+            14.916267
+          ],
+          [
+            0.995269,
+            0.091031,
+            0.033945,
+            46.702007
+          ],
+          [
+            -0.030357,
+            -0.040516,
+            0.998718,
+            -0.241347
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.100302,
+            -0.994275,
+            -0.036822,
+            15.025654
+          ],
+          [
+            0.994479,
+            0.099039,
+            0.034672,
+            47.880123
+          ],
+          [
+            -0.030827,
+            -0.040096,
+            0.99872,
+            -0.275918
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.108323,
+            -0.993404,
+            -0.03761,
+            15.143377
+          ],
+          [
+            0.99357,
+            0.106933,
+            0.037194,
+            49.043804
+          ],
+          [
+            -0.032927,
+            -0.041397,
+            0.9986,
+            -0.309586
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.115463,
+            -0.992668,
+            -0.03575,
+            15.270244
+          ],
+          [
+            0.992753,
+            0.114116,
+            0.03767,
+            50.196049
+          ],
+          [
+            -0.033314,
+            -0.039841,
+            0.998651,
+            -0.347293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.121576,
+            -0.991991,
+            -0.034258,
+            15.402804
+          ],
+          [
+            0.991907,
+            0.120149,
+            0.041034,
+            51.334114
+          ],
+          [
+            -0.036589,
+            -0.038969,
+            0.99857,
+            -0.382133
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.125778,
+            -0.9915,
+            -0.033279,
+            15.541953
+          ],
+          [
+            0.991275,
+            0.124275,
+            0.043919,
+            52.463219
+          ],
+          [
+            -0.03941,
+            -0.038512,
+            0.998481,
+            -0.421011
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.130427,
+            -0.990945,
+            -0.031899,
+            15.684215
+          ],
+          [
+            0.990688,
+            0.128991,
+            0.043573,
+            53.58305
+          ],
+          [
+            -0.039064,
+            -0.037285,
+            0.998541,
+            -0.46599
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.135076,
+            -0.990339,
+            -0.031351,
+            15.829301
+          ],
+          [
+            0.990071,
+            0.133661,
+            0.043521,
+            54.69471
+          ],
+          [
+            -0.03891,
+            -0.036918,
+            0.99856,
+            -0.510044
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.141153,
+            -0.989572,
+            -0.028701,
+            15.979322
+          ],
+          [
+            0.989168,
+            0.139797,
+            0.04475,
+            55.795937
+          ],
+          [
+            -0.040271,
+            -0.034706,
+            0.998586,
+            -0.552193
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.147405,
+            -0.988741,
+            -0.025734,
+            16.135946
+          ],
+          [
+            0.988251,
+            0.14617,
+            0.04465,
+            56.889278
+          ],
+          [
+            -0.040386,
+            -0.032013,
+            0.998671,
+            -0.597356
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.153553,
+            -0.987837,
+            -0.024488,
+            16.299561
+          ],
+          [
+            0.987337,
+            0.152382,
+            0.044099,
+            57.974461
+          ],
+          [
+            -0.039831,
+            -0.030949,
+            0.998727,
+            -0.642549
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.159421,
+            -0.986888,
+            -0.025262,
+            16.467031
+          ],
+          [
+            0.986359,
+            0.158168,
+            0.045598,
+            59.05085
+          ],
+          [
+            -0.041005,
+            -0.032186,
+            0.99864,
+            -0.683813
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.165194,
+            -0.985971,
+            -0.023912,
+            16.642155
+          ],
+          [
+            0.9853,
+            0.163914,
+            0.048116,
+            60.118748
+          ],
+          [
+            -0.043521,
+            -0.031509,
+            0.998555,
+            -0.7261
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.170764,
+            -0.984966,
+            -0.026112,
+            16.822514
+          ],
+          [
+            0.984306,
+            0.169332,
+            0.049677,
+            61.17725
+          ],
+          [
+            -0.044508,
+            -0.034186,
+            0.998424,
+            -0.770446
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.176896,
+            -0.983625,
+            -0.034501,
+            17.002724
+          ],
+          [
+            0.983133,
+            0.174936,
+            0.053356,
+            62.22253
+          ],
+          [
+            -0.046446,
+            -0.043358,
+            0.997979,
+            -0.814002
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.18142,
+            -0.982714,
+            -0.036878,
+            17.189806
+          ],
+          [
+            0.982199,
+            0.179214,
+            0.056273,
+            63.254223
+          ],
+          [
+            -0.048691,
+            -0.046431,
+            0.997734,
+            -0.859655
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.186314,
+            -0.981752,
+            -0.038083,
+            17.374126
+          ],
+          [
+            0.981199,
+            0.183942,
+            0.058429,
+            64.270851
+          ],
+          [
+            -0.050357,
+            -0.048253,
+            0.997565,
+            -0.908584
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.1896,
+            -0.980933,
+            -0.042685,
+            17.563782
+          ],
+          [
+            0.98061,
+            0.186986,
+            0.058653,
+            65.273613
+          ],
+          [
+            -0.049553,
+            -0.052977,
+            0.997366,
+            -0.959644
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.19222,
+            -0.980506,
+            -0.040738,
+            17.753519
+          ],
+          [
+            0.980323,
+            0.189952,
+            0.053711,
+            66.260925
+          ],
+          [
+            -0.044926,
+            -0.050261,
+            0.997725,
+            -1.014935
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.193618,
+            -0.980529,
+            -0.032772,
+            17.940243
+          ],
+          [
+            0.980204,
+            0.19193,
+            0.048602,
+            67.228676
+          ],
+          [
+            -0.041366,
+            -0.041534,
+            0.99828,
+            -1.064569
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.195782,
+            -0.980306,
+            -0.025866,
+            18.127087
+          ],
+          [
+            0.979714,
+            0.194377,
+            0.048765,
+            68.173973
+          ],
+          [
+            -0.042777,
+            -0.034889,
+            0.998475,
+            -1.103538
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.197284,
+            -0.980046,
+            -0.024264,
+            18.31214
+          ],
+          [
+            0.979392,
+            0.19594,
+            0.04897,
+            69.100349
+          ],
+          [
+            -0.043239,
+            -0.033425,
+            0.998505,
+            -1.144818
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.199168,
+            -0.979759,
+            -0.020127,
+            18.492832
+          ],
+          [
+            0.978821,
+            0.197902,
+            0.052379,
+            70.005669
+          ],
+          [
+            -0.047335,
+            -0.030133,
+            0.998424,
+            -1.180483
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.200578,
+            -0.979571,
+            -0.014439,
+            18.676493
+          ],
+          [
+            0.978406,
+            0.199545,
+            0.053887,
+            70.896263
+          ],
+          [
+            -0.049905,
+            -0.024936,
+            0.998443,
+            -1.222326
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.203857,
+            -0.978929,
+            -0.011838,
+            18.855553
+          ],
+          [
+            0.9777,
+            0.202948,
+            0.053981,
+            71.777184
+          ],
+          [
+            -0.050441,
+            -0.022579,
+            0.998472,
+            -1.266389
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.207881,
+            -0.978087,
+            -0.011475,
+            19.03788
+          ],
+          [
+            0.976591,
+            0.206872,
+            0.058943,
+            72.644066
+          ],
+          [
+            -0.055278,
+            -0.023459,
+            0.998195,
+            -1.305611
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.213769,
+            -0.976795,
+            -0.013173,
+            19.222132
+          ],
+          [
+            0.975296,
+            0.212633,
+            0.05988,
+            73.504593
+          ],
+          [
+            -0.05569,
+            -0.025648,
+            0.998119,
+            -1.353899
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.220298,
+            -0.975352,
+            -0.012515,
+            19.410627
+          ],
+          [
+            0.973706,
+            0.219127,
+            0.062287,
+            74.353928
+          ],
+          [
+            -0.05801,
+            -0.025908,
+            0.99798,
+            -1.399303
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.228948,
+            -0.973403,
+            -0.008291,
+            19.601429
+          ],
+          [
+            0.971466,
+            0.227934,
+            0.065566,
+            75.190987
+          ],
+          [
+            -0.061933,
+            -0.023065,
+            0.997814,
+            -1.445851
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.239352,
+            -0.970894,
+            -0.008729,
+            19.799667
+          ],
+          [
+            0.968938,
+            0.238275,
+            0.066209,
+            76.017548
+          ],
+          [
+            -0.062202,
+            -0.024305,
+            0.997768,
+            -1.497456
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.253133,
+            -0.967369,
+            -0.011034,
+            20.002262
+          ],
+          [
+            0.965231,
+            0.251772,
+            0.070282,
+            76.829506
+          ],
+          [
+            -0.065211,
+            -0.028441,
+            0.997466,
+            -1.545212
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.271206,
+            -0.96248,
+            -0.008888,
+            20.217489
+          ],
+          [
+            0.960348,
+            0.269962,
+            0.069652,
+            77.628242
+          ],
+          [
+            -0.064639,
+            -0.027426,
+            0.997532,
+            -1.59999
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.293599,
+            -0.955919,
+            -0.00441,
+            20.44562
+          ],
+          [
+            0.953976,
+            0.292701,
+            0.065231,
+            78.410172
+          ],
+          [
+            -0.061064,
+            -0.023359,
+            0.99786,
+            -1.656842
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.319053,
+            -0.947735,
+            -0.001708,
+            20.686634
+          ],
+          [
+            0.94569,
+            0.318245,
+            0.066259,
+            79.172813
+          ],
+          [
+            -0.062253,
+            -0.022755,
+            0.997801,
+            -1.703785
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.348537,
+            -0.937288,
+            -0.003627,
+            20.947172
+          ],
+          [
+            0.935405,
+            0.347586,
+            0.064819,
+            79.919609
+          ],
+          [
+            -0.059493,
+            -0.025985,
+            0.99789,
+            -1.755691
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.380497,
+            -0.92478,
+            0.002121,
+            21.228479
+          ],
+          [
+            0.922945,
+            0.379885,
+            0.062128,
+            80.645233
+          ],
+          [
+            -0.05826,
+            -0.021682,
+            0.998066,
+            -1.802608
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.415974,
+            -0.909324,
+            0.009722,
+            21.530064
+          ],
+          [
+            0.907446,
+            0.415764,
+            0.060681,
+            81.34668
+          ],
+          [
+            -0.059221,
+            -0.016419,
+            0.99811,
+            -1.846605
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.457128,
+            -0.889364,
+            0.008098,
+            21.855965
+          ],
+          [
+            0.887657,
+            0.456783,
+            0.058436,
+            82.024155
+          ],
+          [
+            -0.05567,
+            -0.019525,
+            0.998258,
+            -1.894601
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.502338,
+            -0.864611,
+            0.010224,
+            22.205013
+          ],
+          [
+            0.862956,
+            0.502051,
+            0.057015,
+            82.672508
+          ],
+          [
+            -0.054429,
+            -0.019818,
+            0.998321,
+            -1.935704
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.553459,
+            -0.832663,
+            0.018819,
+            22.603964
+          ],
+          [
+            0.830934,
+            0.55357,
+            0.055759,
+            83.325172
+          ],
+          [
+            -0.056846,
+            -0.015223,
+            0.998267,
+            -1.975014
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.604774,
+            -0.795985,
+            0.025627,
+            23.021744
+          ],
+          [
+            0.79442,
+            0.605226,
+            0.050966,
+            83.921341
+          ],
+          [
+            -0.056078,
+            -0.010464,
+            0.998372,
+            -2.016905
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.656937,
+            -0.753269,
+            0.031913,
+            23.475279
+          ],
+          [
+            0.751478,
+            0.657622,
+            0.053038,
+            84.486076
+          ],
+          [
+            -0.060939,
+            -0.010861,
+            0.998082,
+            -2.051753
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.708219,
+            -0.705003,
+            0.037379,
+            23.967632
+          ],
+          [
+            0.702973,
+            0.709092,
+            0.054924,
+            85.021332
+          ],
+          [
+            -0.065226,
+            -0.012622,
+            0.997791,
+            -2.09148
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.757956,
+            -0.650876,
+            0.043164,
+            24.500679
+          ],
+          [
+            0.64895,
+            0.759107,
+            0.051189,
+            85.522842
+          ],
+          [
+            -0.066084,
+            -0.010788,
+            0.997756,
+            -2.138124
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.804162,
+            -0.592119,
+            0.052142,
+            25.072655
+          ],
+          [
+            0.590317,
+            0.805822,
+            0.046654,
+            85.985825
+          ],
+          [
+            -0.069642,
+            -0.006737,
+            0.997549,
+            -2.183791
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.846009,
+            -0.530122,
+            0.056922,
+            25.685093
+          ],
+          [
+            0.528288,
+            0.847886,
+            0.044732,
+            86.408447
+          ],
+          [
+            -0.071977,
+            -0.007772,
+            0.997376,
+            -2.232472
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "note": "world <- vehicle, one 4x4 per SERVED frame; row k is source frame lo+k"
+    },
+    "projection_recipe": "x_cam = extrinsic^-1 @ vehicle_point ; u = fx * x/z + cx, v = fy * y/z + cy, with the optical convention x right / y down / z forward"
+  },
+  "perception": {
+    "frames": {},
+    "note": "no named object: the subject is the camera"
+  },
+  "validation": {
+    "recomputed": 5.38,
+    "expected": 5.38,
+    "passed": true
+  }
+}

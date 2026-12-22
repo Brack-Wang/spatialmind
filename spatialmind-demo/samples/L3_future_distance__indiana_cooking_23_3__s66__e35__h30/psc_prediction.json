@@ -1,0 +1,17 @@
+{
+  "id": "L3_future_distance__indiana_cooking_23_3__s66__e35__h30",
+  "status": "available",
+  "provenance": {
+    "model": "SpatialMind / Qwen3.5-9B / retained step 4400",
+    "record_file_sha256": "1c07b29ca56c6f97266490b8db212da8533313237e3e76c246bc6e9f4770f58f",
+    "source_record": "step_004400/raw_generations.jsonl",
+    "run_kind": "archived_inference",
+    "fresh_blind_test": false,
+    "input_policy": "Observed RGB and question; no future frames",
+    "frame_count": 8,
+    "input_frame_indices": null,
+    "input_frame_indices_note": "The archived generation JSONL stores ID and generation only; exact selected indices and decoding flags were not persisted in that record."
+  },
+  "raw_output": "<STATE_CHAIN>\n<GROUND>\nentity.e0 = red grater with orange grated material on the grating surface\nobserved_scope = clip_frames 1:36\nfuture_target = clip_frame 66\nreference_frame = camera_optical\nquantity = future.e0.anchor_surface_point_range\nmeasurement_convention = future_range.frozen_anchor_surface_point@1\n</GROUND>\n<CURRENT>\ne0.visible = true\ne0.anchor_surface_point_range_m = 0.7085\n</CURRENT>\n<DYNAMICS>\nrelative_motion.range_start_end_m = [0.7922,0.7085]\nrelative_motion.range_trend = range_trend.decreasing\nobject_motion.motion_state = motion_state.static\n</DYNAMICS>\n<FUTURE>\nfuture.e0.anchor_surface_point_range_m = 0.772\n</FUTURE>\n</STATE_CHAIN>\n<ANSWER>\n0.772\n</ANSWER>",
+  "answer": "0.772"
+}

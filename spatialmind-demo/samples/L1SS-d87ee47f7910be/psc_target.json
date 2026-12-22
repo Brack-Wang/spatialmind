@@ -1,0 +1,5 @@
+{
+  "id": "L1SS-d87ee47f7910be",
+  "status": "not_a_training_record",
+  "reason": "This held-out benchmark item is not in the training split. Genuine training targets are supplied separately in training-psc.json."
+}

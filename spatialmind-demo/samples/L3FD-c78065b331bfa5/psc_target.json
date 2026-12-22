@@ -1,0 +1,170 @@
+{
+  "ID": "L3FD-c78065b331bfa5",
+  "Question": "You are shown only the first 20 of 40 frames of this clip. Consider the person wearing a dark backpack in frame 10. At frame 40, how far will it be from the camera, in metres?",
+  "Task": "waymo/L3_future_distance",
+  "Answer": "16.8",
+  "Candidates": {},
+  "chain_text": "<GROUND>\nentity.e0 = person wearing a dark backpack\nobserved_scope = clip_frames 1:20\nfuture_target = clip_frame 40\nreference_frame = camera_optical\nquantity = future.e0.center_range\nmeasurement_convention = future_range.object_center_camera_origin@1\n</GROUND>\n<CURRENT>\ne0.center_range_m = 11.4815\n</CURRENT>\n<DYNAMICS>\nobject_motion.displacement_m = 6.9162\nego_motion.displacement_m = 2.7321\nrelative_motion.range_start_end_m = [7.6915,11.4815]\nrelative_motion.range_delta_m = 3.79\n</DYNAMICS>\n<FUTURE>\nfuture.e0.center_range_m = 16.75\n</FUTURE>\n<ANSWER>\n16.8\n</ANSWER>",
+  "chain_structured": {
+    "answer": {
+      "format": "numeric",
+      "output": "16.8"
+    },
+    "current": [
+      {
+        "answer_bearing": false,
+        "field": "e0.center_range_m",
+        "provenance": {
+          "binding_id": "observed_tail_range@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            57,
+            76
+          ],
+          "source_paths": [
+            "$.derivation.read.numbers.per_frame_table"
+          ]
+        },
+        "reference_frame": "camera_optical",
+        "rendered": "11.4815",
+        "role": "observed_derived",
+        "unit": "m",
+        "valid": true,
+        "value": 11.4815
+      }
+    ],
+    "dynamics": [
+      {
+        "answer_bearing": false,
+        "field": "object_motion.displacement_m",
+        "provenance": {
+          "binding_id": "observed_object_chord@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            57,
+            76
+          ],
+          "source_paths": [
+            "$.derivation.read.numbers.per_frame_table"
+          ]
+        },
+        "reference_frame": "anchor_clip_world",
+        "rendered": "6.9162",
+        "role": "observed_derived",
+        "unit": "m",
+        "valid": true,
+        "value": 6.9162
+      },
+      {
+        "answer_bearing": false,
+        "field": "ego_motion.displacement_m",
+        "provenance": {
+          "binding_id": "observed_camera_chord@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            57,
+            76
+          ],
+          "source_paths": [
+            "$.derivation.read.numbers.per_frame_table"
+          ]
+        },
+        "reference_frame": "anchor_clip_world",
+        "rendered": "2.7321",
+        "role": "observed_derived",
+        "unit": "m",
+        "valid": true,
+        "value": 2.7321
+      },
+      {
+        "answer_bearing": false,
+        "field": "relative_motion.range_start_end_m",
+        "provenance": {
+          "binding_id": "observed_range_endpoints@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            57,
+            76
+          ],
+          "source_paths": [
+            "$.derivation.read.numbers.per_frame_table"
+          ]
+        },
+        "reference_frame": "camera_optical",
+        "rendered": "[7.6915,11.4815]",
+        "role": "observed_derived",
+        "unit": "m",
+        "valid": true,
+        "value": [
+          7.6915,
+          11.4815
+        ]
+      },
+      {
+        "answer_bearing": false,
+        "field": "relative_motion.range_delta_m",
+        "provenance": {
+          "binding_id": "endpoint_delta@1",
+          "lineage_role": "observed",
+          "source_frame_span": [
+            57,
+            76
+          ],
+          "source_paths": [
+            "$.derivation.read.numbers.per_frame_table"
+          ]
+        },
+        "reference_frame": "camera_optical",
+        "rendered": "3.79",
+        "role": "observed_derived",
+        "unit": "m",
+        "valid": true,
+        "value": 3.79
+      }
+    ],
+    "future": [
+      {
+        "answer_bearing": true,
+        "field": "future.e0.center_range_m",
+        "provenance": {
+          "binding_id": "proof_result.numeric@1",
+          "lineage_role": "future_target",
+          "source_frame_span": [
+            96,
+            96
+          ],
+          "source_paths": [
+            "$.derivation.blocks[0].recompute.data"
+          ]
+        },
+        "reference_frame": "camera_optical",
+        "rendered": "16.75",
+        "role": "future_target",
+        "unit": "m",
+        "valid": true,
+        "value": 16.75
+      }
+    ],
+    "ground": {
+      "entities": {
+        "e0": "person wearing a dark backpack"
+      },
+      "future_target": {
+        "frame": 40,
+        "kind": "clip_frame",
+        "rendered": "clip_frame 40"
+      },
+      "measurement_convention": "future_range.object_center_camera_origin@1",
+      "observed_scope": {
+        "end": 20,
+        "kind": "clip_frames",
+        "rendered": "clip_frames 1:20",
+        "start": 1
+      },
+      "quantity": "future.e0.center_range",
+      "reference_frame": "camera_optical"
+    }
+  },
+  "chain_schema": "bostr.progressive_state_chain.v2.1R",
+  "chain_sha256": "0a4f553444234b8c772ea348322a48ee2aa4116496ace7975e2b28bd92fe58c6"
+}

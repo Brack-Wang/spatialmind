@@ -1,0 +1,1254 @@
+{
+  "id": "L1SS-d87ee47f7910be",
+  "kind": "reference_annotation_computation",
+  "recipe": {
+    "expression": "round(sqrt(C[0] ** 2 + C[1] ** 2 + C[2] ** 2), 3)",
+    "data": {
+      "C": [
+        3.25591328594545,
+        0.640368554936567,
+        12.46959300691445
+      ]
+    },
+    "expect": 12.904,
+    "ndigits": 3,
+    "namespace": "math.* plus dist/sum/abs/min/max/len/range/sorted/round/atan2/degrees/radians",
+    "note": "C is `center_cam_optical` exactly as the track file stores it, at full precision -- the same three numbers printed in step 3 under THE_ANSWER_OPERAND. No transform, no calibration, no rounding before the norm.",
+    "verified": true,
+    "recomputed_value": 12.904
+  },
+  "answer": {
+    "value": 12.904,
+    "unit": "m",
+    "letter": null,
+    "options": null,
+    "type": "numeric",
+    "grading": {
+      "rule": "abs(pred - value) <= tol_abs",
+      "tol_rel": 0.1,
+      "tol_rel_secondary": 0.05,
+      "tol_abs": 1.29,
+      "scoring": "MRA threshold sweep; correct at theta iff |pred-gold|/gold < 1-theta",
+      "mra_thetas": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step": "locate",
+      "inputs": {
+        "referring_store": "data/exam/QA/general/refer_v4_check/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels",
+        "files": [
+          "describe.json (one row per object)",
+          "verify.json (one row per object-frame)",
+          "facts.json (boxes, occlusion, competitors)"
+        ],
+        "no_referring_needed": false,
+        "subject": "a named object in the picture, NOT the camera vehicle"
+      },
+      "numbers": {
+        "n_referents": 1,
+        "referents": [
+          {
+            "role": "target",
+            "sentence_the_reader_gets": "A person wearing red shoes and carrying a black handbag",
+            "track_id": "nP13jS7jbGeO7MZIzn6V1A",
+            "class": "pedestrian",
+            "HOW_THE_SENTENCE_WAS_MADE": {
+              "stage_1_describe": {
+                "model": "qwen3vl-32b (self-hosted vLLM pool; common/vlmclient.py)",
+                "prompt": "common/refer.DESCRIBE_PROMPT = lexicon.DESCRIBE_PROMPT_RULES + a JSON schema request",
+                "prompt_asks_for": "{\"colour\": ..., \"kind\": ..., \"feature\": ... or null}",
+                "images_fed": "TWO images: (1) the whole frame with a RED BOX drawn round the object, (2) a close crop of that box. The red box exists only in this describe call and never in anything a solver sees.",
+                "one_call_per_object": "at the object's own describe frame, not at the question frame",
+                "compose": "common/refer.compose(colour, kind, feature) -- 'A' + colour + kind + a joined feature; a person is NEVER composed as colour + noun",
+                "sanitisers": {
+                  "sane_colour": "keep the leading run of at most two colour words, drop the rest ('red with a white roof' -> 'red')",
+                  "_join": "choose the joiner from the feature's shape: prepositional/participial features are appended bare, 'has X' becomes 'with X', a finite clause is DROPPED rather than glued",
+                  "_clean_field": "the literal strings 'null'/'none'/'n/a' are emptied",
+                  "clean()": "bans motion words, lamp-state nouns, position clauses and naming a person by colour; an unclean wording never reaches this family"
+                },
+                "frame": 71,
+                "store": "data/exam/QA/general/refer_v4_check/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels/describe.json",
+                "key": "nP13jS7jbGeO7MZIzn6V1A"
+              },
+              "model_returned_raw": {
+                "colour": "black",
+                "kind": "person",
+                "feature": "wearing red shoes and carrying a black handbag"
+              },
+              "sanitiser_kept": {
+                "colour": "black",
+                "kind": "person",
+                "feature_joined_as": " wearing red shoes and carrying a black handbag"
+              },
+              "sanitiser_removed": {
+                "from_colour": "(nothing)",
+                "from_feature": "(nothing)"
+              },
+              "assembled": "compose('black', 'person', 'wearing red shoes and carrying a black handbag') -> 'A person wearing red shoes and carrying a black handbag'",
+              "cleanliness_gate": {
+                "clean": true,
+                "unclean_reasons": []
+              }
+            },
+            "HOW_IT_WAS_PROVED_TO_POINT_THERE": {
+              "model": "qwen3vl-32b (same pool)",
+              "prompt": "common/refer.VERIFY_PROMPT % phrase",
+              "image_fed": "ONE CLEAN frame -- no box, no highlight, no arrow, no crop. This is the whole point: the judge gets exactly what the solver gets.",
+              "asks_for": "{\"n_matching\": 0|1|2, \"bbox_2d\": [x0,y0,x1,y1]} with boxes normalised to 0-1000, origin top-left",
+              "prompt_does_not_promise_a_match": "deliberate -- 'exactly one object matches' turns every ambiguous phrase into a confident box and makes the failure mode unobservable",
+              "graded_against": "the gold 2D box AT THAT FRAME, one verdict per (object, frame); never one boolean per object",
+              "verified_at_frame": 82,
+              "same_frame_as_the_question": true,
+              "store": "data/exam/QA/general/refer_v4_check/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels/verify.json",
+              "key": "nP13jS7jbGeO7MZIzn6V1A|82",
+              "verdict": "pass",
+              "iou": 0.506,
+              "n_matching": 1,
+              "centre_inside": true,
+              "judge_predicted_box_xyxy_px": [
+                1407.36,
+                619.52,
+                1518.72,
+                893.4399999999999
+              ],
+              "gold_box_xyxy_px": [
+                1378,
+                605,
+                1581,
+                902
+              ],
+              "frame_size_px": [
+                1920,
+                1280
+              ],
+              "accepted_verdicts": [
+                "pass"
+              ],
+              "every_graded_frame": {
+                "67": "pass",
+                "71": "located_imprecise",
+                "75": "located_imprecise",
+                "79": "located_imprecise",
+                "82": "pass",
+                "86": "located_imprecise",
+                "90": "located_imprecise",
+                "94": "pass"
+              },
+              "refuted_anywhere_in_0_to_named": {
+                "hard": {},
+                "soft_published_not_gated": {
+                  "71": "located_imprecise",
+                  "75": "located_imprecise",
+                  "79": "located_imprecise"
+                }
+              }
+            },
+            "WHO_ELSE_IT_COULD_HAVE_MEANT": {
+              "visible_same_class_at_this_frame": [
+                {
+                  "id": "Q7LFJAPCYcllYq_itazqjA",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1496,
+                    664,
+                    1920,
+                    1280
+                  ],
+                  "dist_m": 5.756,
+                  "amodal_px": 261184,
+                  "occluded_frac": 0.0,
+                  "visible_px": 261184,
+                  "phrase": null,
+                  "why_not_the_referent": "NO describe row for this object -- the twin gate is structurally blind to it. Published residual, not a zero."
+                },
+                {
+                  "id": "QiFuZLQRYRXnOPnIa3y1_A",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1091,
+                    566,
+                    1214,
+                    776
+                  ],
+                  "dist_m": 20.12,
+                  "amodal_px": 25830,
+                  "occluded_frac": 0.0,
+                  "visible_px": 25830,
+                  "phrase": "A person wearing a black backpack",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "YDDHL7D6QMDXY6ccdlI1TA",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1262,
+                    579,
+                    1367,
+                    785
+                  ],
+                  "dist_m": 18.893,
+                  "amodal_px": 21630,
+                  "occluded_frac": 0.0,
+                  "visible_px": 21630,
+                  "phrase": "A person wearing a dark backpack",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "a11fD_6TSY6aDGUZP8W4Gw",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    932,
+                    589,
+                    1035,
+                    734
+                  ],
+                  "dist_m": 27.36,
+                  "amodal_px": 14935,
+                  "occluded_frac": 0.045,
+                  "visible_px": 14267,
+                  "phrase": "A person wearing a dark jacket and dark pants",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "oVe-UFSP5bD-V_mqHMa71g",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1162,
+                    578,
+                    1270,
+                    764
+                  ],
+                  "dist_m": 20.989,
+                  "amodal_px": 20088,
+                  "occluded_frac": 0.562,
+                  "visible_px": 8788,
+                  "phrase": "A person wearing a grey backpack",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "-3eOMO08z-08xJJk7HgXeg",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1030,
+                    589,
+                    1107,
+                    728
+                  ],
+                  "dist_m": 27.147,
+                  "amodal_px": 10703,
+                  "occluded_frac": 0.481,
+                  "visible_px": 5550,
+                  "phrase": "A person wearing a dark green hoodie and carrying a black backpack",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "nHOOZfIt4BFWhurSsiaEOQ",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    0,
+                    627,
+                    28,
+                    767
+                  ],
+                  "dist_m": 29.435,
+                  "amodal_px": 3920,
+                  "occluded_frac": 0.0,
+                  "visible_px": 3920,
+                  "phrase": null,
+                  "why_not_the_referent": "NO describe row for this object -- the twin gate is structurally blind to it. Published residual, not a zero."
+                },
+                {
+                  "id": "N9AzF1ZuKbTPIvwCPCBnWQ",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1068,
+                    598,
+                    1143,
+                    740
+                  ],
+                  "dist_m": 25.754,
+                  "amodal_px": 10650,
+                  "occluded_frac": 0.688,
+                  "visible_px": 3328,
+                  "phrase": "A person wearing a white long-sleeve top and blue jeans, carrying a beige tote bag",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "XRHWaE2gZF6e2XDAQ_K9lQ",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1466,
+                    564,
+                    1550,
+                    696
+                  ],
+                  "dist_m": 29.976,
+                  "amodal_px": 11088,
+                  "occluded_frac": 0.73,
+                  "visible_px": 2988,
+                  "phrase": "A person wearing a dark backpack",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "YhtDXsPzfdRppLk_Nj7hsw",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1397,
+                    582,
+                    1487,
+                    704
+                  ],
+                  "dist_m": 28.125,
+                  "amodal_px": 10980,
+                  "occluded_frac": 0.812,
+                  "visible_px": 2058,
+                  "phrase": "A person wearing a yellow jacket and carrying a yellow backpack with white straps",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "KnkdoNZvXF6cDAuhkes78A",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1347,
+                    579,
+                    1449,
+                    699
+                  ],
+                  "dist_m": 29.356,
+                  "amodal_px": 12240,
+                  "occluded_frac": 0.849,
+                  "visible_px": 1846,
+                  "phrase": "A person wearing a blue jacket and carrying a yellow broom",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "kMvLW0NIgY8ohhIyaV0MiA",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    918,
+                    586,
+                    974,
+                    693
+                  ],
+                  "dist_m": 34.536,
+                  "amodal_px": 5992,
+                  "occluded_frac": 0.727,
+                  "visible_px": 1638,
+                  "phrase": "A person wearing a grey jacket and carrying a black shoulder bag",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "Lvs8JpCfU5_nJLZRhRCK9Q",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    1017,
+                    573,
+                    1075,
+                    696
+                  ],
+                  "dist_m": 32.032,
+                  "amodal_px": 7134,
+                  "occluded_frac": 0.882,
+                  "visible_px": 841,
+                  "phrase": "A person wearing a yellow jacket and carrying a yellow backpack with white straps",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                },
+                {
+                  "id": "jUVmbAZoblbaYrogcWe9kg",
+                  "cls": "pedestrian",
+                  "box2d": [
+                    913,
+                    575,
+                    945,
+                    634
+                  ],
+                  "dist_m": 62.65,
+                  "amodal_px": 1888,
+                  "occluded_frac": 0.686,
+                  "visible_px": 593,
+                  "phrase": "A person wearing a red jacket",
+                  "why_not_the_referent": "different wording, no token clash and no colour+head-noun clash"
+                }
+              ],
+              "n_visible_same_class": 14,
+              "n_with_no_describe_row": 2,
+              "separated_from_nearest_by": 0.0937,
+              "separation_required": 0.04,
+              "residual": "uniqueness is scoped to the ANNOTATION and Waymo labelling stops at ~75 m; a same-class twin beyond that is invisible to every check in this list"
+            },
+            "visibility_at_this_frame": {
+              "amodal_box_px": 60291,
+              "area_frac_of_frame": 0.0245,
+              "min_area_frac_required": 0.02,
+              "height_frac": 0.232,
+              "min_height_frac_required": 0.12,
+              "occluded_frac": 0.336,
+              "truncated": false,
+              "box_clear_of_border_by_px": 2,
+              "corner_visibility_required": 0.75
+            }
+          }
+        ]
+      },
+      "out": [
+        "nP13jS7jbGeO7MZIzn6V1A"
+      ]
+    },
+    {
+      "step": "window",
+      "inputs": {
+        "clip": "source/video/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.mp4",
+        "frame_index_source": "meta.sampled_frame_indices[82]",
+        "meta": "source/meta/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.json"
+      },
+      "numbers": {
+        "named_frame": 82,
+        "n_served_frames": 1,
+        "served_frames": [
+          82
+        ],
+        "held_out_frames": [
+          [
+            0,
+            81
+          ],
+          [
+            83,
+            98
+          ]
+        ],
+        "anchor_frame": 82,
+        "anchor_equals_query": true,
+        "why_no_anchor_is_withheld": "the wording is verified at the frame the question names, so the frame that anchors the reference and the frame being asked about are the same picture",
+        "video_clock_s": 16.4,
+        "sensor_clock_s": 16.4,
+        "clock_skew_s": 0.0,
+        "clock_printed_in_question": "none",
+        "which_clock_would_be_printed_if_one_were": "the VIDEO clock i/fps, because a printed time is a promise about the media the reader sees",
+        "fps": 5,
+        "clip_frames": 99,
+        "gate_window_still_scanned": [
+          0,
+          82
+        ],
+        "why_the_gate_window_is_wider_than_the_media": "the refutation gate rejects a wording the judge ever graded wrong_object / ambiguous anywhere in [0, 82]. That is now STRICTLY MORE than the still requires; it is kept because loosening a gate to match a narrower medium buys items with weaker evidence."
+      },
+      "out": "one still frame: index 82 of segment-30779396576054160_1880_000_1900_000_with_camera_labels"
+    },
+    {
+      "step": "read",
+      "inputs": {
+        "track_file": "source/track/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.json",
+        "row": "track[82] -> the element with id == 'nP13jS7jbGeO7MZIzn6V1A'",
+        "fields_read": [
+          "center_cam_optical",
+          "center_world",
+          "size_wlh",
+          "heading",
+          "box2d",
+          "dist_m",
+          "corners_visible",
+          "cls",
+          "static",
+          "speed_mps"
+        ],
+        "pose_file": "source/pose/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.npy  -> pose[82] (4x4)",
+        "calib_file": "source/calib/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.json -> extrinsic_cam_to_vehicle_4x4",
+        "meta_file": "source/meta/waymo/segment-30779396576054160_1880_000_1900_000_with_camera_labels.json",
+        "frames_of_reference": {
+          "meta.object_center_frame": "camera_optical_z_forward (+ center_world in clip frame)",
+          "meta.world_frame": "clip_local_ego_frame0_origin",
+          "meta.pose_convention": "frame0-normalized vehicle_to_clipworld_4x4 (pose[0]=I)",
+          "TRAP_1": "`center_cam_optical` is OPTICAL (x right, y down, z forward). It is NOT the vehicle frame (x forward, y left, z up).",
+          "TRAP_2": "`center_world` is in the clip world frame while `heading` is an EGO-frame yaw; the world yaw is heading + ego_yaw. It does not touch THIS answer, and it does touch the rival in step 5."
+        }
+      },
+      "numbers": {
+        "THE_ANSWER_OPERAND": {
+          "field": "center_cam_optical",
+          "frame": "camera optical: x right, y down, z forward, origin = the camera's optical centre",
+          "x_right_m": 3.25591328594545,
+          "y_down_m": 0.640368554936567,
+          "z_forward_m": 12.46959300691445
+        },
+        "box_at_this_frame": {
+          "size_wlh_m": [
+            0.787,
+            1.086,
+            1.71
+          ],
+          "heading_ego_rad": 0.21369,
+          "box2d_xyxy_px": [
+            1378,
+            605,
+            1581,
+            902
+          ],
+          "corners_visible": "8 of 8",
+          "class": "pedestrian",
+          "static": false,
+          "speed_mps": 1.418,
+          "center_world_m": [
+            14.887134949828305,
+            -3.155791061391092,
+            1.2504069610631658
+          ],
+          "waymo_own_dist_m": 12.904
+        },
+        "THE_TRANSFORM_written_out": {
+          "why": "to show where the optical frame IS, and to check that the field being read is the point it claims to be",
+          "pose[82]_vehicle_to_world_4x4": [
+            [
+              0.999998,
+              -0.001818,
+              0.000147,
+              0.865896
+            ],
+            [
+              0.001818,
+              0.999997,
+              0.001664,
+              0.016721
+            ],
+            [
+              -0.00015,
+              -0.001664,
+              0.999999,
+              0.000692
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "extrinsic_cam_to_vehicle_4x4": [
+            [
+              0.999836,
+              -0.006126,
+              0.017026,
+              1.538667
+            ],
+            [
+              0.006213,
+              0.999968,
+              -0.005011,
+              -0.024939
+            ],
+            [
+              -0.016995,
+              0.005116,
+              0.999842,
+              2.11534
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "T_cam_to_world = pose[82] @ extrinsic": [
+            [
+              0.999821,
+              -0.007944,
+              0.017182,
+              2.404917
+            ],
+            [
+              0.008002,
+              0.999962,
+              -0.003316,
+              -0.001901
+            ],
+            [
+              -0.017155,
+              0.003453,
+              0.999847,
+              2.115839
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "camera_optical_centre_in_world_m": [
+            2.4049,
+            -0.0019,
+            2.1158
+          ],
+          "vehicle_origin_in_world_m": [
+            0.8659,
+            0.0167,
+            0.0007
+          ],
+          "camera_sits_ahead_of_the_axle_by_m": 2.6159,
+          "axes_permutation_vehicle_to_optical": [
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "formula": "X_opt = A . R^T . (X_world - t),  [R|t] = T_cam_to_world",
+          "X_world_in_m": [
+            14.887134949828305,
+            -3.155791061391092,
+            1.2504069610631658
+          ],
+          "X_opt_rebuilt_m": [
+            3.2559,
+            0.6404,
+            12.4696
+          ],
+          "X_opt_as_stored_m": [
+            3.2559,
+            0.6404,
+            12.4696
+          ],
+          "residual_m": 1.658e-06,
+          "residual_is": "float round-trip of the transform, nothing else. It is checked because it is the number that would blow up (metres, not microns) if either frame or the axis permutation were wrong -- which is the mistake this record invites and the one meta.object_center_frame warns about."
+        },
+        "SECOND_INDEPENDENT_CAMERA_CENTRE": {
+          "method": "least-squares rigid fit of world <-> optical over every box in this frame (gen.camera_world)",
+          "xyz_m": [
+            2.405,
+            -0.002,
+            2.116
+          ],
+          "fit_residual_m": 0.0,
+          "gap_to_the_calibration_answer_m": 0.00021
+        }
+      },
+      "out": {
+        "center_cam_optical_m": [
+          3.25591328594545,
+          0.640368554936567,
+          12.46959300691445
+        ]
+      }
+    },
+    {
+      "step": "compute",
+      "inputs": {
+        "operand": "center_cam_optical from step 3"
+      },
+      "numbers": {
+        "formula": "answer_m = round(sqrt(x^2 + y^2 + z^2), 3)",
+        "x_squared": 10.600971,
+        "y_squared": 0.410072,
+        "z_squared": 155.49075,
+        "sum_of_squares": 166.501793,
+        "sqrt": 12.903557,
+        "arithmetic": "sqrt(3.2559^2 + 0.6404^2 + 12.4696^2) = 12.9036 m",
+        "rounded_3dp": 12.904,
+        "cross_check_waymo_dist_m": 12.904,
+        "cross_check_residual_m": 0.000443,
+        "cross_check_via_world_frame_m": 12.9036,
+        "cross_check_via_world_frame_residual_m": 0.0004
+      },
+      "out": {
+        "answer_m": 12.904
+      }
+    },
+    {
+      "step": "rivals",
+      "inputs": {
+        "same_frame": 82,
+        "same_object": "nP13jS7jbGeO7MZIzn6V1A"
+      },
+      "numbers": {
+        "to_the_nearest_SURFACE_instead_of_the_centre_m": 12.213,
+        "that_reading_is_off_by_m": 0.691,
+        "and_that_is_INSIDE_the_tolerance": 1.29,
+        "measured_from_the_AXLE_instead_of_the_camera_m": 14.43,
+        "axle_reading_is_off_by_m": 1.526,
+        "GROUND_RANGE_dropping_the_vertical_m": 12.888,
+        "ground_range_is_off_by_m": 0.016,
+        "round3_bug_surface_from_the_axle_m": 13.718,
+        "how_much_the_origin_fix_moved_that_trace_m": 1.504,
+        "surface_reading_if_the_box_yaw_were_left_in_the_ego_frame_m": 12.214,
+        "how_much_the_ego_yaw_fix_moved_that_trace_m": 0.0,
+        "ego_yaw_deg": 0.1
+      },
+      "out": "how far each rival reading lands from the shipped gold"
+    },
+    {
+      "step": "scoring",
+      "inputs": {
+        "tol_rel": 0.1,
+        "tol_abs_floor_m": 0.5,
+        "cap_rule": "tol_abs = min(max(0.50, 0.10*gold), 0.50*gold) -- the cap keeps the absolute window inside the loosest MRA band (theta=0.50), so the two scorers cannot disagree on an item",
+        "mra_thetas": [
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95
+        ]
+      },
+      "numbers": {
+        "gold_m": 12.904,
+        "tol_abs_m": 1.29,
+        "accepted_interval_m": [
+          11.614,
+          14.194
+        ],
+        "mra_accepted_intervals": {
+          "0.5": [
+            6.452,
+            19.356
+          ],
+          "0.55": [
+            7.097,
+            18.711
+          ],
+          "0.6": [
+            7.742,
+            18.066
+          ],
+          "0.65": [
+            8.388,
+            17.42
+          ],
+          "0.7": [
+            9.033,
+            16.775
+          ],
+          "0.75": [
+            9.678,
+            16.13
+          ],
+          "0.8": [
+            10.323,
+            15.485
+          ],
+          "0.85": [
+            10.968,
+            14.84
+          ],
+          "0.9": [
+            11.614,
+            14.194
+          ],
+          "0.95": [
+            12.259,
+            13.549
+          ]
+        },
+        "no_options": "open numeric -- there is no letter to guess and no random line",
+        "blind_text_only": {
+          "corpus_median_loo": 18.91,
+          "class_median_loo": 10.86,
+          "kind_median_loo": 10.86,
+          "const_10m": 10.0,
+          "const_20m": 20.0,
+          "const_30m": 30.0
+        },
+        "blind_oracle_image": {
+          "height_prior_oracle_box_m": 12.19,
+          "nearest_other_same_class_m": 5.76
+        },
+        "blind_hits_inside_tol": [
+          "height_prior_oracle_box_m"
+        ],
+        "blind_note": "every median is leave-one-out; the oracle row is handed the GOLD BOX, so it is an upper bound on the no-reasoning attack, not an estimate of it"
+      },
+      "out": "pass/fail per theta"
+    }
+  ],
+  "camera": {
+    "width": 1920,
+    "height": 1280,
+    "camera": "FRONT",
+    "intrinsic_9": [
+      2056.2823692090583,
+      2056.2823692090583,
+      939.5779800048163,
+      641.1030804525235,
+      0.030161695455207253,
+      -0.27366348163840665,
+      0.001099757907898257,
+      -0.0019278126890982551,
+      0.0
+    ],
+    "intrinsic_note": "[f_u,f_v,c_u,c_v,k1,k2,p1,p2,k3]",
+    "K": [
+      [
+        2056.2823692090583,
+        0.0,
+        939.5779800048163
+      ],
+      [
+        0.0,
+        2056.2823692090583,
+        641.1030804525235
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion": [
+      0.030161695455207253,
+      -0.27366348163840665,
+      0.001099757907898257,
+      -0.0019278126890982551,
+      0.0
+    ],
+    "extrinsic_cam_to_vehicle_4x4": [
+      0.9998362731902033,
+      -0.0061264906579119325,
+      0.01702624225551874,
+      1.538666713905355,
+      0.006212629204228849,
+      0.9999681466335748,
+      -0.005010883812664572,
+      -0.02493885762968132,
+      -0.01699500077951916,
+      0.005115841126518574,
+      0.999842486653809,
+      2.1153399048271977,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "pose_world_from_vehicle_4x4": {
+      "source_frames": [
+        82,
+        82
+      ],
+      "rows": [
+        [
+          [
+            0.999998,
+            -0.001818,
+            0.000147,
+            0.865896
+          ],
+          [
+            0.001818,
+            0.999997,
+            0.001664,
+            0.016721
+          ],
+          [
+            -0.00015,
+            -0.001664,
+            0.999999,
+            0.000692
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "note": "world <- vehicle, one 4x4 per SERVED frame; row k is source frame lo+k"
+    },
+    "projection_recipe": "x_cam = extrinsic^-1 @ vehicle_point ; u = fx * x/z + cx, v = fy * y/z + cy, with the optical convention x right / y down / z forward"
+  },
+  "perception": {
+    "frames": {
+      "81": [
+        {
+          "track_id": "nP13jS7jbGeO7MZIzn6V1A",
+          "cls": "pedestrian",
+          "center_world": [
+            14.604481492647489,
+            -3.1933845797423177,
+            1.2377262422045858
+          ],
+          "center_cam_optical": [
+            3.292122786358851,
+            0.6561248558336596,
+            12.186714838124795
+          ],
+          "heading_ego_rad": 0.2136,
+          "size_wlh": [
+            0.787,
+            1.086,
+            1.71
+          ],
+          "dist_m": 12.641,
+          "speed_mps": 1.43,
+          "velocity_world_mps": [
+            1.416,
+            0.188,
+            0.066
+          ],
+          "static": false,
+          "box2d_amodal": [
+            1394,
+            607,
+            1602,
+            911
+          ],
+          "box2d_pinhole": [
+            1394,
+            607,
+            1603,
+            911
+          ],
+          "corners2d": [
+            [
+              1394,
+              608
+            ],
+            [
+              1394,
+              886
+            ],
+            [
+              1512,
+              607
+            ],
+            [
+              1512,
+              882
+            ],
+            [
+              1475,
+              608
+            ],
+            [
+              1476,
+              911
+            ],
+            [
+              1602,
+              607
+            ],
+            [
+              1602,
+              906
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ],
+      "82": [
+        {
+          "track_id": "nP13jS7jbGeO7MZIzn6V1A",
+          "cls": "pedestrian",
+          "center_world": [
+            14.887134949828305,
+            -3.155791061391092,
+            1.2504069610631658
+          ],
+          "center_cam_optical": [
+            3.25591328594545,
+            0.640368554936567,
+            12.46959300691445
+          ],
+          "heading_ego_rad": 0.21369,
+          "size_wlh": [
+            0.787,
+            1.086,
+            1.71
+          ],
+          "dist_m": 12.904,
+          "speed_mps": 1.418,
+          "velocity_world_mps": [
+            1.402,
+            0.192,
+            0.092
+          ],
+          "static": false,
+          "box2d_amodal": [
+            1378,
+            605,
+            1581,
+            902
+          ],
+          "box2d_pinhole": [
+            1378,
+            605,
+            1582,
+            902
+          ],
+          "corners2d": [
+            [
+              1378,
+              606
+            ],
+            [
+              1379,
+              878
+            ],
+            [
+              1494,
+              606
+            ],
+            [
+              1494,
+              874
+            ],
+            [
+              1456,
+              606
+            ],
+            [
+              1457,
+              902
+            ],
+            [
+              1581,
+              605
+            ],
+            [
+              1580,
+              897
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ],
+      "83": [
+        {
+          "track_id": "nP13jS7jbGeO7MZIzn6V1A",
+          "cls": "pedestrian",
+          "center_world": [
+            15.164288281107792,
+            -3.116043792421496,
+            1.2777214690903613
+          ],
+          "center_cam_optical": [
+            3.219141294504746,
+            0.6101161706859035,
+            12.747385711999462
+          ],
+          "heading_ego_rad": 0.21369,
+          "size_wlh": [
+            0.787,
+            1.086,
+            1.71
+          ],
+          "dist_m": 13.162,
+          "speed_mps": 1.406,
+          "velocity_world_mps": [
+            1.39,
+            0.196,
+            0.091
+          ],
+          "static": false,
+          "box2d_amodal": [
+            1363,
+            601,
+            1560,
+            891
+          ],
+          "box2d_pinhole": [
+            1364,
+            601,
+            1561,
+            891
+          ],
+          "corners2d": [
+            [
+              1363,
+              602
+            ],
+            [
+              1364,
+              868
+            ],
+            [
+              1477,
+              602
+            ],
+            [
+              1477,
+              865
+            ],
+            [
+              1438,
+              602
+            ],
+            [
+              1439,
+              891
+            ],
+            [
+              1560,
+              601
+            ],
+            [
+              1560,
+              887
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ],
+      "98": [
+        {
+          "track_id": "nP13jS7jbGeO7MZIzn6V1A",
+          "cls": "pedestrian",
+          "center_world": [
+            19.33831848032724,
+            -2.4261040225358346,
+            1.3501004727607666
+          ],
+          "center_cam_optical": [
+            2.6297306414496133,
+            0.5492556768882841,
+            15.79338725230149
+          ],
+          "heading_ego_rad": 0.20978,
+          "size_wlh": [
+            0.787,
+            1.086,
+            1.71
+          ],
+          "dist_m": 16.02,
+          "speed_mps": 0.355,
+          "velocity_world_mps": [
+            0.344,
+            0.084,
+            0.033
+          ],
+          "static": false,
+          "box2d_amodal": [
+            1209,
+            601,
+            1359,
+            833
+          ],
+          "box2d_pinhole": [
+            1209,
+            601,
+            1359,
+            833
+          ],
+          "corners2d": [
+            [
+              1209,
+              602
+            ],
+            [
+              1210,
+              818
+            ],
+            [
+              1303,
+              601
+            ],
+            [
+              1304,
+              816
+            ],
+            [
+              1258,
+              601
+            ],
+            [
+              1259,
+              833
+            ],
+            [
+              1358,
+              601
+            ],
+            [
+              1359,
+              830
+            ]
+          ],
+          "corners_visible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_corners_visible": 8,
+          "truncated": false
+        }
+      ]
+    },
+    "field_notes": {
+      "center_world": "clip-local world frame (meta.world_frame)",
+      "center_cam_optical": "camera optical frame: x right, y down, z forward. NOT the vehicle frame.",
+      "heading_ego_rad": "EGO frame. World yaw = heading + ego_yaw, where ego_yaw = atan2(pose[1,0], pose[0,0]). Mixing the two is a gold-level bug this project has already made once.",
+      "box2d_amodal": "the projected 3-D hull: a fully hidden object still has a large box. Use corners_visible / occluded_frac for visibility.",
+      "corners2d": "the 8 projected corners of the 3-D box, image pixels",
+      "corners_visible": "per-corner visibility, 8 booleans"
+    }
+  },
+  "validation": {
+    "recomputed": 12.904,
+    "expected": 12.904,
+    "passed": true
+  }
+}

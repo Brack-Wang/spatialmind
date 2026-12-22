@@ -1,0 +1,7 @@
+{
+  "id": "L1SS-d87ee47f7910be",
+  "question": "How far is a person wearing red shoes and carrying a black handbag from the camera? Measure to the centre of that object. Answer with a single number in meters.",
+  "options": null,
+  "family": "L1_spatial_state",
+  "domain": "waymo"
+}
