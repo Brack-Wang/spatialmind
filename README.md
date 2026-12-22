@@ -1,61 +1,99 @@
 <div align="center">
 
-<h1>SpatialMind</h1>
-<h2>From Sight to Foresight:<br>Predictive Spatial Reasoning in Vision-Language Models</h2>
+<h1><img src="asset/favicon.svg" width="42" alt="" align="absmiddle"> SpatialMind</h1>
 
-<h3>Accepted by ICLR 2027 🎉</h3>
+**From Sight to Foresight: Predictive Spatial Reasoning in Vision-Language Models**
 
-<p>
-  <a href="https://arxiv.org/pdf/2610.04139"><img src="https://img.shields.io/badge/Paper-arXiv%3A2610.04139-B31B1B?logo=arxiv&amp;logoColor=white" alt="Paper on arXiv"></a>
-  <a href="https://brack-wang.github.io/spatialmind/"><img src="https://img.shields.io/badge/Project-Page-1E5148?logo=github&amp;logoColor=white" alt="Project Page"></a>
-</p>
+**Accepted by ICLR 2027 🎉**
 
 <p>
-  <a href="https://brack-wang.github.io/spatialmind/#demos">Watch predictions</a> ·
-  <a href="https://brack-wang.github.io/spatialmind/#benchmark">Explore the benchmark</a> ·
-  <a href="https://brack-wang.github.io/spatialmind/#lab">Inspect a state chain</a> ·
-  <a href="https://brack-wang.github.io/spatialmind/#results">Compare models</a>
+  <a href="https://arxiv.org/abs/2610.04139"><img src="https://img.shields.io/badge/arXiv-2610.04139-B31B1B?style=flat&amp;logo=arxiv&amp;logoColor=white" alt="arXiv 2610.04139"></a>
+  <a href="https://brack-wang.github.io/spatialmind/"><img src="https://img.shields.io/badge/Project-Website-007BC0?style=flat" alt="Project website"></a>
+  <a href="https://huggingface.co/papers/2610.04139"><img src="https://img.shields.io/badge/Hugging%20Face-Paper-F9C642?style=flat&amp;logo=huggingface&amp;logoColor=FFD21E" alt="Hugging Face Papers"></a>
 </p>
 
 [Feiran Wang](https://brack-wang.github.io/)<sup>1,†</sup>,
-[Xiaoqi Wang](https://scholar.google.com/citations?user=i__pLDEAAAAJ&hl=en)<sup>2,‡</sup>,
-[Ziwei Li](https://sites.google.com/view/ziwei-li/home?pli=1&authuser=0)<sup>2</sup>,
-[Wenbin He](https://hewenbin.github.io/)<sup>2</sup>,
+[Xiaoqi Wang](https://scholar.google.com/citations?user=i__pLDEAAAAJ&hl=en)<sup>2,3,‡</sup>,
+[Ziwei Li](https://sites.google.com/view/ziwei-li/home?pli=1&authuser=0)<sup>2,3</sup>,
+[Wenbin He](https://hewenbin.github.io/)<sup>2,3</sup>,
 [Yan Yan](https://tomyan555.github.io/)<sup>1</sup>,
-[Liu Ren](https://www.liu-ren.com/)<sup>2</sup>
+[Liu Ren](https://www.liu-ren.com/)<sup>2,3</sup>
 
-<sup>1</sup> University of Illinois at Chicago &nbsp;&nbsp; <sup>2</sup> Bosch
+<sup>1</sup> University of Illinois Chicago &nbsp; · &nbsp; <sup>2</sup> Bosch Research North America &nbsp; · &nbsp; <sup>3</sup> Bosch Center for Artificial Intelligence
 
 <sup>†</sup> This work was done during an internship at Bosch. &nbsp;&nbsp; <sup>‡</sup> Project lead.
 
+[Video](https://brack-wang.github.io/spatialmind/#film) &nbsp; · &nbsp; [Prediction demos](https://brack-wang.github.io/spatialmind/#demos) &nbsp; · &nbsp; [Benchmark explorer](https://brack-wang.github.io/spatialmind/#benchmark) &nbsp; · &nbsp; [Results](#results) &nbsp; · &nbsp; [Citation](#citation)
+
 </div>
 
-## Overview
+**SpatialMind** is a vision-language model that measures distances, tracks motion and predicts where objects will be after a video ends. We introduce **SpatialMind-30K** for training and **SpatialMind-2K** for evaluating these abilities in driving and first-person videos.
 
-Official repository for **SpatialMind**, a vision-language model for spatial reasoning and future prediction at real-world scale. Given an observed video, SpatialMind reasons about distances, motion, and spatial relations, and predicts how they will evolve beyond the observed interval.
+[![SpatialMind follows a white sedan through an intersection and predicts its distance four seconds beyond the last observed frame.](asset/teaser.png)](https://brack-wang.github.io/spatialmind/#teaser)
 
-![SpatialMind overview](asset/teaser.png)
+*In the paper’s example, the model sees frames 1–34 and predicts that the white sedan will be 17.0 m away four seconds later. The measured distance at frame 54 is 17.8 m.*
 
-- **Metric grounding:** A metric depth adapter and spatiotemporal fusion integrate geometry and camera motion into visual representations.
-- **Progressive reasoning:** A progressive state chain connects current-state understanding, observed dynamics, and future prediction. Future frames are withheld from model inputs.
-- **Data and benchmark:** SpatialMind-30K contains **30,677 training QA pairs**, and SpatialMind-2K provides **2,000 evaluation questions** across eight tasks in driving and everyday egocentric scenes. Of these, **713** test future prediction.
+## Release status
 
-SpatialMind achieves an **overall score of 52.65%** on SpatialMind-2K, compared with **45.70%** for Qwen3-VL-8B fine-tuned on the same training data, and shows competitive zero-shot performance on VSI-Bench, OSI-Bench, and VLM4D. See the [paper](https://arxiv.org/abs/2610.04139) for full results.
+The [interactive website](https://brack-wang.github.io/spatialmind/) includes **61 benchmark examples** and [10 worked examples](https://brack-wang.github.io/spatialmind/#lab) with reference calculations. Training and evaluation code, model weights and the full datasets are not yet available in this repository.
 
-## Release Status
+## Quick start
 
-The [project page](https://brack-wang.github.io/spatialmind/) includes **61 examples** across all eight tasks. In two interactive demos, you can see the model’s prediction before the original footage resumes.
+Watch a prediction and then check it against the original footage. In the [kitchen](https://brack-wang.github.io/spatialmind/#demos), the model estimates the distance to a red grater six seconds ahead. At the [crosswalk](https://brack-wang.github.io/spatialmind/?set=2#demos), it predicts where a pedestrian will appear four seconds later.
 
-- [Kitchen](https://brack-wang.github.io/spatialmind/#demos) · How far will the red grater be from the camera in six seconds?
-- [Crosswalk](https://brack-wang.github.io/spatialmind/?set=2#demos) · Where will the pedestrian in green appear in four seconds?
+To load the kitchen example from the [public sample catalog](https://brack-wang.github.io/spatialmind/assets/samples.json), run this snippet with Python 3. It uses only the standard library.
 
-**Code and full datasets are coming soon.**
+```python
+import json
+from urllib.request import urlopen
 
-If you find this repository useful, please give us a star 🌟
+site = "https://brack-wang.github.io/spatialmind/"
+with urlopen(site + "assets/samples.json", timeout=30) as response:
+    samples = json.load(response)["samples"]
+
+example = next(s for s in samples if s["video"].endswith("kitchen-grater-distance.mp4"))
+print(example["question"])
+print(site + example["video"])  # Only the 36 observed frames
+print(example["reference"])     # 0.741 m at frame 66
+```
+
+## Dataset and benchmark
+
+**SpatialMind-30K** contains 30,677 training question–answer pairs. **SpatialMind-2K** contains 2,000 evaluation questions from 357 clips across eight tasks. The 713 future prediction questions use measurements from frames withheld from the model.
+
+| Level | Tasks | Questions |
+| :--- | :--- | ---: |
+| L1 · Current state | Motion state, spatial state | 572 |
+| L2 · Observed dynamics | Ego-motion distance, target-motion distance, relative motion | 715 |
+| L3 · Future prediction | Ego direction, target distance, target relation | 713 |
+
+[Explore all eight tasks](https://brack-wang.github.io/spatialmind/#benchmark) · [View the data pipeline](asset/data-engine.png)
+
+## Method
+
+A **metric depth adapter** uses multiple views to correct scale and refine depth estimates. The model combines depth and camera motion with visual features at matching timestamps. A **progressive state chain** identifies the target, estimates its current state and tracks how it moves before predicting its future state.
+
+[![SpatialMind architecture showing depth adaptation, geometry and motion fusion, and progressive state chain supervision.](asset/model.png)](https://brack-wang.github.io/spatialmind/#model)
+
+[Follow a training example](https://brack-wang.github.io/spatialmind/#chain) · [Inspect a prediction and its reference calculation](https://brack-wang.github.io/spatialmind/#lab)
+
+## Results
+
+On SpatialMind-2K, SpatialMind improves the overall score by **6.95 points** over Qwen3-VL-8B fine-tuned on the same data. The last three columns show the future prediction tasks.
+
+| Model | Overall | Direction | Distance | Relation |
+| :--- | ---: | ---: | ---: | ---: |
+| Qwen3-VL-8B | 20.20 | 24.50 | 21.00 | 34.70 |
+| Qwen3-VL-8B + SFT | 45.70 | 57.34 | 40.64 | 57.89 |
+| **SpatialMind** | **52.65** | **65.13** | **42.89** | **64.48** |
+
+Direction and relation use accuracy. Distance uses mean relative accuracy. All scores are percentages.
+
+The [paper results](https://arxiv.org/html/2610.04139v1#S5) use Qwen3-VL-8B as the SpatialMind backbone. The interactive demos replay predictions from a separate SpatialMind checkpoint based on Qwen3.5-9B at training step 4,400.
+
+[Compare all 21 models and view zero-shot transfer results](https://brack-wang.github.io/spatialmind/#results)
 
 ## Citation
-
-If you use SpatialMind in your research, please cite:
 
 ```bibtex
 @misc{wang2026spatialmind,
